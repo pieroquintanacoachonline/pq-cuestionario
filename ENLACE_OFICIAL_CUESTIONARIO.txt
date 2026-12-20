@@ -2,7 +2,7 @@
 ====================================
 
 CUESTIONARIO INICIAL DEL ATLETA (web)
-https://pq-cuestionario-web.pieroquintana-coachonline.workers.dev
+https://cuestionario.pqcoachonline.com
 
 Código del cuestionario (GitHub, se publica solo con cada cambio):
 https://github.com/pieroquintanacoachonline/pq-cuestionario
