@@ -124,6 +124,7 @@ form.addEventListener('submit', async (ev) => {
   };
   btn.disabled = true; btn.textContent = 'Enviando…';
   try {
+    await enviarALaApp(payload);
     const resp = await fetch(WEBHOOK_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(payload) });
     const r = await resp.json();
     if (r.status !== 'ok') throw new Error(r.message || 'No se pudo enviar');

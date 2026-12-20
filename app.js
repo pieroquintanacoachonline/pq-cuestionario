@@ -542,6 +542,7 @@ async function submitOnboarding() {
   console.log("📤 Enviando datos de onboarding:", payload);
 
   try {
+    await enviarALaApp(payload);
     if (SPREADSHEET_WEBHOOK_URL && SPREADSHEET_WEBHOOK_URL.trim() !== "") {
       // Enviar por POST a Google Apps Script
       await fetch(SPREADSHEET_WEBHOOK_URL, {
