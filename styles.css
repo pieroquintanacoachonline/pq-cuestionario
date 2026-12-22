@@ -890,3 +890,37 @@ input[type="text"], input[type="email"], input[type="number"], input[type="tel"]
 /* Con "span 2" el celular abría una segunda columna */
 .full-width, .conditional-card { grid-column: 1 / -1; }
 .chip-item { margin-bottom: 0; }
+.form-card > .form-group + .form-group { margin-top: 22px; }
+.field-hint + input, .field-hint + textarea, .field-hint + .margen-horas, .field-hint + .chips-container { margin-top: 10px; }
+[hidden] { display: none !important; }
+.tiempo-calc { font-size: 14px; color: var(--pq-cyan); margin-top: 8px; }
+.tiempo-calc:empty { display: none; }
+#pasosNo { padding-top: 14px; font-size: 14px; line-height: 1.5; color: #D5DCE8; }
+#pasosNo p { margin: 4px 0 10px; }
+#pasosNo ul { padding-left: 18px; display: grid; gap: 6px; }
+.calendario { border: 1px solid var(--input-border); border-radius: 16px; background: var(--input-bg); padding: 12px; margin: 12px 0; max-width: 420px; }
+.cal-mes { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+.cal-mes strong::first-letter { text-transform: uppercase; }
+.cal-mes strong { display: block; }
+.cal-dias { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 2px; text-align: center; }
+.cal-dias span { font-size: 12px; color: var(--text-muted); padding: 4px 0; }
+.calendario button { min-height: 42px; border: 0; border-radius: 12px; background: none; color: var(--text-main); font: inherit; font-size: 15px; cursor: pointer; }
+.cal-mes button { width: 44px; font-size: 22px; background: rgba(255,255,255,.05); }
+.calendario button:disabled { opacity: .3; cursor: default; }
+.calendario button[aria-pressed="true"] { background: #0B40CE; font-weight: 700; }
+.calendario button:focus-visible, .fecha-fila button:focus-visible { outline: 2px solid #A9C1F2; outline-offset: 1px; }
+.fecha-fila { display: flex; align-items: flex-end; gap: 6px; }
+.fecha-fila label { flex: 1; min-width: 0; font-size: 14px; }
+.fecha-fila label span { display: block; margin-bottom: 6px; color: var(--pq-cyan); font-weight: 600; }
+.fecha-fila button { width: 44px; height: 46px; border: 0; background: none; color: var(--text-muted); font-size: 24px; cursor: pointer; }
+.corte { display: block; background: url(guia-fotos.png) no-repeat; border-radius: 12px; }
+.corte.c1 { aspect-ratio: 940 / 617; background-size: 249.47% auto; background-position: 4.13% 23.03%; }
+.corte.c2 { aspect-ratio: 940 / 544; background-size: 249.47% auto; background-position: 4.13% 84.38%; }
+.corte.f1 { aspect-ratio: 603 / 587; background-size: 388.89% auto; background-position: 60.51% 22.32%; }
+.corte.f2 { aspect-ratio: 603 / 587; background-size: 388.89% auto; background-position: 96.67% 22.32%; }
+.corte.f3 { aspect-ratio: 603 / 574; background-size: 388.89% auto; background-position: 60.51% 83.90%; }
+.corte.f4 { aspect-ratio: 603 / 574; background-size: 388.89% auto; background-position: 96.67% 83.90%; }
+.guia-mini, .guia-fotos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 10px 0; }
+.guia-fotos { gap: 10px; margin: 12px 0 0; }
+.guia-fotos .c1, .guia-fotos .c2 { grid-column: 1 / -1; }
+.ejemplo-maquina { display: block; width: 100%; max-width: 420px; border-radius: 12px; margin: 10px auto 0; }

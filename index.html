@@ -66,7 +66,7 @@
             <div class="step-header">
               <span class="step-badge">Paso 1 de 6</span>
               <h2>Tus datos</h2>
-              <p>Los uso para calcular cuánta energía gastas.</p>
+              <p>Completa tu información personal. Es la base para personalizar tu plan.</p>
             </div>
 
             <div class="input-grid">
@@ -78,7 +78,7 @@
               <div class="form-group full-width">
                 <label for="objetivo">¿Cuál es tu objetivo principal? <span class="req">*</span></label>
                 <textarea id="objetivo" name="objetivo" rows="2" placeholder="Ej: Perder grasa abdominal, mantener masa muscular y definir..." required></textarea>
-                <small class="field-hint">Redacta con claridad lo que deseas lograr con tu asesoramiento.</small>
+                <small class="field-hint">Cuéntame qué quieres lograr con la asesoría.</small>
               </div>
 
               <div class="form-group full-width">
@@ -104,7 +104,7 @@
                     <span class="toggle-btn"><span class="symbol"></span> Mujer</span>
                   </label>
                 </div>
-                <small class="field-hint">Esencial para el cálculo preciso de tu gasto metabólico basal.</small>
+                <small class="field-hint">Necesario para calcular tu gasto de energía.</small>
               </div>
 
               <div class="form-group">
@@ -132,6 +132,7 @@
               <div class="form-group">
                 <label for="instagram">Usuario de Instagram (Opcional)</label>
                 <input type="text" id="instagram" name="instagram" placeholder="@tu_usuario">
+                <small class="field-hint">Si te gusta compartir tu proceso en historias o publicaciones, etiquétame como <strong>@pieroquintana.coachonline</strong>.</small>
               </div>
 
               <div class="form-group">
@@ -139,13 +140,12 @@
                 <input type="text" id="ocupacion" name="ocupacion" placeholder="Ej: Estudiante, oficinista, trabajo de pie...">
               </div>
 
-              <div class="form-group">
-                <label for="fechaImportante">¿Tienes alguna fecha importante? (opcional)</label>
-                <input type="date" id="fechaImportante" name="fechaImportante">
-              </div>
-              <div class="form-group">
-                <label for="motivoFecha">¿Qué es?</label>
-                <input type="text" id="motivoFecha" name="motivoFecha" maxlength="120" placeholder="Ej: matrimonio, viaje, sesión de fotos">
+              <div class="form-group full-width">
+                <label>¿Hay fechas importantes que deba tomar en cuenta? (opcional)</label>
+                <small class="field-hint">Viajes, cumpleaños, matrimonios, exámenes o competencias. Toca cada día en el calendario y escribe qué tienes. Puedes marcar varias.</small>
+                <div class="calendario" id="calendario"></div>
+                <div class="pila" id="fechasLista"></div>
+                <input type="hidden" id="fechasImportantes" name="fechasImportantes">
               </div>
             </div>
 
@@ -163,29 +163,29 @@
             <div class="step-header">
               <span class="step-badge">Paso 2 de 6</span>
               <h2>Tu salud y descanso</h2>
-              <p>Solo lo veo yo. Me ayuda a entender qué puede frenar tu progreso y a no pedirte algo que te haga daño.</p>
+              <p>Es importante conocer tu estado de salud y tu descanso para armar un plan seguro y adecuado para ti.</p>
             </div>
 
             <div class="input-grid">
               <div class="form-group full-width">
-                <label>¿Tienes alguna enfermedad o antecedente de salud? <span class="req">*</span></label>
-                <small class="field-hint">Marca lo que te haya dicho un médico. Al marcar, te pido un detalle.</small>
+                <label>¿Tienes algún diagnóstico médico o antecedente de salud? <span class="req">*</span></label>
+                <small class="field-hint">Marca todos los que tengas y completa el detalle que aparece.</small>
                 <div data-detalle="antecedentes"></div>
               </div>
 
               <div class="form-group full-width">
-                <label>¿Te pasa algo de esto? <span class="req">*</span></label>
+                <label>¿Te pasa algo de esto al entrenar? <span class="req">*</span></label>
                 <div class="chips-container">
-                  <label class="chip-item"><input type="checkbox" name="alEsforzarse" value="Dolor en el pecho al esforzarme"><span>Dolor en el pecho al esforzarme</span></label>
+                  <label class="chip-item"><input type="checkbox" name="alEsforzarse" value="Dolor en el pecho"><span>Dolor en el pecho</span></label>
                   <label class="chip-item"><input type="checkbox" name="alEsforzarse" value="Mareos o desmayos"><span>Mareos o desmayos</span></label>
-                  <label class="chip-item"><input type="checkbox" name="alEsforzarse" value="Un médico me pidió evitar el ejercicio intenso"><span>Un médico me pidió evitar el ejercicio intenso</span></label>
+                  <label class="chip-item"><input type="checkbox" name="alEsforzarse" value="Un médico limitó mi ejercicio"><span>Un médico limitó mi ejercicio</span></label>
                   <label class="chip-item"><input type="checkbox" name="alEsforzarse" value="Ninguna" data-ninguna><span>Nada de esto</span></label>
                 </div>
               </div>
 
               <div class="form-group full-width">
-                <label for="antecedentesFamilia">¿Tus padres o hermanos tienen diabetes, presión alta o problemas del corazón? (opcional)</label>
-                <input type="text" id="antecedentesFamilia" name="antecedentesFamilia" maxlength="300" placeholder="Ej: mi papá tiene diabetes tipo 2">
+                <label for="antecedentesFamilia">¿Hay algún diagnóstico en tu familia que deba tener en cuenta? (opcional)</label>
+                <input type="text" id="antecedentesFamilia" name="antecedentesFamilia" maxlength="300" placeholder="Ej: hipertensión (papá), diabetes (abuela)">
               </div>
 
               <div class="form-group full-width">
@@ -195,27 +195,25 @@
 
               <div class="form-group full-width">
                 <label>¿Tienes o has tenido alguna lesión o molestia? <span class="req">*</span></label>
-                <small class="field-hint">Marca la zona y cuéntame qué movimiento la despierta. Así elijo ejercicios que puedas hacer sin dolor.</small>
+                <small class="field-hint">Marca la zona y completa el detalle. Así elijo los ejercicios más adecuados para ti.</small>
                 <div data-detalle="lesiones"></div>
               </div>
 
               <div class="form-group full-width">
                 <label>¿Cuántas horas duermes normalmente? <span class="req">*</span></label>
                 <div class="chips-container">
-                  <label class="chip-item"><input type="radio" name="horasSueno" value="Menos de 5 h" required><span>Menos de 5 h</span></label>
-                  <label class="chip-item"><input type="radio" name="horasSueno" value="5 a 6 h" required><span>5 a 6 h</span></label>
-                  <label class="chip-item"><input type="radio" name="horasSueno" value="6 a 7 h" required><span>6 a 7 h</span></label>
-                  <label class="chip-item"><input type="radio" name="horasSueno" value="7 a 8 h" required><span>7 a 8 h</span></label>
+                  <label class="chip-item"><input type="radio" name="horasSueno" value="Menos de 6 h" required><span>Menos de 6 h</span></label>
+                  <label class="chip-item"><input type="radio" name="horasSueno" value="De 6 a 8 h" required><span>De 6 a 8 h</span></label>
                   <label class="chip-item"><input type="radio" name="horasSueno" value="Más de 8 h" required><span>Más de 8 h</span></label>
                 </div>
               </div>
 
               <div class="form-group full-width">
-                <label>¿Cómo descansas? <span class="req">*</span></label>
+                <label>¿Cómo te sientes al despertar? <span class="req">*</span></label>
                 <div class="chips-container">
-                  <label class="chip-item"><input type="radio" name="calidadSueno" value="Me despierto descansado" required><span>Me despierto descansado</span></label>
-                  <label class="chip-item"><input type="radio" name="calidadSueno" value="Más o menos" required><span>Más o menos</span></label>
-                  <label class="chip-item"><input type="radio" name="calidadSueno" value="Me despierto cansado" required><span>Me despierto cansado</span></label>
+                  <label class="chip-item"><input type="radio" name="calidadSueno" value="Descansado y recuperado" required><span>Descansado y recuperado</span></label>
+                  <label class="chip-item"><input type="radio" name="calidadSueno" value="Normal, ni cansado ni recuperado" required><span>Normal, ni cansado ni recuperado</span></label>
+                  <label class="chip-item"><input type="radio" name="calidadSueno" value="Cansado" required><span>Cansado</span></label>
                 </div>
               </div>
 
@@ -227,7 +225,10 @@
                   <label class="chip-item"><input type="radio" name="nivelEstres" value="Alto" required><span>Alto</span></label>
                   <label class="chip-item"><input type="radio" name="nivelEstres" value="Muy alto" required><span>Muy alto</span></label>
                 </div>
-                <input type="text" id="motivoEstres" name="motivoEstres" maxlength="300" aria-label="¿Por qué?" placeholder="¿Por qué? Ej: exámenes, mucho trabajo, duermo a mi bebé" style="margin-top:10px">
+                <div id="bloqueEstres" hidden style="margin-top:12px">
+                  <label for="motivoEstres">¿Cuál crees que es la causa? <span class="req">*</span></label>
+                  <input type="text" id="motivoEstres" name="motivoEstres" maxlength="300" placeholder="Ej: carga laboral, exámenes, un tema familiar">
+                </div>
               </div>
 
               <div class="form-group full-width">
@@ -263,14 +264,15 @@
 
               <div class="form-group full-width">
                 <label for="medicamentos">¿Tomas medicamentos o suplementos actualmente?</label>
-                <textarea id="medicamentos" name="medicamentos" rows="2" placeholder="Ej: Creatina, Proteína Whey, Multivitamínico, Magnesio (o pon 'Ninguno')"></textarea>
+                <small class="field-hint">Escribe el nombre y la dosis. Si ya pusiste alguno arriba, no hace falta repetirlo.</small>
+                <textarea id="medicamentos" name="medicamentos" rows="2" placeholder="Ej: creatina 5 g, proteína whey, multivitamínico (o pon 'Ninguno')"></textarea>
               </div>
 
               <!-- SECCIÓN EXCLUSIVA PARA MUJERES: SALUD FEMENINA & CICLO DEL PERIODO (Condicional) -->
               <div id="seccionCicloMenstrual" class="conditional-card" style="display: none;">
                 <div class="conditional-header">
-                  <span class="conditional-badge">Salud Femenina & Ciclo del Periodo</span>
-                  <p class="field-hint">Me ayuda a entender tus cambios de energía, apetito y peso a lo largo del mes.</p>
+                  <span class="conditional-badge">Salud femenina</span>
+                  <p class="field-hint">Conocer tu periodo me permite interpretar mejor tus cambios de peso, energía y apetito durante el mes.</p>
                 </div>
 
                 <div class="form-group full-width" style="margin-top: 14px;">
@@ -333,13 +335,13 @@
             <div class="step-header">
               <span class="step-badge">Paso 3 de 6</span>
               <h2>Tu día a día</h2>
-              <p>Adapto el plan a tus horarios reales.</p>
+              <p>Tus horarios y hábitos, para que el plan se adapte a tu rutina.</p>
             </div>
 
             <div class="input-grid">
               <div class="form-group full-width">
                 <label>Tus comidas del día y a qué hora las haces <span class="req">*</span></label>
-                <small class="field-hint">Escribe la hora aproximada de cada comida. Mínimo 3 comidas. Si haces más, añádelas con el botón (hasta 6).</small>
+                <small class="field-hint">Pon la hora aproximada. Mínimo 3 comidas; si haces más, añádelas (hasta 6).</small>
                 <div id="mealsList" class="meals-list"></div>
                 <button type="button" id="btnAddMeal" class="btn-add-meal">Añadir comida 4</button>
                 <input type="hidden" id="comidasAlDia" name="comidasAlDia">
@@ -359,12 +361,12 @@
                   <option value="Por la noche (7 – 10 pm)">Por la noche (7 – 10 pm)</option>
                   <option value="Muy tarde en la noche (después de las 10 pm)">Muy tarde en la noche (después de las 10 pm)</option>
                 </select>
-                <small class="field-hint">Así pongo más comida donde más hambre tienes.</small>
+                <small class="field-hint">Lo tomo en cuenta para repartir mejor tus comidas.</small>
               </div>
 
               <div class="form-group full-width">
                 <label>Tu alimentación actual <small>(opcional: solo si lo sabes)</small></label>
-                <small class="field-hint">Si llevas control de lo que comes, cuéntame cuántas calorías y macros comes hoy. Si no lo sabes, déjalo en blanco.</small>
+                <small class="field-hint">Si llevas un control, escribe cuántas calorías y macros comes hoy. Si no lo sabes, déjalo en blanco y completa tu día habitual más abajo.</small>
               </div>
               <div class="form-group">
                 <label for="kcalActual">Calorías al día (kcal)</label>
@@ -383,8 +385,10 @@
                 <input type="number" id="grasaActual" name="grasaActual" min="0" max="500" inputmode="numeric" placeholder="Ej: 60">
               </div>
               <div class="form-group full-width">
-                <label for="dietaActual">Si no sabes tus calorías, cuéntame qué comes en un día típico <small>(opcional)</small></label>
-                <textarea id="dietaActual" name="dietaActual" rows="4" placeholder="Ej: Desayuno: 2 huevos + pan. Almuerzo: arroz con pollo. Cena: ..."></textarea>
+                <label>¿Qué comes en un día habitual? <small>(si no sabes tus calorías)</small></label>
+                <small class="field-hint">Escribe todo lo que comes y bebes, <strong>con cantidades</strong>. Usa medidas de casa: ¼ de plato de arroz, medio pan, 1 cucharada de aceite, 1 vaso de jugo. Si algo se repite en otra comida, vuelve a escribirlo. Así puedo estimar tus calorías.</small>
+                <div class="pila" id="habitual" style="margin-top:12px"></div>
+                <button type="button" id="btnAddHabitual" class="btn-add-meal" style="margin-top:10px">Añadir comida 4</button>
               </div>
 
               <div class="form-group">
@@ -414,8 +418,8 @@
                   ¿Qué días de la semana te vas a pesar en ayunas? <span class="req">*</span>
                 </label>
                 <p class="highlight-desc">
-                  <strong>Protocolo de Pesaje:</strong> Al despertar, tras orinar/evacuar y antes de ingerir agua o comida. 
-                  Marca los días que acordamos o selecciona <em>"Todos los días"</em> para máxima precisión.
+                  <strong>Cómo pesarte:</strong> al despertar, después de ir al baño y antes de comer o beber.
+                  Esos días la aplicación te recordará anotar tu peso.
                 </p>
                 
                 <div class="chips-container days-grid" id="chipsDiasPesaje">
@@ -449,22 +453,51 @@
                   </label>
                   <label class="chip-item day-chip all-days-chip">
                     <input type="checkbox" name="diasPesaje" value="Todos los días" id="chkTodosLosDias">
-                    <span>Todos los días (Ideal para mayor precisión)</span>
+                    <span>Todos los días (recomendado)</span>
                   </label>
                 </div>
               </div>
 
-              <div class="form-group">
-                <label for="entrenoDesde">¿Entre qué horas puedes entrenar? <span class="req">*</span></label>
+              <div class="form-group full-width">
+                <label>¿Sabes cuántos pasos das en un día normal? <span class="req">*</span></label>
+                <div class="chips-container">
+                  <label class="chip-item"><input type="radio" name="sabePasos" value="Sí" required><span>Sí</span></label>
+                  <label class="chip-item"><input type="radio" name="sabePasos" value="No" required><span>No</span></label>
+                </div>
+                <div id="pasosSi" hidden style="margin-top:12px">
+                  <label for="pasosDia">Pasos al día, en promedio <span class="req">*</span></label>
+                  <input type="number" id="pasosDia" name="pasosDia" min="100" max="60000" inputmode="numeric" placeholder="Ej: 8000">
+                </div>
+                <div id="pasosNo" class="detalle" hidden>
+                  <strong>Tu tarea: medirlos un día</strong>
+                  <p>Cuenta tus pasos durante un día normal, de la mañana a la noche, y envíame el número por WhatsApp. Al terminar el cuestionario te dejo el botón.</p>
+                  <ul>
+                    <li><strong>iPhone:</strong> abre la app Salud. Los cuenta sola si llevas el teléfono contigo.</li>
+                    <li><strong>Android:</strong> usa Samsung Health o descarga un podómetro gratuito de Play Store.</li>
+                    <li><strong>Reloj o pulsera:</strong> los ves en su propia aplicación.</li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="form-group full-width">
+                <label for="entrenoDesde">¿En qué horario puedes entrenar? <span class="req">*</span></label>
+                <small class="field-hint">Desde la hora en que puedes empezar hasta la hora en que debes terminar.</small>
                 <div class="margen-horas">
                   <span>Desde</span><input type="time" id="entrenoDesde" name="entrenoDesde" required>
                   <span>hasta</span><input type="time" id="entrenoHasta" name="entrenoHasta" aria-label="Hasta" required>
                 </div>
-                <small class="field-hint">Pon todo tu margen, no solo la hora en que sueles ir.</small>
+                <p class="tiempo-calc" id="tiempoCalc" role="status"></p>
+                <div class="chips-container" style="margin-top:10px">
+                  <label class="chip-item"><input type="checkbox" name="horarioVaria" value="Sí"><span>Algunos días entreno en otro horario</span></label>
+                </div>
+                <div id="bloqueHorarios" hidden style="margin-top:12px">
+                  <label for="horariosDistintos">¿Qué días y en qué horario? <span class="req">*</span></label>
+                  <textarea id="horariosDistintos" name="horariosDistintos" rows="2" maxlength="400" placeholder="Ej: martes y jueves de 6:00 a 7:30 a. m.; sábados de 10:00 a. m. a 12:00 m."></textarea>
+                </div>
               </div>
 
               <div class="form-group">
-                <label for="preEntreno">Preferencia antes de entrenar <span class="req">*</span></label>
+                <label for="preEntreno">¿Qué prefieres comer antes de entrenar? <span class="req">*</span></label>
                 <select id="preEntreno" name="preEntreno" required>
                   <option value="" disabled selected>Selecciona una opción...</option>
                   <option value="Comida completa (1 a 2 horas antes)">Comida completa (1 a 2 horas antes)</option>
@@ -496,7 +529,7 @@
               <!-- Proteínas -->
               <div class="form-group full-width">
                 <label>Proteínas que más disfrutas <span class="req">*</span></label>
-                <small class="field-hint rank-hint">Toca en orden de preferencia: la 1.ª es tu favorita. Esto sirve para ofrecerte alternativas e intercambios en tu plan (puedes elegir hasta 7).</small>
+                <small class="field-hint rank-hint">Toca en orden de preferencia: la 1.ª es tu favorita. Con esto armo tu plan y sus intercambios (hasta 7).</small>
                 <div class="chips-container" id="chipsProteinas">
                   <label class="chip-item"><input type="checkbox" name="proteinasFav" value="Pechuga de pollo"><span>Pechuga de pollo</span></label>
                   <label class="chip-item"><input type="checkbox" name="proteinasFav" value="Pierna/Muslo de pollo"><span>Pierna/Muslo de pollo</span></label>
@@ -514,14 +547,14 @@
               </div>
 
               <div class="form-group full-width">
-                <label for="proteinasEvitar">Proteínas que prefieres EVITAR</label>
+                <label for="proteinasEvitar">Proteínas que prefieres evitar</label>
                 <input type="text" id="proteinasEvitar" name="proteinasEvitar" placeholder="Carnes o pescados que no toleras (o pon 'Ninguna')">
               </div>
 
               <!-- Carbohidratos -->
               <div class="form-group full-width">
-                <label>Carbohidratos Favoritos <span class="req">*</span></label>
-                <small class="field-hint rank-hint">Toca en orden de preferencia: la 1.ª es tu favorita. Esto sirve para ofrecerte alternativas e intercambios en tu plan (puedes elegir hasta 7).</small>
+                <label>Carbohidratos que más disfrutas <span class="req">*</span></label>
+                <small class="field-hint rank-hint">Toca en orden de preferencia: la 1.ª es tu favorita. Con esto armo tu plan y sus intercambios (hasta 7).</small>
                 <div class="chips-container" id="chipsCarbos">
                   <label class="chip-item"><input type="checkbox" name="carbosFav" value="Arroz"><span>Arroz</span></label>
                   <label class="chip-item"><input type="checkbox" name="carbosFav" value="Papa"><span>Papa</span></label>
@@ -537,14 +570,14 @@
               </div>
 
               <div class="form-group full-width">
-                <label for="carbosEvitar">Carbohidratos que prefieres EVITAR</label>
+                <label for="carbosEvitar">Carbohidratos que prefieres evitar</label>
                 <input type="text" id="carbosEvitar" name="carbosEvitar" placeholder="Carbohidratos que no toleras (o pon 'Ninguno')">
               </div>
 
               <!-- Grasas y Lácteos -->
               <div class="form-group full-width">
-                <label>Grasas Saludables Favoritas <span class="req">*</span></label>
-                <small class="field-hint rank-hint">Toca en orden de preferencia: la 1.ª es tu favorita. Esto sirve para ofrecerte alternativas e intercambios en tu plan (puedes elegir hasta 3).</small>
+                <label>Grasas saludables que más disfrutas <span class="req">*</span></label>
+                <small class="field-hint rank-hint">Toca en orden de preferencia: la 1.ª es tu favorita. Con esto armo tu plan y sus intercambios (hasta 3).</small>
                 <div class="chips-container" id="chipsGrasas">
                   <label class="chip-item"><input type="checkbox" name="grasasFav" value="Palta (aguacate)"><span>Palta (aguacate)</span></label>
                   <label class="chip-item"><input type="checkbox" name="grasasFav" value="Aceite de oliva virgen"><span>Aceite de oliva</span></label>
@@ -567,7 +600,7 @@
               </div>
 
               <div class="form-group full-width">
-                <label>Consumo de Lácteos <span class="req">*</span></label>
+                <label>¿Consumes lácteos? <span class="req">*</span></label>
                 <small class="field-hint">Selecciona la opción que mejor describe tu consumo habitual:</small>
                 <div class="chips-container" id="chipsLacteos">
                   <label class="chip-item">
@@ -592,7 +625,7 @@
               <!-- Preferencia de Comida Dulce -->
               <div class="form-group full-width highlight-group">
                 <label class="highlight-label">
-                  ¿Eres de incluir comidas o preparaciones dulces en tu día a día? <span class="req">*</span>
+                  ¿Te gusta incluir preparaciones dulces en tu día? <span class="req">*</span>
                 </label>
                 <div class="chips-container" id="chipsGustaDulce" style="margin-top: 8px;">
                   <label class="chip-item">
@@ -637,7 +670,7 @@
             <div class="step-header">
               <span class="step-badge">Paso 5 de 6</span>
               <h2>Tu entrenamiento</h2>
-              <p>Con esto armo tus sesiones según tu nivel, tus días y tu tiempo.</p>
+              <p>Tu experiencia y tus preferencias, para armar tus sesiones.</p>
             </div>
             <div class="input-grid">
               <div class="form-group full-width">
@@ -661,23 +694,12 @@
                 </div>
               </div>
               <div class="form-group full-width">
-                <label for="tiempoSesion">¿Cuánto tiempo tienes como máximo por sesión? <span class="req">*</span></label>
-                <select id="tiempoSesion" name="tiempoSesion" required>
-                  <option value="">Elige una opción</option>
-                  <option>40 min</option><option>1 h</option><option>1 h 30</option><option>2 h</option><option>2 h 30</option><option>3 h</option>
-                </select>
-              </div>
-              <div class="form-group full-width">
-                <label for="cardioPasos">¿Cuántos pasos das en un día normal? (opcional)</label>
-                <input type="text" id="cardioPasos" name="cardioPasos" maxlength="100" placeholder="Ej: 8000. Lo ves en la app de salud de tu teléfono">
-              </div>
-              <div class="form-group full-width">
                 <label>¿Qué músculos quieres priorizar? (opcional, máximo 3)</label>
                 <div class="chips-container" id="chipsPrioridad"></div>
               </div>
               <div class="form-group full-width">
                 <label>¿Conoces estos conceptos?</label>
-                <small class="field-hint">Es para saber desde dónde empiezo a explicarte.</small>
+                <small class="field-hint">Para saber qué explicarte desde el inicio.</small>
                 <div id="terms"></div>
               </div>
               <div class="form-group full-width">
@@ -720,7 +742,7 @@
               <!-- Porciones de Fruta al Día -->
               <div class="form-group full-width">
                 <label>¿Cuántas unidades de fruta te gustaría incluir al día en tu plan? <span class="req">*</span></label>
-                <small class="field-hint">Dando a entender por unidad (1 unidad = 1 manzana, 1 plátano, 1 naranja, o 1 taza de fresas/arándanos. Mínimo 2, máximo 4):</small>
+                <small class="field-hint">1 unidad equivale a 1 manzana, 1 plátano, 1 naranja o 1 taza de fresas o arándanos.</small>
                 <div class="chips-container" id="chipsPorcionesFruta">
                   <label class="chip-item">
                     <input type="radio" name="porcionesFruta" value="2 unidades al día" checked>
@@ -738,17 +760,17 @@
               </div>
 
               <div class="form-group full-width">
-                <label for="frutasFav">Frutas que más disfrutas (Favoritas) <span class="req">*</span></label>
+                <label for="frutasFav">Frutas que más disfrutas <span class="req">*</span></label>
                 <input type="text" id="frutasFav" name="frutasFav" placeholder="Ej: Plátano, fresas, manzana, arándanos, papaya..." required>
               </div>
 
               <div class="form-group full-width">
-                <label for="verdurasEvitar">Verduras que prefieres EVITAR (Opcional)</label>
-                <input type="text" id="verdurasEvitar" name="verdurasEvitar" placeholder="Verduras que prefieres que no aparezcan (o deja vacío si comes de todo)">
+                <label for="verdurasEvitar">Verduras que prefieres evitar (opcional)</label>
+                <input type="text" id="verdurasEvitar" name="verdurasEvitar" placeholder="Ej: brócoli, betarraga">
               </div>
 
               <div class="form-group full-width">
-                <label for="indispensables">Preparaciones o alimentos indispensables para ti:</label>
+                <label for="indispensables">¿Qué alimentos o preparaciones no pueden faltar en tu día?</label>
                 <textarea id="indispensables" name="indispensables" rows="3" placeholder="Ej: 'Mi café con leche por las mañanas', 'Una tableta o porción de chocolate', 'Mi tostada con queso'..."></textarea>
                 <small class="field-hint">Lo cuento dentro de tus calorías para que no tengas que dejarlo.</small>
               </div>
@@ -782,7 +804,9 @@
             <p class="field-hint" id="estadoCarpeta" role="status"></p>
             <div class="foto-fila">
               <strong>Fotos de tu físico</strong>
-              <small>Son mi punto de partida para comparar tu progreso.</small>
+              <small>Son el punto de partida para comparar tu progreso. Son 4 fotos, así:</small>
+              <div class="guia-mini" aria-hidden="true"><i class="corte f1"></i><i class="corte f2"></i><i class="corte f3"></i><i class="corte f4"></i></div>
+              <small>De frente, de lado con los brazos arriba, de lado con los brazos abajo y de espalda. Al entrar verás la guía completa.</small>
               <div class="foto-botones">
                 <a href="fotos-fisico.html" id="btnFotosFisico" target="_blank" rel="noopener" class="btn btn-primary">Subir ahora</a>
                 <button type="button" class="btn btn-secondary" data-copiar="btnFotosFisico">Copiar enlace</button>
@@ -790,7 +814,8 @@
             </div>
             <div class="foto-fila">
               <strong>Material de tu gimnasio</strong>
-              <small>Una foto por máquina, para elegir ejercicios que sí puedas hacer. Si no las tienes, puedes omitirlo.</small>
+              <small>Una foto por cada máquina, completa y bien visible, como en este ejemplo. Si no las tienes, puedes omitirlo.</small>
+              <img class="ejemplo-maquina" src="ejemplo-maquina.webp" alt="Ejemplo: una máquina completa, con su asiento, agarres y discos" loading="lazy">
               <div class="foto-botones">
                 <a href="fotos.html" id="btnFotosGym" target="_blank" rel="noopener" class="btn btn-primary">Subir ahora</a>
                 <button type="button" class="btn btn-secondary" data-copiar="btnFotosGym">Copiar enlace</button>
@@ -799,8 +824,14 @@
             <p id="copiado" class="field-hint" role="status"></p>
           </div>
 
-          <a href="#" id="btnAvisarWhatsApp" target="_blank" rel="noopener" class="btn btn-whatsapp">Avisarme por WhatsApp</a>
-          <p class="field-hint">El mensaje lleva tus dos enlaces, así los tienes a mano en el chat.</p>
+          <div class="tarjeta" id="tareaPasos" hidden>
+            <h3>Tu tarea: tus pasos</h3>
+            <p>Cuenta tus pasos durante un día normal y envíame el número.</p>
+            <div class="foto-botones"><a href="#" id="btnEnviarPasos" target="_blank" rel="noopener" class="btn btn-secondary">Enviar mis pasos</a></div>
+          </div>
+
+          <a href="#" id="btnAvisarWhatsApp" target="_blank" rel="noopener" class="btn btn-whatsapp">Enviarme el aviso por WhatsApp</a>
+          <p class="field-hint">El mensaje ya va escrito y lleva tus dos enlaces, para que los tengas a mano en el chat.</p>
         </div>
       </section>
 

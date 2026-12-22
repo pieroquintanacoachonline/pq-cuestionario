@@ -126,7 +126,11 @@ function initOtrosAlimentos() {
 const DETALLES = {
   antecedentes: {
     opciones: ['Diabetes o prediabetes', 'Resistencia a la insulina', 'Presión alta', 'Colesterol o triglicéridos altos', 'Tiroides', 'Ovario poliquístico', 'Hígado graso', 'Gastritis o colon irritable', 'Corazón', 'Riñón', 'Asma', 'Anemia', 'Ansiedad o depresión', 'Otra'],
-    campos: [{ k: 'detalle', t: '¿Desde cuándo y cómo la controlas?', ph: 'Ej: desde 2023, con pastilla y control cada 6 meses' }]
+    campos: [
+      { k: 'detalle', t: '¿Desde cuándo?', ph: 'Ej: desde 2023' },
+      { k: 'control', t: '¿Cómo lo controlas?', op: ['Con medicamento', 'Con alimentación y ejercicio', 'Solo con controles médicos', 'Sin tratamiento'] },
+      { k: 'medicina', t: '¿Qué medicamento tomas y en qué dosis?', ph: 'Ej: metformina 850 mg, 1 al día', pre: 'toma ', si: ['control', 'Con medicamento'] }
+    ]
   },
   alergias: {
     opciones: ['Lactosa', 'Gluten', 'Huevo', 'Frutos secos', 'Maní', 'Mariscos', 'Pescado', 'Soya', 'Otra'],
@@ -149,12 +153,13 @@ const DETALLES = {
 function pintarDetalles() {
   Object.entries(DETALLES).forEach(([g, d]) => {
     const chip = (v, extra) => `<label class="chip-item"><input type="checkbox" name="${g}" value="${v}"${extra || ''}><span>${v}</span></label>`;
+    const si = (n, c) => c.si ? ` data-si="${n.replace(/[^_]+$/, c.si[0])}" data-vale="${c.si[1]}" hidden` : '';
     const campo = (n, c) => c.op
       ? `<div class="det-campo" role="group" aria-label="${c.t}"><span>${c.t}</span><div class="chips-container">${c.op.map(o => `<label class="chip-item"><input type="radio" name="${n}" value="${o}"><span>${o}</span></label>`).join('')}</div></div>`
-      : `<label class="det-campo"><span>${c.t}</span><input type="text" name="${n}" maxlength="250" placeholder="${c.ph}"></label>`;
+      : `<label class="det-campo"${si(n, c)}><span>${c.t}</span><input type="text" name="${n}" maxlength="250" placeholder="${c.ph}"></label>`;
     document.querySelector(`[data-detalle="${g}"]`).innerHTML =
       `<div class="chips-container">${chip('Ninguna', ' data-ninguna')}${d.opciones.map(o => chip(o)).join('')}</div>` +
-      d.opciones.map((o, i) => `<fieldset class="detalle" data-de="${o}" hidden><legend>${o}</legend>${o === 'Otra' ? campo(`${g}_${i}_cual`, { t: '¿Cuál?', ph: 'Escríbela aquí' }) : ''}${d.campos.map(c => campo(`${g}_${i}_${c.k}`, c)).join('')}</fieldset>`).join('');
+      d.opciones.map((o, i) => `<fieldset class="detalle" data-de="${o}" hidden><legend>${o}</legend>${o === 'Otra' ? campo(`${g}_${i}_cual`, { t: '¿Cuál? Si son varias, sepáralas con comas', ph: 'Escríbelas aquí' }) : ''}${d.campos.map(c => campo(`${g}_${i}_${c.k}`, c)).join('')}</fieldset>`).join('');
   });
 }
 function abrirDetalles() {
@@ -162,6 +167,14 @@ function abrirDetalles() {
     const si = marcados(g);
     document.querySelectorAll(`[data-detalle="${g}"] fieldset`).forEach(f => { f.hidden = !si.includes(f.dataset.de); });
   });
+  document.querySelectorAll('[data-si]').forEach(c => { c.hidden = marcados(c.dataset.si)[0] !== c.dataset.vale; });
+  const ver = (id, si) => { document.getElementById(id).hidden = !si; };
+  ver('bloqueEstres', marcados('nivelEstres').length && marcados('nivelEstres')[0] !== 'Bajo');
+  ver('pasosSi', marcados('sabePasos')[0] === 'Sí');
+  ver('pasosNo', marcados('sabePasos')[0] === 'No');
+  ver('bloqueHorarios', marcados('horarioVaria').length);
+  const min = minutosEntre(document.getElementById('entrenoDesde').value, document.getElementById('entrenoHasta').value);
+  document.getElementById('tiempoCalc').textContent = min > 0 ? `Tiempo disponible para tu sesión: ${textoTiempo(min)}. Si vas a entrenar menos, ajusta la hora final.` : '';
 }
 const marcados = (name) => Array.from(document.querySelectorAll(`input[name="${name}"]:checked`)).map(c => c.value);
 
@@ -175,7 +188,7 @@ function textoDetalle(g, valores) {
     const v = k => String(valores.get(`${g}_${i}_${k}`) || '').trim();
     return [o === 'Otra' ? (v('cual') || 'Otra') : o, ...d.campos.map(c => {
       const x = v(c.k);
-      if (!x) return '';
+      if (!x || (c.si && v(c.si[0]) !== c.si[1])) return '';
       return c.di ? c.di[x] : (c.pre || '') + (c.op ? x.toLowerCase() : x);
     })].filter(Boolean).join('; ');
   }).filter(Boolean).join(' · ');
@@ -187,6 +200,88 @@ function textoHorario(desde, hasta) {
   const n = Number(desde.slice(0, 2));
   return (n < 12 ? 'Mañana' : n < 14 ? 'Mediodía' : n < 18 ? 'Tarde' : 'Noche') + ` (${h(desde)} a ${h(hasta)})`;
 }
+
+const minutosEntre = (a, b) => { const m = t => Number(t.slice(0, 2)) * 60 + Number(t.slice(3)); return a && b ? m(b) - m(a) : 0; };
+/** 90 → "1 h 30": así lo lee la app para avisar si una rutina no le alcanza. */
+const textoTiempo = m => m < 60 ? m + ' min' : Math.floor(m / 60) + ' h' + (m % 60 ? ' ' + String(m % 60).padStart(2, '0') : '');
+
+/** Lo que escribió más los medicamentos de sus diagnósticos, para que lleguen juntos a su ficha. */
+function textoMedicamentos(valores) {
+  const escrito = String(valores.get('medicamentos') || '').trim();
+  const d = DETALLES.antecedentes, si = marcados('antecedentes');
+  const suyos = d.opciones.map((o, i) => si.includes(o) && valores.get(`antecedentes_${i}_control`) === 'Con medicamento' ? String(valores.get(`antecedentes_${i}_medicina`) || '').trim() : '')
+    .filter(x => x && !escrito.toLowerCase().includes(x.toLowerCase()));
+  return suyos.length ? [/^(ningun[oa]?|no|nada)?\.?$/i.test(escrito) ? '' : escrito, ...suyos].filter(Boolean).join(', ') : escrito;
+}
+
+// ===== Fechas importantes: se tocan en el calendario y se escribe qué es. Se guardan como "2027-02-14: Matrimonio", una por línea =====
+const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'setiembre', 'octubre', 'noviembre', 'diciembre'];
+const FECHAS_MAX = 15;
+const iso = (a, m, d) => `${a}-${String(m + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+const hoyIso = () => { const h = new Date(); return iso(h.getFullYear(), h.getMonth(), h.getDate()); };
+let mesVisto = hoyIso().slice(0, 7);
+const leerFechas = () => (document.getElementById('fechasImportantes').value.match(/.+/g) || []).map(l => ({ f: l.slice(0, 10), t: l.slice(12) }));
+function guardarFechas(xs) {
+  document.getElementById('fechasImportantes').value = xs.sort((a, b) => a.f < b.f ? -1 : 1).map(x => x.f + ': ' + x.t).join('\n');
+  saveDraft();
+}
+function pintarFechas(foco) {
+  const [a, m] = mesVisto.split('-').map(Number), hoy = hoyIso(), fechas = leerFechas(), puestas = fechas.map(x => x.f);
+  const dias = new Date(a, m, 0).getDate(), hueco = (new Date(a, m - 1, 1).getDay() + 6) % 7;
+  const cal = document.getElementById('calendario');
+  cal.innerHTML = `<div class="cal-mes"><button type="button" data-mover="-1" aria-label="Mes anterior"${mesVisto <= hoy.slice(0, 7) ? ' disabled' : ''}>‹</button><strong aria-live="polite">${MESES[m - 1]} ${a}</strong><button type="button" data-mover="1" aria-label="Mes siguiente">›</button></div><div class="cal-dias">` +
+    ['Lu', 'Ma', 'Mi', 'Ju', 'Vi', 'Sá', 'Do'].map(d => `<span>${d}</span>`).join('') +
+    Array.from({ length: dias }, (_, i) => { const f = iso(a, m - 1, i + 1); return `<button type="button" data-dia="${f}" aria-pressed="${puestas.includes(f)}" aria-label="${i + 1} de ${MESES[m - 1]}"${i ? '' : ` style="grid-column-start:${hueco + 1}"`}${f < hoy ? ' disabled' : ''}>${i + 1}</button>`; }).join('') + '</div>';
+  const lista = document.getElementById('fechasLista');
+  lista.innerHTML = '';
+  fechas.forEach(x => {
+    const texto = Number(x.f.slice(8)) + ' de ' + MESES[Number(x.f.slice(5, 7)) - 1] + (x.f.slice(0, 4) === hoy.slice(0, 4) ? '' : ' de ' + x.f.slice(0, 4));
+    const fila = document.createElement('div');
+    fila.className = 'fecha-fila';
+    fila.innerHTML = '<label><span></span><input type="text" maxlength="120" placeholder="¿Qué tienes ese día? Ej: viaje hasta el 20"></label><button type="button">×</button>';
+    fila.querySelector('span').textContent = texto;
+    const campo = fila.querySelector('input');
+    campo.value = x.t;
+    campo.dataset.fecha = x.f;
+    campo.addEventListener('input', () => { campo.style.borderColor = ''; guardarFechas(leerFechas().map(y => y.f === x.f ? { f: y.f, t: campo.value } : y)); });
+    const quitar = fila.querySelector('button');
+    quitar.setAttribute('aria-label', 'Quitar el ' + texto);
+    quitar.addEventListener('click', () => { guardarFechas(leerFechas().filter(y => y.f !== x.f)); pintarFechas(); });
+    lista.appendChild(fila);
+    if (foco === x.f) campo.focus();
+  });
+}
+function initFechas() {
+  document.getElementById('calendario').addEventListener('click', e => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    if (b.dataset.mover) {
+      const [a, m] = mesVisto.split('-').map(Number), d = new Date(a, m - 1 + Number(b.dataset.mover), 1);
+      mesVisto = iso(d.getFullYear(), d.getMonth(), 1).slice(0, 7);
+      return pintarFechas();
+    }
+    const f = b.dataset.dia, xs = leerFechas();
+    // Una fecha ya escrita no se borra al tocarla de nuevo: para quitarla está la ×.
+    if (!xs.some(x => x.f === f) && xs.length < FECHAS_MAX) guardarFechas([...xs, { f, t: '' }]);
+    pintarFechas(f);
+  });
+  pintarFechas();
+}
+
+// ===== Un día habitual, comida por comida (mín. 3 casillas, máx. 6) =====
+const EJEMPLOS_DIA = ['Ej: 1 pan francés con 2 huevos fritos y 1 taza de café con 2 cucharaditas de azúcar', 'Ej: medio plato de arroz, 1 filete de pollo del tamaño de mi palma y ensalada con 1 cucharada de aceite', 'Ej: ¼ de plato de arroz, 1 lata de atún y 1 vaso de jugo', 'Ej: 1 yogur y 1 puñado de maní'];
+function addHabitual() {
+  const caja = document.getElementById('habitual'), n = caja.children.length;
+  if (n >= 6) return;
+  const l = document.createElement('label');
+  l.className = 'det-campo';
+  l.innerHTML = `<span>Comida ${n + 1}</span><textarea name="habitual${n}" rows="3" maxlength="600" placeholder="${EJEMPLOS_DIA[Math.min(n, 3)]}"></textarea>`;
+  caja.appendChild(l);
+  const b = document.getElementById('btnAddHabitual');
+  b.textContent = 'Añadir comida ' + (n + 2);
+  b.hidden = n + 1 >= 6;
+}
+const textoHabitual = valores => [0, 1, 2, 3, 4, 5].map(i => [i, String(valores.get('habitual' + i) || '').trim()]).filter(([, t]) => t).map(([i, t]) => `Comida ${i + 1}: ${t}`).join('\n');
 
 // ===== Entrenamiento =====
 const TERMINOS = ['Volumen de entrenamiento', 'Series efectivas', 'Series de aproximación', 'Intensidad (grado de esfuerzo)', 'Repeticiones en reserva (RIR)'];
@@ -259,6 +354,11 @@ function restoreDraft() {
 
     // Restaurar campos de texto, números, fechas, selects y textareas
     if (draft.values) {
+      // Las comidas que añadió necesitan su casilla antes de devolverles el valor
+      for (let i = 3; i < 6; i++) {
+        if (draft.values['mealTime' + i] !== undefined) addMealRow();
+        if (draft.values['habitual' + i] !== undefined) addHabitual();
+      }
       Object.keys(draft.values).forEach(name => {
         const el = form.querySelector(`[name="${name}"]`);
         if (el && el.type !== 'radio' && el.type !== 'checkbox') {
@@ -300,7 +400,10 @@ document.addEventListener('DOMContentLoaded', () => {
   initMeals();
   pintarDetalles();
   pintarEntreno();
+  for (let i = 0; i < 3; i++) addHabitual();
+  document.getElementById('btnAddHabitual').addEventListener('click', () => { addHabitual(); document.getElementById('habitual').lastElementChild.querySelector('textarea').focus(); });
   restoreDraft();
+  initFechas();
   abrirDetalles();
   syncMeals();
   initRanking();
@@ -512,6 +615,15 @@ function validateStep(step) {
     }
   }
 
+  // Preguntas que solo aparecen según lo que marcó: si están a la vista, se completan
+  const vacio = Array.from(stepContainer.querySelectorAll('[data-fecha], input[name$="_cual"], input[name$="_medicina"], #motivoEstres, #pasosDia, #horariosDistintos'))
+    .find(i => i.offsetParent !== null && (!i.value.trim() || !i.checkValidity()));
+  if (vacio && isValid) {
+    vacio.style.borderColor = '#EF5350';
+    vacio.focus();
+    return false;
+  }
+
   // Paso 2 y 5: preguntas de botones que no pueden quedar vacías
   const faltaGrupo = (name) => {
     const c = stepContainer.querySelector(`input[name="${name}"]`);
@@ -521,20 +633,6 @@ function validateStep(step) {
     if (!firstInvalid || c.compareDocumentPosition(firstInvalid) & Node.DOCUMENT_POSITION_FOLLOWING) firstInvalid = c;
   };
   ['antecedentes', 'alEsforzarse', 'alergias', 'lesiones', 'digestion', 'diasNo'].forEach(faltaGrupo);
-  if (step === 2 && isValid) {
-    const sinNombre = Array.from(stepContainer.querySelectorAll('fieldset:not([hidden]) input[name$="_cual"]')).find(i => !i.value.trim());
-    if (sinNombre) {
-      sinNombre.style.borderColor = '#EF5350';
-      sinNombre.focus();
-      return false;
-    }
-    const motivo = document.getElementById('motivoEstres');
-    if (marcados('nivelEstres')[0] !== 'Bajo' && !motivo.value.trim()) {
-      motivo.style.borderColor = '#EF5350';
-      motivo.focus();
-      return false;
-    }
-  }
   if (step === 5 && marcados('diasNo').length >= 7) {
     alert('Necesitas al menos un día libre para entrenar.');
     return false;
@@ -596,7 +694,7 @@ function textoAntecedentes(valores) {
   const alerta = marcados('alEsforzarse').filter(x => x !== 'Ninguna');
   const familia = String(valores.get('antecedentesFamilia') || '').trim();
   const propias = textoDetalle('antecedentes', valores);
-  const mas = [alerta.length ? 'Atención: ' + alerta.join(', ') : '', familia ? 'Familia: ' + familia : ''].filter(Boolean);
+  const mas = [alerta.length ? 'Al entrenar: ' + alerta.join(', ') : '', familia ? 'Familia: ' + familia : ''].filter(Boolean);
   return [propias === 'Ninguna' && mas.length ? '' : propias, ...mas].filter(Boolean).join(' · ');
 }
 
@@ -644,16 +742,15 @@ async function submitOnboarding() {
     whatsapp: formData.get('whatsapp') || '',
     instagram: formData.get('instagram') || '',
     ocupacion: formData.get('ocupacion') || '',
-    fechaImportante: formData.get('fechaImportante') || '',
-    motivoFecha: formData.get('motivoFecha') || '',
+    fechasImportantes: formData.get('fechasImportantes') || '',
     antecedentes: textoAntecedentes(formData),
     horasSueno: formData.get('horasSueno') || '',
     calidadSueno: formData.get('calidadSueno') || '',
     nivelEstres: formData.get('nivelEstres') || '',
-    motivoEstres: formData.get('motivoEstres') || '',
+    motivoEstres: marcados('nivelEstres')[0] === 'Bajo' ? '' : formData.get('motivoEstres') || '',
     alergias: textoDetalle('alergias', formData),
     digestion: getCheckboxValues('digestion'),
-    medicamentos: formData.get('medicamentos') || '',
+    medicamentos: textoMedicamentos(formData),
     regularidadCiclo: formData.get('regularidadCiclo') || '',
     fechaUltimaRegla: formData.get('fechaUltimaRegla') || '',
     sintomasLutea: getCheckboxValues('sintomasLutea'),
@@ -664,7 +761,7 @@ async function submitOnboarding() {
     protActual: formData.get('protActual') || '',
     carboActual: formData.get('carboActual') || '',
     grasaActual: formData.get('grasaActual') || '',
-    dietaActual: formData.get('dietaActual') || '',
+    dietaActual: textoHabitual(formData),
     horariosComidas: formData.get('horariosComidas') || '',
     menuCliente: formData.get('menuCliente') || '',
     horarioDesayuno: formData.get('horarioDesayuno') || '',
@@ -674,6 +771,7 @@ async function submitOnboarding() {
     modoPesajeAlimentos: formData.get('modoPesajeAlimentos') || '',
     diasPesaje: getCheckboxValues('diasPesaje'), // DÍAS DE PESAJE ACORDADOS
     horarioEntreno: textoHorario(formData.get('entrenoDesde'), formData.get('entrenoHasta')),
+    horariosDistintos: marcados('horarioVaria').length ? formData.get('horariosDistintos') || '' : '',
     preEntreno: formData.get('preEntreno') || '',
     proteinasFav: getCheckboxValues('proteinasFav'),
     proteinasEvitar: formData.get('proteinasEvitar') || '',
@@ -697,9 +795,11 @@ async function submitOnboarding() {
     tiempoEntrenando: formData.get('tiempoEntrenando') || '',
     terminos: Object.fromEntries(TERMINOS.map((t, i) => [t, formData.get('term' + i) || ''])),
     lesiones: textoDetalle('lesiones', formData),
+    tiempoSesion: textoTiempo(minutosEntre(formData.get('entrenoDesde'), formData.get('entrenoHasta'))),
+    cardioPasos: formData.get('sabePasos') === 'Sí' ? formData.get('pasosDia') : 'No los sabe: los medirá un día y los enviará por WhatsApp',
     prioridad: marcados('prioridad'), diasNo: marcados('diasNo')
   };
-  ['rutinaActual', 'ejerciciosMolestan', 'tiempoSesion', 'cardioPasos', 'favEspalda', 'favPechoHombro', 'favBicepsTriceps', 'favPierna'].forEach(k => { entreno[k] = String(formData.get(k) || '').trim(); });
+  ['rutinaActual', 'ejerciciosMolestan', 'favEspalda', 'favPechoHombro', 'favBicepsTriceps', 'favPierna'].forEach(k => { entreno[k] = String(formData.get(k) || '').trim(); });
 
   try {
     const enLaApp = (await enviarALaApp(payload)) && (await enviarALaApp(entreno));
@@ -729,8 +829,11 @@ async function submitOnboarding() {
       try { await navigator.clipboard.writeText(link); msg.textContent = 'Enlace copiado. Pégalo donde no se te pierda.'; }
       catch (e) { msg.textContent = link; }
     }));
+    const faltanPasos = formData.get('sabePasos') === 'No';
+    document.getElementById('tareaPasos').hidden = !faltanPasos;
+    document.getElementById('btnEnviarPasos').href = 'https://wa.me/51990601120?text=' + encodeURIComponent(`Hola, Piero. Soy ${payload.nombre.trim()}. Medí mis pasos de un día normal: `);
     document.getElementById('btnAvisarWhatsApp').href = 'https://wa.me/51990601120?text=' + encodeURIComponent(
-      `Hola, soy ${payload.nombre.trim()}. Ya envié mi cuestionario.\n\nMis enlaces para subir fotos:\nFísico: ${fisico}\nGimnasio: ${gym}`);
+      `Hola, Piero. Soy ${payload.nombre.trim()} y ya completé mi cuestionario inicial.\n\nMis enlaces para subir mis fotos:\n\nFotos de mi físico:\n${fisico}\n\nFotos de mi gimnasio:\n${gym}` + (faltanPasos ? '\n\nMe falta medir mis pasos de un día normal. Te los envío por aquí.' : ''));
     document.querySelector('.progress-container').style.display = 'none';
     document.getElementById('exitoTitulo').focus({ preventScroll: true });
     window.scrollTo({ top: 0, behavior: 'smooth' });
