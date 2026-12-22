@@ -7,7 +7,7 @@
 let SPREADSHEET_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbzTcYeMO610XLqb2nJJdSJLRzZd5e2ZrTbsadgWKV67HirPgeRZ7fW5drXb37UrfB41/exec"; 
 
 let currentStep = 1;
-const totalSteps = 5;
+const totalSteps = 6;
 
 // ==========================================
 // AUTOGUARDADO Y RESTAURACIÓN (LocalStorage)
@@ -121,6 +121,91 @@ function initOtrosAlimentos() {
   input.addEventListener('change', () => add(input.value));
   sync();
 }
+
+// ===== Preguntas con botones y detalle: al marcar una opción se abre su detalle; llega a la app como un solo texto =====
+const DETALLES = {
+  antecedentes: {
+    opciones: ['Diabetes o prediabetes', 'Resistencia a la insulina', 'Presión alta', 'Colesterol o triglicéridos altos', 'Tiroides', 'Ovario poliquístico', 'Hígado graso', 'Gastritis o colon irritable', 'Corazón', 'Riñón', 'Asma', 'Anemia', 'Ansiedad o depresión', 'Otra'],
+    campos: [{ k: 'detalle', t: '¿Desde cuándo y cómo la controlas?', ph: 'Ej: desde 2023, con pastilla y control cada 6 meses' }]
+  },
+  alergias: {
+    opciones: ['Lactosa', 'Gluten', 'Huevo', 'Frutos secos', 'Maní', 'Mariscos', 'Pescado', 'Soya', 'Otra'],
+    campos: [
+      { k: 'detalle', t: '¿Qué te pasa cuando lo comes?', ph: 'Ej: me hincho a la hora, me salen ronchas' },
+      { k: 'medico', t: '¿Te lo diagnosticó un médico?', op: ['Sí', 'No'], di: { 'Sí': 'con diagnóstico médico', 'No': 'sin diagnóstico médico' } }
+    ]
+  },
+  lesiones: {
+    opciones: ['Cuello', 'Hombro', 'Codo', 'Muñeca', 'Espalda alta', 'Zona lumbar', 'Cadera', 'Rodilla', 'Tobillo', 'Otra'],
+    campos: [
+      { k: 'lado', t: '¿De qué lado?', op: ['Derecho', 'Izquierdo', 'Ambos'], pre: 'lado ' },
+      { k: 'detalle', t: '¿Qué ejercicio o movimiento te duele?', ph: 'Ej: press inclinado con mancuernas', pre: 'duele en ' },
+      { k: 'parte', t: '¿En qué parte del movimiento?', op: ['Al bajar', 'Abajo del todo', 'Al subir', 'En todo momento', 'Ya no me duele'] },
+      { k: 'medico', t: '¿Qué te dijo un médico o fisioterapeuta? (opcional)', ph: 'Ej: tendinitis, hice 10 sesiones de terapia', pre: 'diagnóstico: ' }
+    ]
+  }
+};
+
+function pintarDetalles() {
+  Object.entries(DETALLES).forEach(([g, d]) => {
+    const chip = (v, extra) => `<label class="chip-item"><input type="checkbox" name="${g}" value="${v}"${extra || ''}><span>${v}</span></label>`;
+    const campo = (n, c) => c.op
+      ? `<div class="det-campo" role="group" aria-label="${c.t}"><span>${c.t}</span><div class="chips-container">${c.op.map(o => `<label class="chip-item"><input type="radio" name="${n}" value="${o}"><span>${o}</span></label>`).join('')}</div></div>`
+      : `<label class="det-campo"><span>${c.t}</span><input type="text" name="${n}" maxlength="250" placeholder="${c.ph}"></label>`;
+    document.querySelector(`[data-detalle="${g}"]`).innerHTML =
+      `<div class="chips-container">${chip('Ninguna', ' data-ninguna')}${d.opciones.map(o => chip(o)).join('')}</div>` +
+      d.opciones.map((o, i) => `<fieldset class="detalle" data-de="${o}" hidden><legend>${o}</legend>${o === 'Otra' ? campo(`${g}_${i}_cual`, { t: '¿Cuál?', ph: 'Escríbela aquí' }) : ''}${d.campos.map(c => campo(`${g}_${i}_${c.k}`, c)).join('')}</fieldset>`).join('');
+  });
+}
+function abrirDetalles() {
+  Object.keys(DETALLES).forEach(g => {
+    const si = marcados(g);
+    document.querySelectorAll(`[data-detalle="${g}"] fieldset`).forEach(f => { f.hidden = !si.includes(f.dataset.de); });
+  });
+}
+const marcados = (name) => Array.from(document.querySelectorAll(`input[name="${name}"]:checked`)).map(c => c.value);
+
+/** "Hombro; lado derecho; duele en press inclinado; al bajar · Rodilla; …". Los ";" y "·" los usa la app para separar lo que se evita. */
+function textoDetalle(g, valores) {
+  const d = DETALLES[g];
+  const elegidas = marcados(g);
+  if (elegidas.includes('Ninguna')) return 'Ninguna';
+  return d.opciones.map((o, i) => {
+    if (!elegidas.includes(o)) return '';
+    const v = k => String(valores.get(`${g}_${i}_${k}`) || '').trim();
+    return [o === 'Otra' ? (v('cual') || 'Otra') : o, ...d.campos.map(c => {
+      const x = v(c.k);
+      if (!x) return '';
+      return c.di ? c.di[x] : (c.pre || '') + (c.op ? x.toLowerCase() : x);
+    })].filter(Boolean).join('; ');
+  }).filter(Boolean).join(' · ');
+}
+
+/** "Noche (19 h a 21 h 30)": con la franja escrita, porque la hoja antigua la busca. */
+function textoHorario(desde, hasta) {
+  const h = t => Number(t.slice(0, 2)) + ' h' + (t.slice(3) === '00' ? '' : ' ' + t.slice(3));
+  const n = Number(desde.slice(0, 2));
+  return (n < 12 ? 'Mañana' : n < 14 ? 'Mediodía' : n < 18 ? 'Tarde' : 'Noche') + ` (${h(desde)} a ${h(hasta)})`;
+}
+
+// ===== Entrenamiento =====
+const TERMINOS = ['Volumen de entrenamiento', 'Series efectivas', 'Series de aproximación', 'Intensidad (grado de esfuerzo)', 'Repeticiones en reserva (RIR)'];
+const MUSCULOS = ['Pectoral', 'Espalda alta', 'Dorsal ancho', 'Bíceps', 'Tríceps', 'Deltoide lateral', 'Deltoide posterior', 'Deltoide anterior', 'Abdominal', 'Cuádriceps', 'Aductores', 'Glúteo', 'Isquiosurales', 'Gemelos'];
+function pintarEntreno() {
+  document.getElementById('terms').innerHTML = TERMINOS.map((t, i) =>
+    `<div class="term-row" role="group" aria-label="${t}"><b>${t}</b><div class="chips-container">${['Sí', 'No'].map(n => `<label class="chip-item"><input type="radio" name="term${i}" value="${n}"><span>${n}</span></label>`).join('')}</div></div>`).join('');
+  document.getElementById('chipsPrioridad').innerHTML = MUSCULOS.map(m => `<label class="chip-item"><input type="checkbox" name="prioridad" value="${m}"><span>${m}</span></label>`).join('');
+  document.getElementById('chipsPrioridad').addEventListener('change', e => { if (marcados('prioridad').length > 3) e.target.checked = false; });
+}
+
+/** "Ninguna" / "Puedo cualquier día" y las demás opciones del grupo se excluyen. */
+function excluirNinguna(e) {
+  const c = e.target;
+  if (c.type !== 'checkbox' || !c.checked) return;
+  document.querySelectorAll(`input[name="${c.name}"]`).forEach(o => {
+    if (o !== c && (c.hasAttribute('data-ninguna') || o.hasAttribute('data-ninguna'))) o.checked = false;
+  });
+}
 const DRAFT_KEY = 'pq_cuestionario_draft';
 
 function saveDraft() {
@@ -213,7 +298,10 @@ function restoreDraft() {
 document.addEventListener('DOMContentLoaded', () => {
   // 1. Restaurar borrador previo si existe
   initMeals();
+  pintarDetalles();
+  pintarEntreno();
   restoreDraft();
+  abrirDetalles();
   syncMeals();
   initRanking();
   initOtrosAlimentos();
@@ -221,7 +309,13 @@ document.addEventListener('DOMContentLoaded', () => {
   const form = document.getElementById('onboardingForm');
   if (form) {
     form.addEventListener('input', saveDraft);
-    form.addEventListener('change', saveDraft);
+    form.addEventListener('change', e => {
+      if (DETALLES[e.target.name] || ['alEsforzarse', 'diasNo'].includes(e.target.name)) excluirNinguna(e);
+      abrirDetalles();
+      const grupo = e.target.closest('.form-group');
+      if (grupo) grupo.classList.remove('falta');
+      saveDraft();
+    });
   }
 
   // Manejo de la selección de "Todos los días"
@@ -322,7 +416,6 @@ function nextStep(step) {
     currentStep = step + 1;
     document.getElementById(`step-${currentStep}`).classList.add('active');
     updateProgress();
-    if (currentStep === 5 && window.renderMenuBuilder) window.renderMenuBuilder();
     window.scrollTo({ top: 100, behavior: 'smooth' });
   }
 }
@@ -373,11 +466,12 @@ function validateStep(step) {
       const radioGroup = stepContainer.querySelectorAll(`input[name="${input.name}"]`);
       const anyChecked = Array.from(radioGroup).some(r => r.checked);
       if (!anyChecked) {
+        input.closest('.form-group').classList.add('falta');
         isValid = false;
         if (!firstInvalid) firstInvalid = input;
       }
     } else if (!input.value || input.value.trim() === '') {
-      input.style.borderColor = '#EF4444';
+      input.style.borderColor = '#EF5350';
       isValid = false;
       if (!firstInvalid) firstInvalid = input;
     } else {
@@ -389,7 +483,7 @@ function validateStep(step) {
   if (step === 1) {
     const sexoChecked = stepContainer.querySelector('input[name="sexo"]:checked');
     if (!sexoChecked) {
-      alert('⚠️ Por favor selecciona tu Sexo Biológico (Hombre o Mujer).');
+      alert('Por favor selecciona tu Sexo Biológico (Hombre o Mujer).');
       const radioGrp = stepContainer.querySelector('.radio-toggle-group');
       if (radioGrp) radioGrp.scrollIntoView({ behavior: 'smooth', block: 'center' });
       return false;
@@ -399,8 +493,8 @@ function validateStep(step) {
     if (pesoInput) {
       const pVal = parseFloat(pesoInput.value);
       if (isNaN(pVal) || pVal < 35 || pVal > 250) {
-        pesoInput.style.borderColor = '#EF4444';
-        alert('⚠️ Por favor ingresa un peso válido entre 35 kg y 250 kg.');
+        pesoInput.style.borderColor = '#EF5350';
+        alert('Por favor ingresa un peso válido entre 35 kg y 250 kg.');
         pesoInput.focus();
         return false;
       }
@@ -410,19 +504,54 @@ function validateStep(step) {
     if (estInput) {
       const eVal = parseFloat(estInput.value);
       if (isNaN(eVal) || eVal < 120 || eVal > 230) {
-        estInput.style.borderColor = '#EF4444';
-        alert('⚠️ Por favor ingresa una estatura válida entre 120 cm y 230 cm.');
+        estInput.style.borderColor = '#EF5350';
+        alert('Por favor ingresa una estatura válida entre 120 cm y 230 cm.');
         estInput.focus();
         return false;
       }
     }
   }
 
+  // Paso 2 y 5: preguntas de botones que no pueden quedar vacías
+  const faltaGrupo = (name) => {
+    const c = stepContainer.querySelector(`input[name="${name}"]`);
+    if (!c || marcados(name).length) return;
+    c.closest('.form-group').classList.add('falta');
+    isValid = false;
+    if (!firstInvalid || c.compareDocumentPosition(firstInvalid) & Node.DOCUMENT_POSITION_FOLLOWING) firstInvalid = c;
+  };
+  ['antecedentes', 'alEsforzarse', 'alergias', 'lesiones', 'digestion', 'diasNo'].forEach(faltaGrupo);
+  if (step === 2 && isValid) {
+    const sinNombre = Array.from(stepContainer.querySelectorAll('fieldset:not([hidden]) input[name$="_cual"]')).find(i => !i.value.trim());
+    if (sinNombre) {
+      sinNombre.style.borderColor = '#EF5350';
+      sinNombre.focus();
+      return false;
+    }
+    const motivo = document.getElementById('motivoEstres');
+    if (marcados('nivelEstres')[0] !== 'Bajo' && !motivo.value.trim()) {
+      motivo.style.borderColor = '#EF5350';
+      motivo.focus();
+      return false;
+    }
+  }
+  if (step === 5 && marcados('diasNo').length >= 7) {
+    alert('Necesitas al menos un día libre para entrenar.');
+    return false;
+  }
+
   // Validación especial para los días de pesaje en Paso 3
   if (step === 3) {
     const pesajeCheckboxes = stepContainer.querySelectorAll('input[name="diasPesaje"]:checked');
     if (pesajeCheckboxes.length === 0) {
-      alert('⚠️ Por favor selecciona al menos un día para pesarte en ayunas (o marca "Todos los días").');
+      alert('Por favor selecciona al menos un día para pesarte en ayunas (o marca "Todos los días").');
+      return false;
+    }
+    const desde = document.getElementById('entrenoDesde'), hasta = document.getElementById('entrenoHasta');
+    if (desde.value && hasta.value && hasta.value <= desde.value) {
+      hasta.style.borderColor = '#EF5350';
+      alert('Revisa tu margen para entrenar: la segunda hora debe ser más tarde que la primera.');
+      hasta.focus();
       return false;
     }
   }
@@ -431,7 +560,7 @@ function validateStep(step) {
   if (step === 4) {
     const proteinasChecked = stepContainer.querySelectorAll('input[name="proteinasFav"]:checked');
     if (proteinasChecked.length === 0) {
-      alert('⚠️ Por favor selecciona al menos una proteína favorita para armar tu plan de comidas.');
+      alert('Por favor selecciona al menos una proteína favorita para armar tu plan de comidas.');
       const sec = document.getElementById('chipsProteinas');
       if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'center' });
       return false;
@@ -439,7 +568,7 @@ function validateStep(step) {
 
     const carbosChecked = stepContainer.querySelectorAll('input[name="carbosFav"]:checked');
     if (carbosChecked.length === 0) {
-      alert('⚠️ Por favor selecciona al menos un carbohidrato favorito.');
+      alert('Por favor selecciona al menos un carbohidrato favorito.');
       const sec = document.getElementById('chipsCarbos');
       if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'center' });
       return false;
@@ -447,7 +576,7 @@ function validateStep(step) {
 
     const grasasChecked = stepContainer.querySelectorAll('input[name="grasasFav"]:checked');
     if (grasasChecked.length === 0) {
-      alert('⚠️ Por favor selecciona al menos una fuente de grasas saludables favorita.');
+      alert('Por favor selecciona al menos una fuente de grasas saludables favorita.');
       const sec = document.getElementById('chipsGrasas');
       if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'center' });
       return false;
@@ -462,17 +591,33 @@ function validateStep(step) {
   return isValid;
 }
 
+/** Enfermedades + lo que siente al esforzarse + su familia, en un solo texto. */
+function textoAntecedentes(valores) {
+  const alerta = marcados('alEsforzarse').filter(x => x !== 'Ninguna');
+  const familia = String(valores.get('antecedentesFamilia') || '').trim();
+  const propias = textoDetalle('antecedentes', valores);
+  const mas = [alerta.length ? 'Atención: ' + alerta.join(', ') : '', familia ? 'Familia: ' + familia : ''].filter(Boolean);
+  return [propias === 'Ninguna' && mas.length ? '' : propias, ...mas].filter(Boolean).join(' · ');
+}
+
+/** Primero nutrición (crea su carpeta) y después entrenamiento, que la necesita. */
+async function enviarAGoogle(nutricion, entreno) {
+  const manda = (d) => fetch(SPREADSHEET_WEBHOOK_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(d) });
+  await manda(nutricion);
+  await manda(entreno);
+}
+
 /**
- * Envío final del cuestionario a Google Sheets
+ * Envío final: las respuestas van a la app y una copia a Google
  */
 async function submitOnboarding() {
-  if (!validateStep(5)) {
+  if (!validateStep(6)) {
     return;
   }
 
   const btnSubmit = document.getElementById('btnSubmit');
   btnSubmit.disabled = true;
-  btnSubmit.innerHTML = '⏳ Enviando al sistema...';
+  btnSubmit.innerHTML = 'Enviando al sistema...';
 
   // Recolectar datos
   const form = document.getElementById('onboardingForm');
@@ -499,7 +644,14 @@ async function submitOnboarding() {
     whatsapp: formData.get('whatsapp') || '',
     instagram: formData.get('instagram') || '',
     ocupacion: formData.get('ocupacion') || '',
-    alergias: formData.get('alergias') || '',
+    fechaImportante: formData.get('fechaImportante') || '',
+    motivoFecha: formData.get('motivoFecha') || '',
+    antecedentes: textoAntecedentes(formData),
+    horasSueno: formData.get('horasSueno') || '',
+    calidadSueno: formData.get('calidadSueno') || '',
+    nivelEstres: formData.get('nivelEstres') || '',
+    motivoEstres: formData.get('motivoEstres') || '',
+    alergias: textoDetalle('alergias', formData),
     digestion: getCheckboxValues('digestion'),
     medicamentos: formData.get('medicamentos') || '',
     regularidadCiclo: formData.get('regularidadCiclo') || '',
@@ -520,8 +672,8 @@ async function submitOnboarding() {
     horarioCena: formData.get('horarioCena') || '',
     balanzaCocina: formData.get('balanzaCocina') || '',
     modoPesajeAlimentos: formData.get('modoPesajeAlimentos') || '',
-    diasPesaje: getCheckboxValues('diasPesaje'), // ⚖️ DÍAS DE PESAJE ACORDADOS
-    horarioEntreno: formData.get('horarioEntreno') || '',
+    diasPesaje: getCheckboxValues('diasPesaje'), // DÍAS DE PESAJE ACORDADOS
+    horarioEntreno: textoHorario(formData.get('entrenoDesde'), formData.get('entrenoHasta')),
     preEntreno: formData.get('preEntreno') || '',
     proteinasFav: getCheckboxValues('proteinasFav'),
     proteinasEvitar: formData.get('proteinasEvitar') || '',
@@ -539,22 +691,24 @@ async function submitOnboarding() {
     notas: formData.get('notas') || ''
   };
 
-  console.log("📤 Enviando datos de onboarding:", payload);
+  const entreno = {
+    tipo: 'entrenamiento',
+    nombre: payload.nombre, email: payload.email,
+    tiempoEntrenando: formData.get('tiempoEntrenando') || '',
+    terminos: Object.fromEntries(TERMINOS.map((t, i) => [t, formData.get('term' + i) || ''])),
+    lesiones: textoDetalle('lesiones', formData),
+    prioridad: marcados('prioridad'), diasNo: marcados('diasNo')
+  };
+  ['rutinaActual', 'ejerciciosMolestan', 'tiempoSesion', 'cardioPasos', 'favEspalda', 'favPechoHombro', 'favBicepsTriceps', 'favPierna'].forEach(k => { entreno[k] = String(formData.get(k) || '').trim(); });
 
   try {
-    await enviarALaApp(payload);
-    if (SPREADSHEET_WEBHOOK_URL && SPREADSHEET_WEBHOOK_URL.trim() !== "") {
-      // Enviar por POST a Google Apps Script
-      await fetch(SPREADSHEET_WEBHOOK_URL, {
-        method: 'POST',
-        mode: 'no-cors',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify(payload)
-      });
-    } else {
-      // Modo local / Preview (simulado 1 seg)
-      await new Promise(r => setTimeout(r, 1000));
-    }
+    const enLaApp = (await enviarALaApp(payload)) && (await enviarALaApp(entreno));
+    // Google crea la carpeta de sus fotos y tarda uno o dos minutos: si la app ya tiene todo, el atleta no espera.
+    const google = enviarAGoogle(payload, entreno);
+    if (!enLaApp) await google;
+    const estado = document.getElementById('estadoCarpeta');
+    estado.textContent = 'Estoy preparando tu carpeta de fotos: espera unos 2 minutos antes de subirlas y no cierres esta página.';
+    google.then(() => { estado.textContent = 'Tu carpeta está lista: ya puedes subir tus fotos.'; }, () => { estado.textContent = 'Tus respuestas ya llegaron. Si al subir las fotos te dice que no encuentra tu correo, inténtalo más tarde.'; });
 
     // Éxito: Limpiar borrador guardado
     localStorage.removeItem(DRAFT_KEY);
@@ -564,49 +718,28 @@ async function submitOnboarding() {
     const successScreen = document.getElementById('successScreen');
     successScreen.style.display = 'block';
 
-    // Lanzar confeti
-    if (typeof confetti === 'function') {
-      confetti({
-        particleCount: 120,
-        spread: 80,
-        origin: { y: 0.6 }
-      });
-    }
-
-    // Configurar enlace de WhatsApp directo para el Coach
-    const coachPhone = "51990601120";
-    const cleanNombre = payload.nombre ? payload.nombre.trim() : "";
-    const cleanObjetivo = payload.objetivo ? payload.objetivo.trim() : "";
-
-    const msgWhatsApp = encodeURIComponent(
-      `Hola Coach, acabo de completar mi cuestionario inicial para comenzar con mi plan.\n\n` +
-      `👤 Nombre: ${cleanNombre}\n` +
-      `🎯 Objetivo: ${cleanObjetivo}`
-    );
-    const linkWhatsApp = `https://wa.me/${coachPhone}?text=${msgWhatsApp}`;
-    document.getElementById('btnAvisarWhatsApp').href = linkWhatsApp;
-    const btnEnt = document.getElementById('btnEntrenamiento');
-    if (btnEnt) btnEnt.href = 'entrenamiento.html?from=nutri&e=' + encodeURIComponent(String(payload.email || '').trim().toLowerCase()) + '&n=' + encodeURIComponent(payload.nombre || '');
-
-    const btnFis = document.getElementById('btnFotosFisico');
-    if (btnFis) {
-      btnFis.href = 'fotos-fisico.html?e=' + encodeURIComponent(String(payload.email || '').trim().toLowerCase());
-      document.getElementById('linkFotosFisico').value = new URL(btnFis.getAttribute('href'), location.href).href;
-      document.getElementById('btnCopiarFisico').addEventListener('click', async () => {
-        const link = new URL(btnFis.getAttribute('href'), location.href).href;
-        const msg = document.getElementById('copiadoFisico');
-        try { await navigator.clipboard.writeText(link); msg.textContent = '✅ Link copiado. Pégalo en tu navegador cuando tengas las fotos.'; }
-        catch (e) { msg.textContent = link; }
-      });
-    }
-
-    window.scrollTo({ top: 100, behavior: 'smooth' });
+    // Sus dos enlaces de fotos: se abren, se copian o quedan guardados en el chat de WhatsApp
+    const correo = encodeURIComponent(String(payload.email).trim().toLowerCase());
+    document.getElementById('btnFotosFisico').href = 'fotos-fisico.html?e=' + correo;
+    document.getElementById('btnFotosGym').href = 'fotos.html?e=' + correo;
+    const fisico = document.getElementById('btnFotosFisico').href, gym = document.getElementById('btnFotosGym').href;
+    document.querySelectorAll('[data-copiar]').forEach(b => b.addEventListener('click', async () => {
+      const link = document.getElementById(b.dataset.copiar).href;
+      const msg = document.getElementById('copiado');
+      try { await navigator.clipboard.writeText(link); msg.textContent = 'Enlace copiado. Pégalo donde no se te pierda.'; }
+      catch (e) { msg.textContent = link; }
+    }));
+    document.getElementById('btnAvisarWhatsApp').href = 'https://wa.me/51990601120?text=' + encodeURIComponent(
+      `Hola, soy ${payload.nombre.trim()}. Ya envié mi cuestionario.\n\nMis enlaces para subir fotos:\nFísico: ${fisico}\nGimnasio: ${gym}`);
+    document.querySelector('.progress-container').style.display = 'none';
+    document.getElementById('exitoTitulo').focus({ preventScroll: true });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
 
   } catch (error) {
     console.error("Error al enviar el formulario:", error);
-    alert("No pudimos enviar tus respuestas por un problema de conexión. No se perdieron: siguen en esta página. Revisa tu internet y toca \"Reintentar Envío\". Si no funciona, avisa a tu coach por WhatsApp.");
+    alert("No pudimos enviar tus respuestas por un problema de conexión. No se perdieron: siguen en esta página. Revisa tu internet y toca \"Reintentar Envío\". Si no funciona, escríbeme por WhatsApp.");
     btnSubmit.disabled = false;
-    btnSubmit.innerHTML = '🚀 Reintentar Envío';
+    btnSubmit.innerHTML = 'Reintentar Envío';
   }
 }
 
@@ -632,7 +765,7 @@ function addMealRow(valor) {
   row.appendChild(inp);
   list.appendChild(row);
   const btn = document.getElementById('btnAddMeal');
-  if (btn) { btn.style.display = list.children.length >= MEALS_MAX ? 'none' : ''; btn.textContent = '➕ Añadir comida ' + (list.children.length + 1); }
+  if (btn) { btn.style.display = list.children.length >= MEALS_MAX ? 'none' : ''; btn.textContent = 'Añadir comida ' + (list.children.length + 1); }
 }
 function initMeals() {
   const list = document.getElementById('mealsList');

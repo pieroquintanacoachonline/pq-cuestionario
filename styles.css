@@ -4,24 +4,22 @@
    ========================================================================== */
 
 :root {
-  --pq-blue: #002875;
-  --pq-blue-light: #003BB4;
-  --pq-electric: #2563EB;
-  --pq-cyan: #00F0FF;
-  --pq-gold: #F59E0B;
-  --pq-emerald: #10B981;
-  
-  --bg-dark: #080D1A;
-  --card-bg: rgba(15, 23, 42, 0.88);
-  --card-border: rgba(59, 130, 246, 0.22);
-  --input-bg: #131E36;
-  --input-border: #24355A;
-  --input-focus: #3B82F6;
-  
+  --pq-blue: #0B40CE;
+  --pq-electric: #0B40CE;
+  --pq-cyan: #688EDA;
+  --pq-emerald: #3FB68B;
+
+  --bg-dark: #07080A;
+  --card-bg: #111318;
+  --card-border: #1E2330;
+  --input-bg: #1A1E27;
+  --input-border: #2A3142;
+  --input-focus: #688EDA;
+
   --text-main: #F8FAFC;
   --text-muted: #94A3B8;
-  --text-dim: #64748B;
-  
+  --text-dim: #94A3B8;
+
   --radius-sm: 8px;
   --radius-md: 14px;
   --radius-lg: 20px;
@@ -38,7 +36,7 @@
 }
 
 body {
-  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-family: 'Inter', sans-serif;
   background-color: var(--bg-dark);
   color: var(--text-main);
   min-height: 100vh;
@@ -186,7 +184,7 @@ body {
 }
 
 .fallback-logo {
-  font-family: 'Outfit', sans-serif;
+  font-family: 'Anton', sans-serif;
   font-size: 22px;
   font-weight: 800;
   letter-spacing: 2px;
@@ -199,7 +197,7 @@ body {
 }
 
 .brand-title {
-  font-family: 'Outfit', sans-serif;
+  font-family: 'Anton', sans-serif;
   font-size: 22px;
   font-weight: 700;
   color: #FFFFFF;
@@ -313,7 +311,7 @@ body {
 }
 
 .step-header h2 {
-  font-family: 'Outfit', sans-serif;
+  font-family: 'Anton', sans-serif;
   font-size: 21px;
   font-weight: 700;
   color: #FFFFFF;
@@ -329,7 +327,7 @@ body {
 /* Inputs y Grids */
 .input-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 16px;
 }
 
@@ -662,7 +660,7 @@ textarea {
 }
 
 .success-title {
-  font-family: 'Outfit', sans-serif;
+  font-family: 'Anton', sans-serif;
   font-size: 24px;
   font-weight: 800;
   color: #FFFFFF;
@@ -728,7 +726,7 @@ textarea {
   }
 
   .input-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 14px;
   }
 
@@ -842,3 +840,53 @@ textarea {
 .menu-copy { margin: 8px 0; max-width: 320px; }
 .menu-grupo { margin: 8px 0; border-top: 1px dashed rgba(148,163,184,0.3); padding-top: 6px; }
 .menu-grupo summary { cursor: pointer; font-weight: 600; padding: 6px 0; }
+/* ===== Marca PQ y cuestionario único (2026-12-22) ===== */
+body { background: radial-gradient(circle at 100% 0, rgba(11,64,206,.35), transparent 55%) no-repeat, var(--bg-dark); }
+.ambient-glow { display: none; }
+.brand-title, .step-header h2, .success-title { font-weight: 400; text-transform: uppercase; letter-spacing: .01em; line-height: 1.05; }
+.brand-title { font-size: 32px; }
+.brand-title em { font-style: normal; color: var(--pq-cyan); }
+.step-header h2 { font-size: 26px; }
+.progress-bar-fill, .btn-primary, .btn-primary:hover, .btn-submit, .btn-submit:hover, .radio-toggle input:checked + .toggle-btn, .all-days-chip input:checked + span { background: #0B40CE; box-shadow: none; }
+.progress-bar-track { background: #1A1E27; }
+.btn-secondary { background: #1A1E27; border-color: #2A3142; color: var(--text-main); }
+.btn { min-height: 46px; border-radius: 14px; text-decoration: none; }
+.step-badge { background: none; border: 0; padding: 0; color: var(--pq-cyan); letter-spacing: .06em; }
+.chip-item span, .all-days-chip span { background: var(--input-bg); border-color: var(--input-border); color: #D5DCE8; font-size: 14px; padding: 10px 15px; }
+.chip-item input:checked + span { background: #0B40CE; border-color: #688EDA; box-shadow: none; }
+.highlight-group, .conditional-card { background: rgba(255,255,255,.03); border: 1px solid var(--input-border); box-shadow: none; }
+.conditional-badge { background: none; color: var(--text-main); padding: 0; }
+label { font-size: 15px; line-height: 1.35; }
+.highlight-label { font-size: 15px !important; }
+.field-hint, .highlight-desc, .step-header p { font-size: 13px; }
+input[type="text"], input[type="email"], input[type="number"], input[type="tel"], input[type="date"], input[type="time"], select, textarea, .tag-input input { font-size: 16px; border-radius: 12px; color-scheme: dark; }
+/* Se pueden elegir con el teclado y los leen los lectores de pantalla */
+.chip-item, .radio-toggle { position: relative; }
+.chip-item input, .radio-toggle input { display: block; position: absolute; opacity: 0; width: 1px; height: 1px; }
+.chip-item input:focus-visible + span, .radio-toggle input:focus-visible + .toggle-btn, .btn:focus-visible { outline: 2px solid #A9C1F2; outline-offset: 2px; }
+.falta > label:first-child { color: #F2A3A1; }
+.falta > label:first-child::after { content: ' Falta responder'; font-size: 12px; font-weight: 500; }
+.aviso { border-left: 3px solid var(--pq-cyan); padding: 2px 0 2px 14px; margin-bottom: 26px; font-size: 14px; line-height: 1.55; color: #D5DCE8; }
+.aviso p + p { margin-top: 6px; }
+.detalle { border: 1px solid var(--input-border); border-radius: 14px; padding: 8px 14px 14px; margin-top: 12px; min-width: 0; }
+.detalle legend { padding: 0 6px; font-weight: 700; color: var(--pq-cyan); font-size: 14px; }
+.det-campo { display: block; margin: 10px 0 0; font-size: 14px; font-weight: 500; color: #D5DCE8; }
+.det-campo > span { display: block; margin-bottom: 6px; }
+.margen-horas { display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--text-muted); }
+.margen-horas input { flex: 1; min-width: 0; padding-left: 8px; padding-right: 8px; }
+.pila { display: grid; gap: 8px; }
+.term-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 0; border-bottom: 1px solid var(--input-border); font-size: 14px; }
+.success-screen { text-align: left; padding: 6px 0; }
+.success-title { font-size: 30px; outline: none; }
+.success-msg { font-size: 15px; margin: 0 0 22px; max-width: none; }
+.tarjeta { border: 1px solid var(--input-border); border-radius: 18px; padding: 18px; margin-bottom: 18px; font-size: 14px; line-height: 1.5; }
+.tarjeta h3 { font-size: 18px; margin-bottom: 4px; }
+.foto-fila { border-top: 1px solid var(--input-border); margin-top: 14px; padding-top: 14px; }
+.foto-fila small { display: block; color: var(--text-muted); font-size: 13px; }
+.foto-botones { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.foto-botones .btn { flex: 1 1 130px; }
+.whatsapp-alert-box { background: rgba(255,255,255,.03); border-color: var(--input-border); }
+.whatsapp-alert-box p { color: #D5DCE8; }
+/* Con "span 2" el celular abría una segunda columna */
+.full-width, .conditional-card { grid-column: 1 / -1; }
+.chip-item { margin-bottom: 0; }

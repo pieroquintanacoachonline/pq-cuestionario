@@ -141,7 +141,7 @@ form.addEventListener('submit', async (ev) => {
   $('linkFotos').value = new URL($('btnFotos').getAttribute('href'), location.href).href;
   $('btnCopiar').addEventListener('click', async () => {
     const link = new URL($('btnFotos').getAttribute('href'), location.href).href;
-    try { await navigator.clipboard.writeText(link); $('copiado').textContent = '✅ Link copiado. Pégalo en tu navegador cuando tengas las fotos.'; }
+    try { await navigator.clipboard.writeText(link); $('copiado').textContent = 'Link copiado. Pégalo en tu navegador cuando tengas las fotos.'; }
     catch (e) { $('copiado').textContent = link; }
   });
   if (document.querySelector('.progress-container')) document.querySelector('.progress-container').style.display = 'none';

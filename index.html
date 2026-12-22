@@ -6,7 +6,7 @@
   <title>PQ Coach Online · Cuestionario Inicial del Atleta</title>
   <meta property="og:type" content="website">
   <meta property="og:title" content="PQ Coach Online · Cuestionario Inicial del Atleta">
-  <meta property="og:description" content="Llena tu cuestionario para que tu coach arme tu plan personalizado.">
+  <meta property="og:description" content="Llena tu cuestionario y armo tu plan.">
   <meta property="og:image" content="https://pq-cuestionario-web.pieroquintana-coachonline.workers.dev/logo-share.png">
   <meta property="og:url" content="https://cuestionario.pqcoachonline.com">
   <meta property="og:image:width" content="600">
@@ -15,10 +15,8 @@
   <link rel="icon" href="logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
-  <!-- Canvas Confetti para efecto de celebración -->
-  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
 </head>
 <body>
   <!-- Fondo con degradado ambiental y efectos de luz -->
@@ -31,10 +29,10 @@
       <header class="brand-header">
         <div class="logo-wrapper">
           <img src="logo.png" alt="PQ Coach Online Logo" class="brand-logo" onerror="this.style.display='none'; document.getElementById('text-fallback-logo').style.display='block';">
-          <div id="text-fallback-logo" class="fallback-logo" style="display:none;">⚡ PQ COACH ONLINE</div>
+          <div id="text-fallback-logo" class="fallback-logo" style="display:none;">PQ COACH ONLINE</div>
         </div>
-        <h1 class="brand-title">Cuestionario Inicial del Atleta</h1>
-        <p class="brand-subtitle">Tu hoja de ruta 100% personalizada</p>
+        <h1 class="brand-title">Tu cuestionario <em>inicial</em></h1>
+        <p class="brand-subtitle">Uno solo, para tu dieta y tu entrenamiento</p>
         
         <!-- Progress Bar -->
         <div class="progress-container">
@@ -44,9 +42,10 @@
           <div class="step-indicators" id="stepIndicators">
             <span class="step-pill active" data-step="1">1. Datos</span>
             <span class="step-pill" data-step="2">2. Salud</span>
-            <span class="step-pill" data-step="3">3. Rutina & Pesaje</span>
-            <span class="step-pill" data-step="4">4. Gustos</span>
-            <span class="step-pill" data-step="5">5. Menú & Final</span>
+            <span class="step-pill" data-step="3">3. Tu día</span>
+            <span class="step-pill" data-step="4">4. Comida</span>
+            <span class="step-pill" data-step="5">5. Entreno</span>
+            <span class="step-pill" data-step="6">6. Final</span>
           </div>
         </div>
       </header>
@@ -59,31 +58,15 @@
           <!-- PASO 1: DATOS BÁSICOS & CONTACTO                     -->
           <!-- ==================================================== -->
           <div class="form-step active" id="step-1">
-            <!-- Guía corta del recorrido completo -->
-            <div class="ruta-guia" style="margin-bottom:18px;padding:16px;border:1px solid rgba(255,255,255,.14);border-radius:16px;background:rgba(255,255,255,.04)">
-              <p style="margin:0 0 12px;font-weight:700;letter-spacing:.02em">Así es el proceso para recibir tu plan</p>
-              <div style="display:flex;align-items:stretch;gap:4px">
-                <div style="flex:1;min-width:0;padding:10px 4px;border-radius:12px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(59,130,246,.18);border:1px solid rgba(59,130,246,.5)"><div style="font-size:1.4rem">🥗</div><strong style="display:block;font-size:.78rem;margin-top:4px;line-height:1.2">Nutrición</strong><small style="display:block;opacity:.8;font-size:.68rem;margin-top:2px">Este cuestionario</small></div>
-                <span style="opacity:.6;font-size:1rem;align-self:center">→</span>
-                <div style="flex:1;min-width:0;padding:10px 4px;border-radius:12px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14)"><div style="font-size:1.4rem">📸</div><strong style="display:block;font-size:.78rem;margin-top:4px;line-height:1.2">Fotos del físico</strong></div>
-                <span style="opacity:.6;font-size:1rem;align-self:center">→</span>
-                <div style="flex:1;min-width:0;padding:10px 4px;border-radius:12px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14)"><div style="font-size:1.4rem">🏋️</div><strong style="display:block;font-size:.78rem;margin-top:4px;line-height:1.2">Entrenamiento</strong></div>
-                <span style="opacity:.6;font-size:1rem;align-self:center">→</span>
-                <div style="flex:1;min-width:0;padding:10px 4px;border-radius:12px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(255,255,255,.03);border:1px dashed rgba(255,255,255,.22)"><div style="font-size:1.4rem">🏢</div><strong style="display:block;font-size:.78rem;margin-top:4px;line-height:1.2">Fotos de la maquinaria</strong><small style="display:block;opacity:.8;font-size:.68rem;margin-top:2px">Opcional</small></div>
-              </div>
-              <p style="margin:12px 0 0;font-size:.9rem;line-height:1.45">Al terminar cada cuestionario <strong>no cierres la página</strong>: ahí estará el link para subir tus fotos. Tu plan estará listo en <strong style="color:#93c5fd">24 a 72 horas</strong> después de enviar tus cuestionarios y fotos.</p>
-            </div>
-            
-            <!-- Consejo del Coach integrado en el flujo -->
-            <div class="coach-tip-banner">
-              <span class="tip-icon">💡</span>
-              <p><strong>Importante:</strong> sé lo más transparente y sincero posible. En este cuestionario no hay respuestas buenas ni malas, solo un contexto individual para diseñar un plan personalizado.</p>
+            <div class="aviso">
+              <p><strong>Son unos 15 minutos.</strong> Tus respuestas se guardan solas en este teléfono: si te interrumpen, vuelve a este mismo enlace y sigues donde te quedaste.</p>
+              <p>No hay respuestas buenas ni malas. Mientras más sincero seas, mejor te armo el plan.</p>
             </div>
 
             <div class="step-header">
-              <span class="step-badge">Paso 1 de 5</span>
-              <h2>Tus Datos Básicos & Contacto</h2>
-              <p>Información esencial para calcular tu gasto metabólico y configurar tu expediente.</p>
+              <span class="step-badge">Paso 1 de 6</span>
+              <h2>Tus datos</h2>
+              <p>Los uso para calcular cuánta energía gastas.</p>
             </div>
 
             <div class="input-grid">
@@ -93,15 +76,15 @@
               </div>
 
               <div class="form-group full-width">
-                <label for="objetivo">🎯 ¿Cuál es tu objetivo principal? <span class="req">*</span></label>
+                <label for="objetivo">¿Cuál es tu objetivo principal? <span class="req">*</span></label>
                 <textarea id="objetivo" name="objetivo" rows="2" placeholder="Ej: Perder grasa abdominal, mantener masa muscular y definir..." required></textarea>
                 <small class="field-hint">Redacta con claridad lo que deseas lograr con tu asesoramiento.</small>
               </div>
 
               <div class="form-group full-width">
-                <label for="email">✉️ Correo Electrónico (Gmail de preferencia) <span class="req">*</span></label>
+                <label for="email">Correo Electrónico (Gmail de preferencia) <span class="req">*</span></label>
                 <input type="email" id="email" name="email" placeholder="tu_correo@gmail.com" required autocomplete="email">
-                <small class="field-hint">📌 <strong>Muy importante:</strong> A este correo se te compartirá el acceso directo a tus hojas de cálculo, seguimiento y plan.</small>
+                <small class="field-hint">Con este correo entras a la aplicación, donde verás tu dieta, tu entrenamiento y tu progreso. Revisa que esté bien escrito.</small>
               </div>
 
               <div class="form-group">
@@ -114,11 +97,11 @@
                 <div class="radio-toggle-group">
                   <label class="radio-toggle">
                     <input type="radio" name="sexo" value="Hombre" required>
-                    <span class="toggle-btn"><span class="symbol">♂</span> Hombre</span>
+                    <span class="toggle-btn"><span class="symbol"></span> Hombre</span>
                   </label>
                   <label class="radio-toggle">
                     <input type="radio" name="sexo" value="Mujer" required>
-                    <span class="toggle-btn"><span class="symbol">♀</span> Mujer</span>
+                    <span class="toggle-btn"><span class="symbol"></span> Mujer</span>
                   </label>
                 </div>
                 <small class="field-hint">Esencial para el cálculo preciso de tu gasto metabólico basal.</small>
@@ -143,7 +126,7 @@
               <div class="form-group">
                 <label for="whatsapp">WhatsApp de Contacto <span class="req">*</span></label>
                 <input type="tel" id="whatsapp" name="whatsapp" placeholder="+51 999 999 999" required autocomplete="tel">
-                <small class="field-hint">Aquí recibirás tu plan y seguimiento directo de tu coach.</small>
+                <small class="field-hint">Por aquí te aviso cuando tu plan esté listo.</small>
               </div>
 
               <div class="form-group">
@@ -155,13 +138,21 @@
                 <label for="ocupacion">¿A qué te dedicas? (Ocupación)</label>
                 <input type="text" id="ocupacion" name="ocupacion" placeholder="Ej: Estudiante, oficinista, trabajo de pie...">
               </div>
+
+              <div class="form-group">
+                <label for="fechaImportante">¿Tienes alguna fecha importante? (opcional)</label>
+                <input type="date" id="fechaImportante" name="fechaImportante">
+              </div>
+              <div class="form-group">
+                <label for="motivoFecha">¿Qué es?</label>
+                <input type="text" id="motivoFecha" name="motivoFecha" maxlength="120" placeholder="Ej: matrimonio, viaje, sesión de fotos">
+              </div>
             </div>
 
             <div class="step-actions">
               <div></div>
               <button type="button" class="btn btn-primary" onclick="nextStep(1)">
-                Siguiente: Salud & Digestión ➔
-              </button>
+                Siguiente: Salud               </button>
             </div>
           </div>
 
@@ -170,15 +161,73 @@
           <!-- ==================================================== -->
           <div class="form-step" id="step-2">
             <div class="step-header">
-              <span class="step-badge">Paso 2 de 5</span>
-              <h2>Tu Salud, Digestión & Medicación</h2>
-              <p>Queremos que no solo te veas bien, sino que tu digestión y energía funcionen al 100%.</p>
+              <span class="step-badge">Paso 2 de 6</span>
+              <h2>Tu salud y descanso</h2>
+              <p>Solo lo veo yo. Me ayuda a entender qué puede frenar tu progreso y a no pedirte algo que te haga daño.</p>
             </div>
 
             <div class="input-grid">
               <div class="form-group full-width">
-                <label for="alergias">¿Tienes alguna alergia o intolerancia alimentaria diagnosticada? <span class="req">*</span></label>
-                <textarea id="alergias" name="alergias" rows="2" placeholder="Ej: Intolerancia severa a la lactosa, alergia a frutos secos (o pon 'Ninguna')" required></textarea>
+                <label>¿Tienes alguna enfermedad o antecedente de salud? <span class="req">*</span></label>
+                <small class="field-hint">Marca lo que te haya dicho un médico. Al marcar, te pido un detalle.</small>
+                <div data-detalle="antecedentes"></div>
+              </div>
+
+              <div class="form-group full-width">
+                <label>¿Te pasa algo de esto? <span class="req">*</span></label>
+                <div class="chips-container">
+                  <label class="chip-item"><input type="checkbox" name="alEsforzarse" value="Dolor en el pecho al esforzarme"><span>Dolor en el pecho al esforzarme</span></label>
+                  <label class="chip-item"><input type="checkbox" name="alEsforzarse" value="Mareos o desmayos"><span>Mareos o desmayos</span></label>
+                  <label class="chip-item"><input type="checkbox" name="alEsforzarse" value="Un médico me pidió evitar el ejercicio intenso"><span>Un médico me pidió evitar el ejercicio intenso</span></label>
+                  <label class="chip-item"><input type="checkbox" name="alEsforzarse" value="Ninguna" data-ninguna><span>Nada de esto</span></label>
+                </div>
+              </div>
+
+              <div class="form-group full-width">
+                <label for="antecedentesFamilia">¿Tus padres o hermanos tienen diabetes, presión alta o problemas del corazón? (opcional)</label>
+                <input type="text" id="antecedentesFamilia" name="antecedentesFamilia" maxlength="300" placeholder="Ej: mi papá tiene diabetes tipo 2">
+              </div>
+
+              <div class="form-group full-width">
+                <label>¿Tienes alguna alergia o intolerancia a un alimento? <span class="req">*</span></label>
+                <div data-detalle="alergias"></div>
+              </div>
+
+              <div class="form-group full-width">
+                <label>¿Tienes o has tenido alguna lesión o molestia? <span class="req">*</span></label>
+                <small class="field-hint">Marca la zona y cuéntame qué movimiento la despierta. Así elijo ejercicios que puedas hacer sin dolor.</small>
+                <div data-detalle="lesiones"></div>
+              </div>
+
+              <div class="form-group full-width">
+                <label>¿Cuántas horas duermes normalmente? <span class="req">*</span></label>
+                <div class="chips-container">
+                  <label class="chip-item"><input type="radio" name="horasSueno" value="Menos de 5 h" required><span>Menos de 5 h</span></label>
+                  <label class="chip-item"><input type="radio" name="horasSueno" value="5 a 6 h" required><span>5 a 6 h</span></label>
+                  <label class="chip-item"><input type="radio" name="horasSueno" value="6 a 7 h" required><span>6 a 7 h</span></label>
+                  <label class="chip-item"><input type="radio" name="horasSueno" value="7 a 8 h" required><span>7 a 8 h</span></label>
+                  <label class="chip-item"><input type="radio" name="horasSueno" value="Más de 8 h" required><span>Más de 8 h</span></label>
+                </div>
+              </div>
+
+              <div class="form-group full-width">
+                <label>¿Cómo descansas? <span class="req">*</span></label>
+                <div class="chips-container">
+                  <label class="chip-item"><input type="radio" name="calidadSueno" value="Me despierto descansado" required><span>Me despierto descansado</span></label>
+                  <label class="chip-item"><input type="radio" name="calidadSueno" value="Más o menos" required><span>Más o menos</span></label>
+                  <label class="chip-item"><input type="radio" name="calidadSueno" value="Me despierto cansado" required><span>Me despierto cansado</span></label>
+                </div>
+              </div>
+
+              <div class="form-group full-width">
+                <label>¿Cómo consideras tu nivel de estrés? <span class="req">*</span></label>
+                <div class="chips-container">
+                  <label class="chip-item"><input type="radio" name="nivelEstres" value="Bajo" required><span>Bajo</span></label>
+                  <label class="chip-item"><input type="radio" name="nivelEstres" value="Medio" required><span>Medio</span></label>
+                  <label class="chip-item"><input type="radio" name="nivelEstres" value="Alto" required><span>Alto</span></label>
+                  <label class="chip-item"><input type="radio" name="nivelEstres" value="Muy alto" required><span>Muy alto</span></label>
+                </div>
+                <input type="text" id="motivoEstres" name="motivoEstres" maxlength="300" aria-label="¿Por qué?" placeholder="¿Por qué? Ej: exámenes, mucho trabajo, duermo a mi bebé" style="margin-top:10px">
               </div>
 
               <div class="form-group full-width">
@@ -187,27 +236,27 @@
                 <div class="chips-container" id="chipsDigestion">
                   <label class="chip-item">
                     <input type="checkbox" name="digestion" value="Digestión ligera y sin molestias">
-                    <span>✨ Ligera y sin molestias</span>
+                    <span>Ligera y sin molestias</span>
                   </label>
                   <label class="chip-item">
                     <input type="checkbox" name="digestion" value="Reflujo o acidez ocasional">
-                    <span>🔥 Reflujo o acidez</span>
+                    <span>Reflujo o acidez</span>
                   </label>
                   <label class="chip-item">
                     <input type="checkbox" name="digestion" value="Hinchazón o distensión abdominal">
-                    <span>🎈 Hinchazón después de comer</span>
+                    <span>Hinchazón después de comer</span>
                   </label>
                   <label class="chip-item">
                     <input type="checkbox" name="digestion" value="Gases frecuentes">
-                    <span>💨 Gases frecuentes</span>
+                    <span>Gases frecuentes</span>
                   </label>
                   <label class="chip-item">
                     <input type="checkbox" name="digestion" value="Estreñimiento o digestión lenta">
-                    <span>⏳ Digestión lenta o estreñimiento</span>
+                    <span>Digestión lenta o estreñimiento</span>
                   </label>
                   <label class="chip-item">
                     <input type="checkbox" name="digestion" value="Digestión pesada con carnes o grasas">
-                    <span>🥩 Pesadez con carnes rojas/grasas</span>
+                    <span>Pesadez con carnes rojas/grasas</span>
                   </label>
                 </div>
               </div>
@@ -220,12 +269,12 @@
               <!-- SECCIÓN EXCLUSIVA PARA MUJERES: SALUD FEMENINA & CICLO DEL PERIODO (Condicional) -->
               <div id="seccionCicloMenstrual" class="conditional-card" style="display: none;">
                 <div class="conditional-header">
-                  <span class="conditional-badge">🌸 Salud Femenina & Ciclo del Periodo</span>
-                  <p class="field-hint">Información confidencial para que tu Coach entienda tus cambios naturales de energía, apetito y variaciones de peso a lo largo del mes.</p>
+                  <span class="conditional-badge">Salud Femenina & Ciclo del Periodo</span>
+                  <p class="field-hint">Me ayuda a entender tus cambios de energía, apetito y peso a lo largo del mes.</p>
                 </div>
 
                 <div class="form-group full-width" style="margin-top: 14px;">
-                  <label for="regularidadCiclo">🌸 ¿Cómo suele ser tu periodo habitualmente? <span class="req">*</span></label>
+                  <label for="regularidadCiclo">¿Cómo suele ser tu periodo habitualmente? <span class="req">*</span></label>
                   <select id="regularidadCiclo" name="regularidadCiclo">
                     <option value="" disabled selected>Selecciona tu situación...</option>
                     <option value="Regular (suele venir cada 26 a 32 días)">Regular (suele venir cada 26 a 32 días)</option>
@@ -236,32 +285,32 @@
                 </div>
 
                 <div class="form-group full-width" id="grupoSintomasPeriodo">
-                  <label>🌸 Durante tu periodo y los días previos, ¿qué sueles notar?</label>
+                  <label>Durante tu periodo y los días previos, ¿qué sueles notar?</label>
                   <small class="field-hint">Marca lo que te pase con frecuencia:</small>
                   <div class="chips-container" id="chipsFaseLutea">
                     <label class="chip-item">
                       <input type="checkbox" name="sintomasLutea" value="Duermo peor">
-                      <span>😴 Duermo peor</span>
+                      <span>Duermo peor</span>
                     </label>
                     <label class="chip-item">
                       <input type="checkbox" name="sintomasLutea" value="Más cansancio o bajón de energía">
-                      <span>⚡ Más cansancio</span>
+                      <span>Más cansancio</span>
                     </label>
                     <label class="chip-item">
                       <input type="checkbox" name="sintomasLutea" value="Más hambre o antojos">
-                      <span>🍫 Más hambre o antojos</span>
+                      <span>Más hambre o antojos</span>
                     </label>
                     <label class="chip-item">
                       <input type="checkbox" name="sintomasLutea" value="Molestias o dolor">
-                      <span>🤕 Molestias o dolor</span>
+                      <span>Molestias o dolor</span>
                     </label>
                     <label class="chip-item">
                       <input type="checkbox" name="sintomasLutea" value="Cambios de ánimo">
-                      <span>🎭 Cambios de ánimo</span>
+                      <span>Cambios de ánimo</span>
                     </label>
                     <label class="chip-item">
                       <input type="checkbox" name="sintomasLutea" value="Me siento normal, sin cambios marcados">
-                      <span>✨ Me siento normal</span>
+                      <span>Me siento normal</span>
                     </label>
                   </div>
                 </div>
@@ -270,11 +319,10 @@
 
             <div class="step-actions">
               <button type="button" class="btn btn-secondary" onclick="prevStep(2)">
-                ⬅️ Atrás
+                Atrás
               </button>
               <button type="button" class="btn btn-primary" onclick="nextStep(2)">
-                Siguiente: Rutina & Pesaje ➔
-              </button>
+                Siguiente: Tu día               </button>
             </div>
           </div>
 
@@ -283,17 +331,17 @@
           <!-- ==================================================== -->
           <div class="form-step" id="step-3">
             <div class="step-header">
-              <span class="step-badge">Paso 3 de 5</span>
-              <h2>Tu Rutina, Horarios & Días de Pesaje</h2>
-              <p>Adaptaremos el plan a tus horarios de trabajo, entrenamiento y hábitos reales.</p>
+              <span class="step-badge">Paso 3 de 6</span>
+              <h2>Tu día a día</h2>
+              <p>Adapto el plan a tus horarios reales.</p>
             </div>
 
             <div class="input-grid">
               <div class="form-group full-width">
-                <label>🍽️ Tus comidas del día y a qué hora las haces <span class="req">*</span></label>
+                <label>Tus comidas del día y a qué hora las haces <span class="req">*</span></label>
                 <small class="field-hint">Escribe la hora aproximada de cada comida. Mínimo 3 comidas. Si haces más, añádelas con el botón (hasta 6).</small>
                 <div id="mealsList" class="meals-list"></div>
-                <button type="button" id="btnAddMeal" class="btn-add-meal">➕ Añadir comida 4</button>
+                <button type="button" id="btnAddMeal" class="btn-add-meal">Añadir comida 4</button>
                 <input type="hidden" id="comidasAlDia" name="comidasAlDia">
                 <input type="hidden" id="horariosComidas" name="horariosComidas">
                 <input type="hidden" id="horarioDesayuno" name="horarioDesayuno">
@@ -302,7 +350,7 @@
               </div>
 
               <div class="form-group full-width">
-                <label for="momentoHambre">🍽️ ¿En qué momento del día sueles tener más hambre? <span class="req">*</span></label>
+                <label for="momentoHambre">¿En qué momento del día sueles tener más hambre? <span class="req">*</span></label>
                 <select id="momentoHambre" name="momentoHambre" required>
                   <option value="" disabled selected>Selecciona una opción...</option>
                   <option value="Por la mañana (6 – 11 am)">Por la mañana (6 – 11 am)</option>
@@ -311,12 +359,12 @@
                   <option value="Por la noche (7 – 10 pm)">Por la noche (7 – 10 pm)</option>
                   <option value="Muy tarde en la noche (después de las 10 pm)">Muy tarde en la noche (después de las 10 pm)</option>
                 </select>
-                <small class="field-hint">Con esto tu coach reparte tus comidas: más porción donde más hambre tienes y menos donde menos.</small>
+                <small class="field-hint">Así pongo más comida donde más hambre tienes.</small>
               </div>
 
               <div class="form-group full-width">
-                <label>📊 Tu alimentación actual <small>(opcional: solo si lo sabes)</small></label>
-                <small class="field-hint">Si llevas control de lo que comes, cuéntanos cuántas calorías y macros consumes hoy en día. Si no lo sabes, déjalo en blanco.</small>
+                <label>Tu alimentación actual <small>(opcional: solo si lo sabes)</small></label>
+                <small class="field-hint">Si llevas control de lo que comes, cuéntame cuántas calorías y macros comes hoy. Si no lo sabes, déjalo en blanco.</small>
               </div>
               <div class="form-group">
                 <label for="kcalActual">Calorías al día (kcal)</label>
@@ -335,7 +383,7 @@
                 <input type="number" id="grasaActual" name="grasaActual" min="0" max="500" inputmode="numeric" placeholder="Ej: 60">
               </div>
               <div class="form-group full-width">
-                <label for="dietaActual">Si no sabes tus calorías, cuéntanos qué comes en un día típico <small>(opcional)</small></label>
+                <label for="dietaActual">Si no sabes tus calorías, cuéntame qué comes en un día típico <small>(opcional)</small></label>
                 <textarea id="dietaActual" name="dietaActual" rows="4" placeholder="Ej: Desayuno: 2 huevos + pan. Almuerzo: arroz con pollo. Cena: ..."></textarea>
               </div>
 
@@ -355,7 +403,7 @@
                   <option value="Mayormente en CRUDO — Peso todo antes de cocinar">Mayormente en CRUDO — Peso todo antes de cocinar (Máxima precisión)</option>
                   <option value="Mayormente en COCIDO — Cocino en lote y peso al servir">Mayormente en COCIDO — Cocino en lote para varios días y peso al servir</option>
                 </select>
-                <small class="field-hint">💡 Nota del Coach: Cocinar en lote y pesar cocido es totalmente válido y mejora tu adherencia diaria.</small>
+                <small class="field-hint">Cocinar en lote y pesar cocido es totalmente válido.</small>
               </div>
 
               <!-- ============================================== -->
@@ -363,11 +411,11 @@
               <!-- ============================================== -->
               <div class="form-group full-width highlight-group">
                 <label class="highlight-label">
-                  ⚖️ ¿Qué días de la semana te vas a pesar en ayunas? <span class="req">*</span>
+                  ¿Qué días de la semana te vas a pesar en ayunas? <span class="req">*</span>
                 </label>
                 <p class="highlight-desc">
-                  📍 <strong>Protocolo de Pesaje:</strong> Al despertar, tras orinar/evacuar y antes de ingerir agua o comida. 
-                  Marca los días que acordaste con tu coach o selecciona <em>"Todos los días"</em> para máxima precisión.
+                  <strong>Protocolo de Pesaje:</strong> Al despertar, tras orinar/evacuar y antes de ingerir agua o comida. 
+                  Marca los días que acordamos o selecciona <em>"Todos los días"</em> para máxima precisión.
                 </p>
                 
                 <div class="chips-container days-grid" id="chipsDiasPesaje">
@@ -401,19 +449,18 @@
                   </label>
                   <label class="chip-item day-chip all-days-chip">
                     <input type="checkbox" name="diasPesaje" value="Todos los días" id="chkTodosLosDias">
-                    <span>🔥 Todos los días (Ideal para mayor precisión)</span>
+                    <span>Todos los días (Ideal para mayor precisión)</span>
                   </label>
                 </div>
               </div>
 
               <div class="form-group">
-                <label for="horarioEntreno">¿A qué hora sueles entrenar habitualmente? <span class="req">*</span></label>
-                <select id="horarioEntreno" name="horarioEntreno" required>
-                  <option value="Mañana (06:00 - 09:00 AM)">Mañana (06:00 - 09:00 AM)</option>
-                  <option value="Media mañana (09:00 - 12:00 PM)">Media mañana (09:00 - 12:00 PM)</option>
-                  <option value="Tarde (02:00 - 06:00 PM)">Tarde (02:00 - 06:00 PM)</option>
-                  <option value="Noche (07:00 PM en adelante)" selected>Noche (07:00 PM en adelante)</option>
-                </select>
+                <label for="entrenoDesde">¿Entre qué horas puedes entrenar? <span class="req">*</span></label>
+                <div class="margen-horas">
+                  <span>Desde</span><input type="time" id="entrenoDesde" name="entrenoDesde" required>
+                  <span>hasta</span><input type="time" id="entrenoHasta" name="entrenoHasta" aria-label="Hasta" required>
+                </div>
+                <small class="field-hint">Pon todo tu margen, no solo la hora en que sueles ir.</small>
               </div>
 
               <div class="form-group">
@@ -428,11 +475,10 @@
 
             <div class="step-actions">
               <button type="button" class="btn btn-secondary" onclick="prevStep(3)">
-                ⬅️ Atrás
+                Atrás
               </button>
               <button type="button" class="btn btn-primary" onclick="nextStep(3)">
-                Siguiente: Gustos de Alimentos ➔
-              </button>
+                Siguiente: Comida               </button>
             </div>
           </div>
 
@@ -441,15 +487,15 @@
           <!-- ==================================================== -->
           <div class="form-step" id="step-4">
             <div class="step-header">
-              <span class="step-badge">Paso 4 de 5</span>
-              <h2>Tus Gustos & Preferencias de Alimentos</h2>
-              <p>Definimos lo que disfrutas comer para que tu plan sea 100% sostenible y delicioso.</p>
+              <span class="step-badge">Paso 4 de 6</span>
+              <h2>Lo que te gusta comer</h2>
+              <p>Mientras más te guste tu plan, más fácil es cumplirlo.</p>
             </div>
 
             <div class="input-grid">
               <!-- Proteínas -->
               <div class="form-group full-width">
-                <label>🥩 Proteínas que más disfrutas <span class="req">*</span></label>
+                <label>Proteínas que más disfrutas <span class="req">*</span></label>
                 <small class="field-hint rank-hint">Toca en orden de preferencia: la 1.ª es tu favorita. Esto sirve para ofrecerte alternativas e intercambios en tu plan (puedes elegir hasta 7).</small>
                 <div class="chips-container" id="chipsProteinas">
                   <label class="chip-item"><input type="checkbox" name="proteinasFav" value="Pechuga de pollo"><span>Pechuga de pollo</span></label>
@@ -468,13 +514,13 @@
               </div>
 
               <div class="form-group full-width">
-                <label for="proteinasEvitar">🚫 Proteínas que prefieres EVITAR</label>
+                <label for="proteinasEvitar">Proteínas que prefieres EVITAR</label>
                 <input type="text" id="proteinasEvitar" name="proteinasEvitar" placeholder="Carnes o pescados que no toleras (o pon 'Ninguna')">
               </div>
 
               <!-- Carbohidratos -->
               <div class="form-group full-width">
-                <label>🍚 Carbohidratos Favoritos <span class="req">*</span></label>
+                <label>Carbohidratos Favoritos <span class="req">*</span></label>
                 <small class="field-hint rank-hint">Toca en orden de preferencia: la 1.ª es tu favorita. Esto sirve para ofrecerte alternativas e intercambios en tu plan (puedes elegir hasta 7).</small>
                 <div class="chips-container" id="chipsCarbos">
                   <label class="chip-item"><input type="checkbox" name="carbosFav" value="Arroz"><span>Arroz</span></label>
@@ -491,13 +537,13 @@
               </div>
 
               <div class="form-group full-width">
-                <label for="carbosEvitar">🚫 Carbohidratos que prefieres EVITAR</label>
+                <label for="carbosEvitar">Carbohidratos que prefieres EVITAR</label>
                 <input type="text" id="carbosEvitar" name="carbosEvitar" placeholder="Carbohidratos que no toleras (o pon 'Ninguno')">
               </div>
 
               <!-- Grasas y Lácteos -->
               <div class="form-group full-width">
-                <label>🥑 Grasas Saludables Favoritas <span class="req">*</span></label>
+                <label>Grasas Saludables Favoritas <span class="req">*</span></label>
                 <small class="field-hint rank-hint">Toca en orden de preferencia: la 1.ª es tu favorita. Esto sirve para ofrecerte alternativas e intercambios en tu plan (puedes elegir hasta 3).</small>
                 <div class="chips-container" id="chipsGrasas">
                   <label class="chip-item"><input type="checkbox" name="grasasFav" value="Palta (aguacate)"><span>Palta (aguacate)</span></label>
@@ -510,7 +556,7 @@
                 </div>
               </div>
               <div class="form-group full-width">
-                <label for="otroAlimentoInput">➕ ¿Hay otros alimentos que te gusten y quieras en tu plan?</label>
+                <label for="otroAlimentoInput">¿Hay otros alimentos que te gusten y quieras en tu plan?</label>
                 <small class="field-hint">Empieza a escribir y elige de la lista (o escribe el tuyo y pulsa Enter). Ej: pollo, trucha, quinua, yogur griego, plátano…</small>
                 <div class="tag-input" id="otrosAlimentosBox">
                   <div class="tag-list" id="otrosAlimentosTags"></div>
@@ -521,24 +567,24 @@
               </div>
 
               <div class="form-group full-width">
-                <label>🥛 Consumo de Lácteos <span class="req">*</span></label>
+                <label>Consumo de Lácteos <span class="req">*</span></label>
                 <small class="field-hint">Selecciona la opción que mejor describe tu consumo habitual:</small>
                 <div class="chips-container" id="chipsLacteos">
                   <label class="chip-item">
                     <input type="radio" name="lacteos" value="Leche, queso y yogur con normalidad" checked>
-                    <span>🥛 Con normalidad (leche, queso, yogur, incluido griego y queso magro)</span>
+                    <span>Con normalidad (leche, queso, yogur, incluido griego y queso magro)</span>
                   </label>
                   <label class="chip-item">
                     <input type="radio" name="lacteos" value="Solo lácteos deslactosados">
-                    <span>🌱 Solo deslactosados</span>
+                    <span>Solo deslactosados</span>
                   </label>
                   <label class="chip-item">
                     <input type="radio" name="lacteos" value="Solo Yogur Griego o Queso fresco magro">
-                    <span>🧀 Solo Yogur Griego o Queso magro</span>
+                    <span>Solo Yogur Griego o Queso magro</span>
                   </label>
                   <label class="chip-item">
                     <input type="radio" name="lacteos" value="No consumo ningún tipo de lácteo">
-                    <span>🚫 No consumo ningún lácteo</span>
+                    <span>No consumo ningún lácteo</span>
                   </label>
                 </div>
               </div>
@@ -546,16 +592,16 @@
               <!-- Preferencia de Comida Dulce -->
               <div class="form-group full-width highlight-group">
                 <label class="highlight-label">
-                  🍰 ¿Eres de incluir comidas o preparaciones dulces en tu día a día? <span class="req">*</span>
+                  ¿Eres de incluir comidas o preparaciones dulces en tu día a día? <span class="req">*</span>
                 </label>
                 <div class="chips-container" id="chipsGustaDulce" style="margin-top: 8px;">
                   <label class="chip-item">
                     <input type="radio" name="gustaDulce" value="Si" checked>
-                    <span>🧁 Sí, me gustan las opciones dulces</span>
+                    <span>Sí, me gustan las opciones dulces</span>
                   </label>
                   <label class="chip-item">
                     <input type="radio" name="gustaDulce" value="No">
-                    <span>🍳 No, prefiero opciones 100% saladas</span>
+                    <span>No, prefiero opciones 100% saladas</span>
                   </label>
                 </div>
               </div>
@@ -563,15 +609,15 @@
               <!-- Cantidad de comidas dulces (Condicional si gustaDulce === 'Si') -->
               <div class="form-group full-width" id="seccionCantidadDulce">
                 <label>¿En cuántas comidas al día te gustaría incluir una preparación dulce? <span class="req">*</span></label>
-                <small class="field-hint">💡 Ejemplos: Bowl de yogur griego con fruta o miel, avena con proteína, pancakes proteicos, tostadas con crema de maní y fruta, etc.</small>
+                <small class="field-hint">Ejemplos: Bowl de yogur griego con fruta o miel, avena con proteína, pancakes proteicos, tostadas con crema de maní y fruta, etc.</small>
                 <div class="chips-container" id="chipsNumComidasDulces" style="margin-top: 8px;">
                   <label class="chip-item">
                     <input type="radio" name="numComidasDulces" value="1 comida dulce al día" checked>
-                    <span>🥣 1 comida dulce al día (ej: Desayuno o Merienda)</span>
+                    <span>1 comida dulce al día (ej: Desayuno o Merienda)</span>
                   </label>
                   <label class="chip-item">
                     <input type="radio" name="numComidasDulces" value="2 comidas dulces al día (máximo)">
-                    <span>🥞 2 comidas dulces al día (máximo)</span>
+                    <span>2 comidas dulces al día (máximo)</span>
                   </label>
                 </div>
               </div>
@@ -579,22 +625,93 @@
 
             <div class="step-actions">
               <button type="button" class="btn btn-secondary" onclick="prevStep(4)">
-                ⬅️ Atrás
+                Atrás
               </button>
               <button type="button" class="btn btn-primary" onclick="nextStep(4)">
-                Siguiente: Toque Final ➔
-              </button>
+                Siguiente: Entreno               </button>
+            </div>
+          </div>
+
+          <!-- PASO 5: ENTRENAMIENTO -->
+          <div class="form-step" id="step-5">
+            <div class="step-header">
+              <span class="step-badge">Paso 5 de 6</span>
+              <h2>Tu entrenamiento</h2>
+              <p>Con esto armo tus sesiones según tu nivel, tus días y tu tiempo.</p>
+            </div>
+            <div class="input-grid">
+              <div class="form-group full-width">
+                <label for="tiempoEntrenando">¿Cuánto tiempo llevas entrenando? <span class="req">*</span></label>
+                <select id="tiempoEntrenando" name="tiempoEntrenando" required>
+                  <option value="">Elige una opción</option>
+                  <option>Menos de 6 meses</option><option>6 a 12 meses</option><option>1 a 3 años</option><option>3 a 5 años</option><option>Más de 5 años</option>
+                </select>
+              </div>
+              <div class="form-group full-width">
+                <label>¿Qué días NO puedes entrenar? <span class="req">*</span></label>
+                <div class="chips-container">
+                  <label class="chip-item"><input type="checkbox" name="diasNo" value="Lunes"><span>Lunes</span></label>
+                  <label class="chip-item"><input type="checkbox" name="diasNo" value="Martes"><span>Martes</span></label>
+                  <label class="chip-item"><input type="checkbox" name="diasNo" value="Miércoles"><span>Miércoles</span></label>
+                  <label class="chip-item"><input type="checkbox" name="diasNo" value="Jueves"><span>Jueves</span></label>
+                  <label class="chip-item"><input type="checkbox" name="diasNo" value="Viernes"><span>Viernes</span></label>
+                  <label class="chip-item"><input type="checkbox" name="diasNo" value="Sábado"><span>Sábado</span></label>
+                  <label class="chip-item"><input type="checkbox" name="diasNo" value="Domingo"><span>Domingo</span></label>
+                  <label class="chip-item"><input type="checkbox" name="diasNo" value="Puedo entrenar cualquier día" data-ninguna><span>Puedo cualquier día</span></label>
+                </div>
+              </div>
+              <div class="form-group full-width">
+                <label for="tiempoSesion">¿Cuánto tiempo tienes como máximo por sesión? <span class="req">*</span></label>
+                <select id="tiempoSesion" name="tiempoSesion" required>
+                  <option value="">Elige una opción</option>
+                  <option>40 min</option><option>1 h</option><option>1 h 30</option><option>2 h</option><option>2 h 30</option><option>3 h</option>
+                </select>
+              </div>
+              <div class="form-group full-width">
+                <label for="cardioPasos">¿Cuántos pasos das en un día normal? (opcional)</label>
+                <input type="text" id="cardioPasos" name="cardioPasos" maxlength="100" placeholder="Ej: 8000. Lo ves en la app de salud de tu teléfono">
+              </div>
+              <div class="form-group full-width">
+                <label>¿Qué músculos quieres priorizar? (opcional, máximo 3)</label>
+                <div class="chips-container" id="chipsPrioridad"></div>
+              </div>
+              <div class="form-group full-width">
+                <label>¿Conoces estos conceptos?</label>
+                <small class="field-hint">Es para saber desde dónde empiezo a explicarte.</small>
+                <div id="terms"></div>
+              </div>
+              <div class="form-group full-width">
+                <label for="rutinaActual">Tu rutina actual (opcional)</label>
+                <textarea id="rutinaActual" name="rutinaActual" rows="4" maxlength="8000" placeholder="Pégala aquí: días, ejercicios, series y repeticiones"></textarea>
+              </div>
+              <div class="form-group full-width">
+                <label for="ejerciciosMolestan">¿Hay ejercicios que no te gustan? (opcional)</label>
+                <textarea id="ejerciciosMolestan" name="ejerciciosMolestan" rows="2" maxlength="1000" placeholder="Ej: peso muerto convencional, no lo siento"></textarea>
+              </div>
+              <div class="form-group full-width">
+                <label for="favEspalda">¿Qué ejercicios te gustan o te motivan? (opcional)</label>
+                <div class="pila">
+                  <input type="text" id="favEspalda" name="favEspalda" maxlength="300" placeholder="Espalda: jalón al pecho, remo con barra">
+                  <input type="text" id="favPechoHombro" name="favPechoHombro" maxlength="300" aria-label="Pecho y hombro" placeholder="Pecho y hombro: press inclinado, elevaciones laterales">
+                  <input type="text" id="favBicepsTriceps" name="favBicepsTriceps" maxlength="300" aria-label="Bíceps y tríceps" placeholder="Bíceps y tríceps: martillo, extensión en polea">
+                  <input type="text" id="favPierna" name="favPierna" maxlength="300" aria-label="Pierna y glúteo" placeholder="Pierna y glúteo: prensa, hip thrust">
+                </div>
+              </div>
+            </div>
+            <div class="step-actions">
+              <button type="button" class="btn btn-secondary" onclick="prevStep(5)">Atrás</button>
+              <button type="button" class="btn btn-primary" onclick="nextStep(5)">Siguiente: Final</button>
             </div>
           </div>
 
           <!-- ==================================================== -->
           <!-- PASO 5: INDISPENSABLES & NOTAS FINALES               -->
           <!-- ==================================================== -->
-          <div class="form-step" id="step-5">
+          <div class="form-step" id="step-6">
             <div class="step-header">
-              <span class="step-badge">Paso 5 de 5</span>
-              <h2>Indispensables & Notas</h2>
-              <p>El toque final para que tu Coach adapte las calorías a tu vida real.</p>
+              <span class="step-badge">Paso 6 de 6</span>
+              <h2>Lo último</h2>
+              <p>Lo que no puede faltar en tu día y cualquier cosa que quieras contarme.</p>
             </div>
 
             <div class="input-grid">
@@ -602,52 +719,52 @@
               <input type="hidden" id="menuCliente" name="menuCliente" value="">
               <!-- Porciones de Fruta al Día -->
               <div class="form-group full-width">
-                <label>🍎 ¿Cuántas unidades de fruta te gustaría incluir al día en tu plan? <span class="req">*</span></label>
+                <label>¿Cuántas unidades de fruta te gustaría incluir al día en tu plan? <span class="req">*</span></label>
                 <small class="field-hint">Dando a entender por unidad (1 unidad = 1 manzana, 1 plátano, 1 naranja, o 1 taza de fresas/arándanos. Mínimo 2, máximo 4):</small>
                 <div class="chips-container" id="chipsPorcionesFruta">
                   <label class="chip-item">
                     <input type="radio" name="porcionesFruta" value="2 unidades al día" checked>
-                    <span>🍎 2 unidades al día</span>
+                    <span>2 unidades al día</span>
                   </label>
                   <label class="chip-item">
                     <input type="radio" name="porcionesFruta" value="3 unidades al día">
-                    <span>🍌 3 unidades al día</span>
+                    <span>3 unidades al día</span>
                   </label>
                   <label class="chip-item">
                     <input type="radio" name="porcionesFruta" value="4 unidades al día">
-                    <span>🍓 4 unidades al día</span>
+                    <span>4 unidades al día</span>
                   </label>
                 </div>
               </div>
 
               <div class="form-group full-width">
-                <label for="frutasFav">🍎 Frutas que más disfrutas (Favoritas) <span class="req">*</span></label>
+                <label for="frutasFav">Frutas que más disfrutas (Favoritas) <span class="req">*</span></label>
                 <input type="text" id="frutasFav" name="frutasFav" placeholder="Ej: Plátano, fresas, manzana, arándanos, papaya..." required>
               </div>
 
               <div class="form-group full-width">
-                <label for="verdurasEvitar">🥦 Verduras que prefieres EVITAR (Opcional)</label>
+                <label for="verdurasEvitar">Verduras que prefieres EVITAR (Opcional)</label>
                 <input type="text" id="verdurasEvitar" name="verdurasEvitar" placeholder="Verduras que prefieres que no aparezcan (o deja vacío si comes de todo)">
               </div>
 
               <div class="form-group full-width">
-                <label for="indispensables">⭐ Preparaciones o alimentos indispensables para ti:</label>
+                <label for="indispensables">Preparaciones o alimentos indispensables para ti:</label>
                 <textarea id="indispensables" name="indispensables" rows="3" placeholder="Ej: 'Mi café con leche por las mañanas', 'Una tableta o porción de chocolate', 'Mi tostada con queso'..."></textarea>
-                <small class="field-hint">💡 Lo calcularemos en tus calorías para que disfrutes de tu proceso sin frenar tus progresos.</small>
+                <small class="field-hint">Lo cuento dentro de tus calorías para que no tengas que dejarlo.</small>
               </div>
 
               <div class="form-group full-width">
-                <label for="notas">💬 Cualquier detalle adicional que tu Coach deba saber:</label>
-                <textarea id="notas" name="notas" rows="2" placeholder="Cualquier duda, lesión, contexto o detalle que tu Coach deba saber antes de empezar..."></textarea>
+                <label for="notas">¿Algo más que deba saber? (opcional)</label>
+                <textarea id="notas" name="notas" rows="2" placeholder="Cualquier duda o detalle antes de empezar"></textarea>
               </div>
             </div>
 
             <div class="step-actions">
-              <button type="button" class="btn btn-secondary" onclick="prevStep(5)">
-                ⬅️ Atrás
+              <button type="button" class="btn btn-secondary" onclick="prevStep(6)">
+                Atrás
               </button>
               <button type="button" class="btn btn-submit" id="btnSubmit" onclick="submitOnboarding()">
-                🚀 Enviar mi Expediente al Coach
+                Enviar cuestionario
               </button>
             </div>
           </div>
@@ -656,51 +773,40 @@
 
         <!-- PANTALLA DE ÉXITO -->
         <div class="success-screen" id="successScreen" style="display: none;">
-          <div class="success-icon-wrap">
-            <span class="success-emoji">🎉</span>
-          </div>
-          <h2 class="success-title">¡Expediente Registrado con Éxito!</h2>
-          <p class="success-msg">
-            Tus datos ya fueron sincronizados directamente con el sistema de <strong>PQ Coach Online</strong>.
-            Tu Coach ya tiene tu información para comenzar el diseño de tu plan personalizado.
-          </p>
+          <h2 class="success-title" id="exitoTitulo" tabindex="-1">Recibí tu cuestionario</h2>
+          <p class="success-msg">Tu plan estará listo entre <strong>24 y 72 horas</strong>. Te escribo por WhatsApp cuando puedas entrar a la aplicación.</p>
 
-          <div class="whatsapp-alert-box" style="margin-top:14px">
-            <p>📸 <strong>Fotos de tu estado físico.</strong> Tómalas siguiendo esta guía:</p>
-            <a href="guia-fotos.png" target="_blank" rel="noopener" title="Toca para ver la guía en grande"><img src="guia-fotos.png" alt="Guía para tomar las 4 fotos de estado físico" style="width:100%;border-radius:12px;display:block;margin:10px 0"></a><small class="field-hint">Toca la imagen para verla en grande.</small>
-            <div style="padding:14px;border:2px solid #f59e0b;border-radius:14px;background:rgba(245,158,11,.10)">
-              <p style="margin:0 0 8px"><strong style="color:#fbbf24">⚠ Copia este link y guárdalo.</strong> Es el único lugar donde podrás subir tus fotos.</p>
-              <p style="margin:0 0 6px"><strong>Cuando ya tengas tus fotos:</strong></p>
-              <ol style="margin:0 0 10px 20px;padding:0;line-height:1.6;text-align:left">
-                <li>Abre el link (haz clic en él o pégalo en el buscador).</li>
-                <li>Escribe tu correo, si no aparece ya puesto.</li>
-                <li>Elige tus 4 fotos desde tu galería y toca "Subir fotos".</li>
-              </ol>
-              <p style="margin:0 0 10px;color:#fde68a"><strong>🔁 Repite este proceso cada 4 semanas</strong>, que es cuando envías tus fotos. Será siempre el mismo link: guárdalo bien.</p>
-              <input type="text" id="linkFotosFisico" readonly style="width:100%;margin-bottom:8px;font-size:.85rem" onclick="this.select()">
-              <button type="button" id="btnCopiarFisico" class="btn btn-submit" style="width:100%">📋 Copiar mi link</button>
-              <div id="copiadoFisico" style="font-size:.9rem;color:#34d399;min-height:20px;margin-top:6px" role="status"></div>
+          <div class="tarjeta">
+            <h3>Tus fotos</h3>
+            <p>Puedes subirlas ahora o más tarde. Guarda tus enlaces: siempre serán los mismos.</p>
+            <p class="field-hint" id="estadoCarpeta" role="status"></p>
+            <div class="foto-fila">
+              <strong>Fotos de tu físico</strong>
+              <small>Son mi punto de partida para comparar tu progreso.</small>
+              <div class="foto-botones">
+                <a href="fotos-fisico.html" id="btnFotosFisico" target="_blank" rel="noopener" class="btn btn-primary">Subir ahora</a>
+                <button type="button" class="btn btn-secondary" data-copiar="btnFotosFisico">Copiar enlace</button>
+              </div>
             </div>
-            <a href="fotos-fisico.html" id="btnFotosFisico" class="btn btn-secondary" style="margin-top:12px">Ya tengo las fotos: subirlas ahora</a>
+            <div class="foto-fila">
+              <strong>Material de tu gimnasio</strong>
+              <small>Una foto por máquina, para elegir ejercicios que sí puedas hacer. Si no las tienes, puedes omitirlo.</small>
+              <div class="foto-botones">
+                <a href="fotos.html" id="btnFotosGym" target="_blank" rel="noopener" class="btn btn-primary">Subir ahora</a>
+                <button type="button" class="btn btn-secondary" data-copiar="btnFotosGym">Copiar enlace</button>
+              </div>
+            </div>
+            <p id="copiado" class="field-hint" role="status"></p>
           </div>
 
-          <div class="whatsapp-alert-box" style="margin-top:14px">
-            <p>🏋️ <strong>Último paso: tu cuestionario de entrenamiento</strong> (te toma unos 10 minutos). Antes de continuar, copia tu link de fotos aquí arriba.</p>
-            <a href="entrenamiento.html" id="btnEntrenamiento" class="btn btn-submit" style="width:100%">Continuar con el cuestionario de entrenamiento</a>
-          </div>
-
-          <div class="whatsapp-alert-box" style="margin-top:14px">
-            <p>📲 <strong>Si quieres, avísale a tu coach:</strong></p>
-            <a href="#" id="btnAvisarWhatsApp" target="_blank" class="btn btn-whatsapp">
-              💬 Avisar a tu Coach por WhatsApp que completé mi cuestionario
-            </a>
-          </div>
+          <a href="#" id="btnAvisarWhatsApp" target="_blank" rel="noopener" class="btn btn-whatsapp">Avisarme por WhatsApp</a>
+          <p class="field-hint">El mensaje lleva tus dos enlaces, así los tienes a mano en el chat.</p>
         </div>
       </section>
 
       <!-- Footer -->
       <footer class="app-footer">
-        <p>© 2026 PQ Coach Online · Metodología Piero Quintana · Confidencialidad Médica y Deportiva</p>
+        <p>© 2026 PQ Coach Online · Metodología Piero Quintana · Tus respuestas son confidenciales</p>
       </footer>
   </main>
 

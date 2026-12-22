@@ -10,7 +10,7 @@
   <link rel="icon" href="logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <style>
     .term-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:10px 0;border-bottom:1px solid var(--input-border)}
@@ -60,7 +60,7 @@
           </div>
           <div class="form-group full-width">
             <label for="email">Tu correo <span class="req">*</span></label>
-            <small class="field-hint">El mismo que usaste en el cuestionario de nutrición.</small>
+            <small class="field-hint">El mismo que usaste en tu cuestionario.</small>
             <input type="email" id="email" name="email" autocomplete="email" placeholder="correo@ejemplo.com">
           </div>
           <div class="form-group full-width">
@@ -157,19 +157,19 @@
       </form>
 
       <div class="success-screen" id="successScreen" style="display:none;">
-        <div class="success-icon-wrap"><span class="success-emoji">✅</span></div>
+        <div class="success-icon-wrap"><span class="success-emoji"></span></div>
         <h2 class="success-title">Tu cuestionario llegó</h2>
         <p class="success-msg">Tu plan para lograr tus objetivos estará listo entre <strong>24 y 72 horas</strong> después de que envíes tus cuestionarios y fotos.</p>
         <div class="whatsapp-alert-box">
-          <p>📲 <strong>Avísale a tu coach por WhatsApp:</strong></p>
-          <a href="#" id="btnWa" target="_blank" rel="noopener" class="btn btn-whatsapp">💬 Avisar por WhatsApp</a>
+          <p><strong>Avísale a tu coach por WhatsApp:</strong></p>
+          <a href="#" id="btnWa" target="_blank" rel="noopener" class="btn btn-whatsapp">Avisar por WhatsApp</a>
         </div>
         <div class="whatsapp-alert-box" style="margin-top:14px">
-          <p>📸 <strong>Foto de tu gimnasio (opcional, súbelas cuando quieras).</strong> Con la foto de tu maquinaria, tu coach elegirá los ejercicios y conocerá el material que tienes a tu disposición.</p>
+          <p><strong>Foto de tu gimnasio (opcional, súbelas cuando quieras).</strong> Así elijo ejercicios que puedas hacer con el material que tienes.</p>
           <div style="margin-top:12px;padding:14px;border:2px solid #f59e0b;border-radius:14px;background:rgba(245,158,11,.10)">
-            <p style="margin:0 0 8px"><strong style="color:#fbbf24">⚠ Copia este link y guárdalo.</strong> Es el único lugar donde podrás subir las fotos de tu gimnasio cuando las tengas.</p>
+            <p style="margin:0 0 8px"><strong style="color:#fbbf24">Copia este link y guárdalo.</strong> Es el único lugar donde podrás subir las fotos de tu gimnasio cuando las tengas.</p>
             <input type="text" id="linkFotos" readonly style="width:100%;margin-bottom:8px;font-size:.85rem" onclick="this.select()">
-            <button type="button" id="btnCopiar" class="btn btn-submit" style="width:100%">📋 Copiar mi link</button>
+            <button type="button" id="btnCopiar" class="btn btn-submit" style="width:100%">Copiar mi link</button>
             <div id="copiado" style="font-size:.9rem;color:#34d399;min-height:20px;margin-top:6px" role="status"></div>
           </div>
           <a href="fotos.html" id="btnFotos" class="btn btn-secondary" style="margin-top:12px">Ya tengo las fotos: subirlas ahora</a>
