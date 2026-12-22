@@ -12,116 +12,6 @@ const totalSteps = 6;
 // ==========================================
 // AUTOGUARDADO Y RESTAURACIÓN (LocalStorage)
 // ==========================================
-// ===== Ranking de favoritos: el orden en que se tocan los chips es el orden de preferencia =====
-const RANKING_GRUPOS = { proteinasFav: 7, carbosFav: 7, grasasFav: 3 };
-const rankOrder = { proteinasFav: [], carbosFav: [], grasasFav: [] };
-
-function updateRankBadges() {
-  Object.keys(RANKING_GRUPOS).forEach(name => {
-    document.querySelectorAll(`input[name="${name}"]`).forEach(cb => {
-      const chip = cb.closest('.chip-item');
-      if (!chip) return;
-      let badge = chip.querySelector('.rank-badge');
-      if (!badge) {
-        badge = document.createElement('b');
-        badge.className = 'rank-badge';
-        chip.appendChild(badge);
-      }
-      const pos = rankOrder[name].indexOf(cb.value);
-      chip.classList.toggle('ranked', pos !== -1);
-      badge.textContent = pos !== -1 ? String(pos + 1) : '';
-    });
-  });
-}
-
-function onRankChange(e) {
-  const cb = e.target;
-  const name = cb.name;
-  if (!RANKING_GRUPOS[name]) return;
-  const lista = rankOrder[name];
-  if (cb.checked) {
-    if (lista.length >= RANKING_GRUPOS[name]) {
-      cb.checked = false;
-      const hint = cb.closest('.form-group') && cb.closest('.form-group').querySelector('.rank-hint');
-      if (hint) { hint.classList.add('rank-hint-alert'); setTimeout(() => hint.classList.remove('rank-hint-alert'), 1600); }
-      return;
-    }
-    if (!lista.includes(cb.value)) lista.push(cb.value);
-  } else {
-    const i = lista.indexOf(cb.value);
-    if (i !== -1) lista.splice(i, 1);
-  }
-  updateRankBadges();
-}
-
-function initRanking() {
-  Object.keys(RANKING_GRUPOS).forEach(name => {
-    // Si había selección sin orden guardado (p. ej. borrador antiguo), se respeta el orden de pantalla
-    const marcados = Array.from(document.querySelectorAll(`input[name="${name}"]:checked`)).map(c => c.value);
-    rankOrder[name] = rankOrder[name].filter(v => marcados.includes(v));
-    marcados.forEach(v => { if (!rankOrder[name].includes(v) && rankOrder[name].length < RANKING_GRUPOS[name]) rankOrder[name].push(v); });
-    document.querySelectorAll(`input[name="${name}"]`).forEach(cb => {
-      cb.checked = rankOrder[name].includes(cb.value);
-      cb.addEventListener('change', onRankChange);
-    });
-  });
-  updateRankBadges();
-}
-
-// ===== Buscador de otros alimentos (sugerencias + etiquetas) =====
-const FOOD_SUGGESTIONS = [
-  'Pechuga de pollo','Pierna de pollo','Muslo de pollo','Pavo','Carne de res magra','Carne molida magra','Lomo de res','Lomo de cerdo','Cerdo magro',
-  'Huevos enteros','Claras de huevo','Atún al agua','Pescado blanco','Merluza','Tilapia','Trucha','Salmón','Bonito','Jurel','Pota','Camarones','Langostinos','Mariscos',
-  'Lentejas','Garbanzos','Frijoles','Pallares','Arvejas','Habas','Tofu','Tempeh','Proteína whey',
-  'Yogur griego','Yogur natural','Queso fresco','Queso cottage','Leche descremada','Leche deslactosada','Kéfir',
-  'Arroz blanco','Arroz integral','Papa','Camote','Plátano bellaco','Yuca','Olluco','Choclo','Quinoa','Avena','Pasta / Fideos','Pan de molde','Pan integral','Pan pita','Tostadas','Tortillas','Galletas de arroz','Cereal integral','Granola','Cornflakes sin azúcar','Chocolate negro 70%','Chocolate negro 80%','Yogur Gloria PRO',
-  'Plátano','Manzana','Naranja','Mandarina','Pera','Durazno','Papaya','Piña','Sandía','Melón','Mango','Fresas','Arándanos','Uvas','Kiwi',
-  'Palta','Aceite de oliva','Almendras','Nueces','Maní','Mantequilla de maní','Aceitunas','Semillas de chía','Linaza',
-  'Brócoli','Espinaca','Zanahoria','Tomate','Pepino','Lechuga','Espárragos','Champiñones','Vainitas','Zapallo','Coliflor','Pimiento','Cebolla'
-];
-
-function initOtrosAlimentos() {
-  const input = document.getElementById('otroAlimentoInput');
-  const hidden = document.getElementById('otrosAlimentos');
-  const tagsEl = document.getElementById('otrosAlimentosTags');
-  const dl = document.getElementById('foodSuggestions');
-  if (!input || !hidden || !tagsEl || !dl) return;
-  dl.innerHTML = FOOD_SUGGESTIONS.map(f => `<option value="${f}"></option>`).join('');
-  let tags = hidden.value ? hidden.value.split(',').map(t => t.trim()).filter(Boolean) : [];
-
-  function sync() {
-    hidden.value = tags.join(', ');
-    tagsEl.innerHTML = '';
-    tags.forEach((t, i) => {
-      const chip = document.createElement('span');
-      chip.className = 'tag-chip';
-      chip.textContent = t + ' ';
-      const x = document.createElement('button');
-      x.type = 'button';
-      x.setAttribute('aria-label', 'Quitar ' + t);
-      x.textContent = '×';
-      x.addEventListener('click', () => { tags.splice(i, 1); sync(); });
-      chip.appendChild(x);
-      tagsEl.appendChild(chip);
-    });
-    hidden.dispatchEvent(new Event('change', { bubbles: true }));
-  }
-  function add(valor) {
-    const v = (valor || '').trim().replace(/,/g, ' ');
-    if (!v || tags.length >= 15) return;
-    if (!tags.some(t => t.toLowerCase() === v.toLowerCase())) tags.push(v);
-    input.value = '';
-    sync();
-  }
-  input.addEventListener('keydown', e => {
-    if (e.key === 'Enter' || e.key === ',') { e.preventDefault(); add(input.value); }
-    else if (e.key === 'Backspace' && !input.value && tags.length) { tags.pop(); sync(); }
-  });
-  // Al elegir una sugerencia de la lista el navegador dispara "change"
-  input.addEventListener('change', () => add(input.value));
-  sync();
-}
-
 // ===== Preguntas con botones y detalle: al marcar una opción se abre su detalle; llega a la app como un solo texto =====
 const DETALLES = {
   antecedentes: {
@@ -172,7 +62,6 @@ function abrirDetalles() {
   ver('bloqueEstres', marcados('nivelEstres').length && marcados('nivelEstres')[0] !== 'Bajo');
   ver('pasosSi', marcados('sabePasos')[0] === 'Sí');
   ver('pasosNo', marcados('sabePasos')[0] === 'No');
-  ver('bloqueHorarios', marcados('horarioVaria').length);
   const min = minutosEntre(document.getElementById('entrenoDesde').value, document.getElementById('entrenoHasta').value);
   document.getElementById('tiempoCalc').textContent = min > 0 ? `Tiempo disponible para tu sesión: ${textoTiempo(min)}. Si vas a entrenar menos, ajusta la hora final.` : '';
 }
@@ -268,6 +157,48 @@ function initFechas() {
   pintarFechas();
 }
 
+// ===== Horarios distintos: una fila por horario. Se guardan como "Martes, Jueves: 06:00 a 07:30", una por línea =====
+const DIAS = ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado', 'Domingo'];
+const HORARIOS_MAX = 4;
+function guardarHorarios() {
+  document.getElementById('horariosDistintos').value = Array.from(document.querySelectorAll('.horario-fila')).map(f => {
+    const [desde, hasta] = Array.from(f.querySelectorAll('input[type="time"]')).map(i => i.value);
+    return Array.from(f.querySelectorAll('input:checked')).map(c => c.value).join(', ') + ': ' + desde + ' a ' + hasta;
+  }).join('\n');
+}
+function pintarHorarios() {
+  const lista = document.getElementById('horariosLista');
+  const filas = (document.getElementById('horariosDistintos').value.match(/.+/g) || []).map(l => l.match(/^([^:]*): ([\d:]*) a ([\d:]*)$/)).filter(Boolean);
+  lista.innerHTML = filas.map(([, dias, desde, hasta], i) => `<div class="horario-fila" role="group" aria-label="Otro horario ${i + 1}"><div class="horario-cab"><strong>Otro horario</strong><button type="button" data-quitar="${i}" aria-label="Quitar este horario">×</button></div>
+    <div class="dias-mini">${DIAS.map(d => `<label class="chip-item"><input type="checkbox" value="${d}" aria-label="${d}"${dias.split(', ').includes(d) ? ' checked' : ''}><span aria-hidden="true">${d[0]}</span></label>`).join('')}</div>
+    <div class="margen-horas"><span>Desde</span><input type="time" value="${desde}" aria-label="Desde"><span>hasta</span><input type="time" value="${hasta}" aria-label="Hasta"></div></div>`).join('');
+  document.getElementById('btnAddHorario').hidden = filas.length >= HORARIOS_MAX;
+}
+function initHorarios() {
+  const lista = document.getElementById('horariosLista'), campo = document.getElementById('horariosDistintos');
+  const cambiar = lineas => { campo.value = lineas.join('\n'); pintarHorarios(); saveDraft(); };
+  lista.addEventListener('input', guardarHorarios);
+  lista.addEventListener('click', e => {
+    const b = e.target.closest('[data-quitar]');
+    if (b) cambiar(campo.value.split('\n').filter((_, i) => i !== Number(b.dataset.quitar)));
+  });
+  document.getElementById('btnAddHorario').addEventListener('click', () => {
+    cambiar([...(campo.value.match(/.+/g) || []), ':  a ']);
+    lista.lastElementChild.querySelector('input').focus();
+  });
+  pintarHorarios();
+  guardarHorarios(); // un borrador antiguo podía traer texto libre
+}
+/** La primera fila sin día, sin horas o con las horas al revés: [qué falta, dónde]. */
+function horarioIncompleto() {
+  for (const f of document.querySelectorAll('.horario-fila')) {
+    const [desde, hasta] = f.querySelectorAll('input[type="time"]');
+    if (!f.querySelector('input:checked')) return ['Marca qué días entrenas en ese otro horario.', f.querySelector('input')];
+    if (!desde.value || !hasta.value) return ['Completa desde y hasta qué hora en tu otro horario.', desde.value ? hasta : desde];
+    if (hasta.value <= desde.value) return ['En tu otro horario, la segunda hora debe ser más tarde que la primera.', hasta];
+  }
+}
+
 // ===== Un día habitual, comida por comida (mín. 3 casillas, máx. 6) =====
 const EJEMPLOS_DIA = ['Ej: 1 pan francés con 2 huevos fritos y 1 taza de café con 2 cucharaditas de azúcar', 'Ej: medio plato de arroz, 1 filete de pollo del tamaño de mi palma y ensalada con 1 cucharada de aceite', 'Ej: ¼ de plato de arroz, 1 lata de atún y 1 vaso de jugo', 'Ej: 1 yogur y 1 puñado de maní'];
 function addHabitual() {
@@ -335,9 +266,6 @@ function saveDraft() {
         if (el.checked) draft.checkboxes[el.name].push(el.value);
       }
     });
-    Object.keys(RANKING_GRUPOS).forEach(name => { draft.checkboxes[name] = rankOrder[name].slice(); });
-
-
     localStorage.setItem(DRAFT_KEY, JSON.stringify(draft));
   } catch (e) {
     console.warn("No se pudo autoguardar borrador en localStorage", e);
@@ -386,8 +314,6 @@ function restoreDraft() {
           cb.checked = checkedList.includes(cb.value);
         });
       });
-      Object.keys(RANKING_GRUPOS).forEach(name => { rankOrder[name] = (draft.checkboxes[name] || []).slice(0, RANKING_GRUPOS[name]); });
-
     }
   } catch (e) {
     console.warn("No se pudo restaurar borrador de localStorage", e);
@@ -404,10 +330,16 @@ document.addEventListener('DOMContentLoaded', () => {
   document.getElementById('btnAddHabitual').addEventListener('click', () => { addHabitual(); document.getElementById('habitual').lastElementChild.querySelector('textarea').focus(); });
   restoreDraft();
   initFechas();
+  initHorarios();
   abrirDetalles();
   syncMeals();
-  initRanking();
-  initOtrosAlimentos();
+  initGustos();
+  const ayuda = document.getElementById('btnDietas');
+  ayuda.addEventListener('click', () => {
+    const texto = document.getElementById('ayudaDietas');
+    texto.hidden = !texto.hidden;
+    ayuda.setAttribute('aria-expanded', String(!texto.hidden));
+  });
 
   const form = document.getElementById('onboardingForm');
   if (form) {
@@ -463,7 +395,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const grupoSint = document.getElementById('grupoSintomasPeriodo');
       if (grupoSint) {
         const v = selRegularidad ? selRegularidad.value : '';
-        grupoSint.style.display = /anticonceptivos|No tengo periodo/i.test(v) ? 'none' : 'block';
+        grupoSint.style.display = /anticonceptivos|No tengo periodo/i.test(v) ? 'none' : '';
       }
     } else {
       secCiclo.style.display = 'none';
@@ -491,7 +423,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!secDulce) return;
 
     if (dulceRadio && dulceRadio.value === 'Si') {
-      secDulce.style.display = 'block';
+      secDulce.style.display = '';
     } else {
       secDulce.style.display = 'none';
     }
@@ -515,11 +447,7 @@ function nextStep(step) {
   }
 
   if (step < totalSteps) {
-    document.getElementById(`step-${step}`).classList.remove('active');
-    currentStep = step + 1;
-    document.getElementById(`step-${currentStep}`).classList.add('active');
-    updateProgress();
-    window.scrollTo({ top: 100, behavior: 'smooth' });
+    irAlPaso(step + 1);
   }
 }
 
@@ -528,31 +456,37 @@ function nextStep(step) {
  */
 function prevStep(step) {
   if (step > 1) {
-    document.getElementById(`step-${step}`).classList.remove('active');
-    currentStep = step - 1;
-    document.getElementById(`step-${currentStep}`).classList.add('active');
-    updateProgress();
-    window.scrollTo({ top: 100, behavior: 'smooth' });
+    irAlPaso(step - 1);
   }
 }
 
-/**
- * Actualiza la barra de progreso y los indicadores
- */
-function updateProgress() {
-  const progressPercent = (currentStep / totalSteps) * 100;
-  document.getElementById('progressBar').style.width = `${progressPercent}%`;
+const NOMBRES_PASO = ['Tus datos', 'Salud y descanso', 'Tu día a día', 'Lo que te gusta comer', 'Tu entrenamiento', 'Lo último'];
+function irAlPaso(n) {
+  document.getElementById('onboardingForm').dataset.va = n > currentStep ? 'adelante' : 'atras';
+  document.getElementById(`step-${currentStep}`).classList.remove('active');
+  currentStep = n;
+  const paso = document.getElementById(`step-${n}`);
+  paso.classList.add('active');
+  document.body.dataset.paso = n;
+  document.getElementById('avancePaso').textContent = NOMBRES_PASO[n - 1];
+  document.getElementById('avanceNum').textContent = `${n} de ${totalSteps}`;
+  const barra = document.querySelector('.avance-barra');
+  barra.setAttribute('aria-valuenow', n);
+  Array.from(barra.children).forEach((b, i) => b.classList.toggle('lleno', i < n));
+  window.scrollTo({ top: 0, behavior: 'instant' });
+  const titulo = paso.querySelector('h2');
+  titulo.tabIndex = -1;
+  titulo.focus({ preventScroll: true });
+}
 
-  const pills = document.querySelectorAll('.step-pill');
-  pills.forEach((pill, idx) => {
-    const pillStep = idx + 1;
-    pill.classList.remove('active', 'completed');
-    if (pillStep === currentStep) {
-      pill.classList.add('active');
-    } else if (pillStep < currentStep) {
-      pill.classList.add('completed');
-    }
-  });
+/** Aviso breve dentro de la página, en lugar de la ventana gris del navegador. */
+let relojAviso;
+function avisar(texto) {
+  const a = document.getElementById('avisoFlotante');
+  a.textContent = texto;
+  a.classList.add('ver');
+  clearTimeout(relojAviso);
+  relojAviso = setTimeout(() => a.classList.remove('ver'), 3000 + texto.length * 45);
 }
 
 /**
@@ -586,7 +520,7 @@ function validateStep(step) {
   if (step === 1) {
     const sexoChecked = stepContainer.querySelector('input[name="sexo"]:checked');
     if (!sexoChecked) {
-      alert('Por favor selecciona tu Sexo Biológico (Hombre o Mujer).');
+      avisar('Por favor selecciona tu Sexo Biológico (Hombre o Mujer).');
       const radioGrp = stepContainer.querySelector('.radio-toggle-group');
       if (radioGrp) radioGrp.scrollIntoView({ behavior: 'smooth', block: 'center' });
       return false;
@@ -597,7 +531,7 @@ function validateStep(step) {
       const pVal = parseFloat(pesoInput.value);
       if (isNaN(pVal) || pVal < 35 || pVal > 250) {
         pesoInput.style.borderColor = '#EF5350';
-        alert('Por favor ingresa un peso válido entre 35 kg y 250 kg.');
+        avisar('Por favor ingresa un peso válido entre 35 kg y 250 kg.');
         pesoInput.focus();
         return false;
       }
@@ -608,7 +542,7 @@ function validateStep(step) {
       const eVal = parseFloat(estInput.value);
       if (isNaN(eVal) || eVal < 120 || eVal > 230) {
         estInput.style.borderColor = '#EF5350';
-        alert('Por favor ingresa una estatura válida entre 120 cm y 230 cm.');
+        avisar('Por favor ingresa una estatura válida entre 120 cm y 230 cm.');
         estInput.focus();
         return false;
       }
@@ -616,7 +550,7 @@ function validateStep(step) {
   }
 
   // Preguntas que solo aparecen según lo que marcó: si están a la vista, se completan
-  const vacio = Array.from(stepContainer.querySelectorAll('[data-fecha], input[name$="_cual"], input[name$="_medicina"], #motivoEstres, #pasosDia, #horariosDistintos'))
+  const vacio = Array.from(stepContainer.querySelectorAll('[data-fecha], input[name$="_cual"], input[name$="_medicina"], #motivoEstres, #pasosDia'))
     .find(i => i.offsetParent !== null && (!i.value.trim() || !i.checkValidity()));
   if (vacio && isValid) {
     vacio.style.borderColor = '#EF5350';
@@ -634,7 +568,7 @@ function validateStep(step) {
   };
   ['antecedentes', 'alEsforzarse', 'alergias', 'lesiones', 'digestion', 'diasNo'].forEach(faltaGrupo);
   if (step === 5 && marcados('diasNo').length >= 7) {
-    alert('Necesitas al menos un día libre para entrenar.');
+    avisar('Necesitas al menos un día libre para entrenar.');
     return false;
   }
 
@@ -642,48 +576,37 @@ function validateStep(step) {
   if (step === 3) {
     const pesajeCheckboxes = stepContainer.querySelectorAll('input[name="diasPesaje"]:checked');
     if (pesajeCheckboxes.length === 0) {
-      alert('Por favor selecciona al menos un día para pesarte en ayunas (o marca "Todos los días").');
+      avisar('Elige al menos un día para pesarte en ayunas.');
+      document.getElementById('chipsDiasPesaje').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      return false;
+    }
+    const falta = isValid && horarioIncompleto();
+    if (falta) {
+      avisar(falta[0]);
+      falta[1].focus();
       return false;
     }
     const desde = document.getElementById('entrenoDesde'), hasta = document.getElementById('entrenoHasta');
     if (desde.value && hasta.value && hasta.value <= desde.value) {
       hasta.style.borderColor = '#EF5350';
-      alert('Revisa tu margen para entrenar: la segunda hora debe ser más tarde que la primera.');
+      avisar('Revisa tu margen para entrenar: la segunda hora debe ser más tarde que la primera.');
       hasta.focus();
       return false;
     }
   }
 
-  // Validación de variedad de alimentos en Paso 4
-  if (step === 4) {
-    const proteinasChecked = stepContainer.querySelectorAll('input[name="proteinasFav"]:checked');
-    if (proteinasChecked.length === 0) {
-      alert('Por favor selecciona al menos una proteína favorita para armar tu plan de comidas.');
-      const sec = document.getElementById('chipsProteinas');
-      if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      return false;
-    }
-
-    const carbosChecked = stepContainer.querySelectorAll('input[name="carbosFav"]:checked');
-    if (carbosChecked.length === 0) {
-      alert('Por favor selecciona al menos un carbohidrato favorito.');
-      const sec = document.getElementById('chipsCarbos');
-      if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      return false;
-    }
-
-    const grasasChecked = stepContainer.querySelectorAll('input[name="grasasFav"]:checked');
-    if (grasasChecked.length === 0) {
-      alert('Por favor selecciona al menos una fuente de grasas saludables favorita.');
-      const sec = document.getElementById('chipsGrasas');
-      if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      return false;
-    }
-  }
+  // Al menos un "Me gusta" en cada grupo que lo necesita
+  stepContainer.querySelectorAll('.gusto[data-orden], .gusto[data-cat="f"]').forEach(caja => {
+    if (leerGusto(caja.dataset.si).length) return;
+    caja.closest('.form-group').classList.add('falta');
+    isValid = false;
+    const b = caja.querySelector('.buscar');
+    if (!firstInvalid || b.compareDocumentPosition(firstInvalid) & Node.DOCUMENT_POSITION_FOLLOWING) firstInvalid = b;
+  });
 
   if (!isValid && firstInvalid) {
-    firstInvalid.focus();
-    firstInvalid.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    firstInvalid.focus({ preventScroll: true });
+    (firstInvalid.closest('.form-group') || firstInvalid).scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
   return isValid;
@@ -715,17 +638,13 @@ async function submitOnboarding() {
 
   const btnSubmit = document.getElementById('btnSubmit');
   btnSubmit.disabled = true;
-  btnSubmit.innerHTML = 'Enviando al sistema...';
+  btnSubmit.innerHTML = 'Enviando…';
 
   // Recolectar datos
   const form = document.getElementById('onboardingForm');
   const formData = new FormData(form);
 
   function getCheckboxValues(name) {
-    if (RANKING_GRUPOS[name]) {
-      // Formato "1. Pechuga de pollo, 2. Huevos enteros": el número es la posición en el ranking
-      return rankOrder[name].map((v, i) => (i + 1) + '. ' + v).join(', ');
-    }
     const checked = document.querySelectorAll(`input[name="${name}"]:checked`);
     return Array.from(checked).map(c => c.value).join(', ');
   }
@@ -771,22 +690,27 @@ async function submitOnboarding() {
     modoPesajeAlimentos: formData.get('modoPesajeAlimentos') || '',
     diasPesaje: getCheckboxValues('diasPesaje'), // DÍAS DE PESAJE ACORDADOS
     horarioEntreno: textoHorario(formData.get('entrenoDesde'), formData.get('entrenoHasta')),
-    horariosDistintos: marcados('horarioVaria').length ? formData.get('horariosDistintos') || '' : '',
+    horariosDistintos: formData.get('horariosDistintos') || '',
     preEntreno: formData.get('preEntreno') || '',
-    proteinasFav: getCheckboxValues('proteinasFav'),
+    tipoDieta: formData.get('tipoDieta') || '',
+    proteinasFav: formData.get('proteinasFav') || '',
     proteinasEvitar: formData.get('proteinasEvitar') || '',
-    carbosFav: getCheckboxValues('carbosFav'),
+    carbosFav: formData.get('carbosFav') || '',
     carbosEvitar: formData.get('carbosEvitar') || '',
-    grasasFav: getCheckboxValues('grasasFav'),
+    grasasFav: formData.get('grasasFav') || '',
+    grasasEvitar: formData.get('grasasEvitar') || '',
     otrosAlimentos: formData.get('otrosAlimentos') || '',
+    otrosEvitar: formData.get('otrosEvitar') || '',
     lacteos: formData.get('lacteos') || '',
     gustaDulce: formData.get('gustaDulce') || '',
     numComidasDulces: (formData.get('gustaDulce') === 'Si') ? (formData.get('numComidasDulces') || '1 comida dulce al día') : '0 (Prefiere 100% salado)',
     porcionesFruta: formData.get('porcionesFruta') || '',
     frutasFav: formData.get('frutasFav') || '',
+    frutasEvitar: formData.get('frutasEvitar') || '',
     verdurasEvitar: formData.get('verdurasEvitar') || '',
     indispensables: formData.get('indispensables') || '',
-    notas: formData.get('notas') || ''
+    notas: formData.get('notas') || '',
+    calificacion: formData.get('calificacion') || ''
   };
 
   const entreno = {
@@ -810,6 +734,7 @@ async function submitOnboarding() {
     estado.textContent = 'Estoy preparando tu carpeta de fotos: espera unos 2 minutos antes de subirlas y no cierres esta página.';
     google.then(() => { estado.textContent = 'Tu carpeta está lista: ya puedes subir tus fotos.'; }, () => { estado.textContent = 'Tus respuestas ya llegaron. Si al subir las fotos te dice que no encuentra tu correo, inténtalo más tarde.'; });
 
+    document.getElementById('avisoFlotante').classList.remove('ver');
     // Éxito: Limpiar borrador guardado
     localStorage.removeItem(DRAFT_KEY);
 
@@ -825,7 +750,7 @@ async function submitOnboarding() {
     const fisico = document.getElementById('btnFotosFisico').href, gym = document.getElementById('btnFotosGym').href;
     document.querySelectorAll('[data-copiar]').forEach(b => b.addEventListener('click', async () => {
       const link = document.getElementById(b.dataset.copiar).href;
-      const msg = document.getElementById('copiado');
+      const msg = b.closest('.tarjeta').querySelector('.copiado');
       try { await navigator.clipboard.writeText(link); msg.textContent = 'Enlace copiado. Pégalo donde no se te pierda.'; }
       catch (e) { msg.textContent = link; }
     }));
@@ -840,9 +765,9 @@ async function submitOnboarding() {
 
   } catch (error) {
     console.error("Error al enviar el formulario:", error);
-    alert("No pudimos enviar tus respuestas por un problema de conexión. No se perdieron: siguen en esta página. Revisa tu internet y toca \"Reintentar Envío\". Si no funciona, escríbeme por WhatsApp.");
+    avisar("No pudimos enviar tus respuestas por un problema de conexión. No se perdieron: siguen en esta página. Revisa tu internet y toca «Reintentar envío». Si no funciona, escríbeme por WhatsApp.");
     btnSubmit.disabled = false;
-    btnSubmit.innerHTML = 'Reintentar Envío';
+    btnSubmit.innerHTML = 'Reintentar envío';
   }
 }
 

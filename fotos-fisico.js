@@ -8,6 +8,7 @@ const CALIDAD = 0.8;
 const $ = (id) => document.getElementById(id);
 const params = new URLSearchParams(location.search);
 if (params.get('e')) $('email').value = params.get('e');
+$('grupoCorreo').hidden = !!params.get('e') && $('email').checkValidity(); // solo se pide si el enlace vino sin él
 
 function reducir(file) {
   return new Promise((resolve, reject) => {
