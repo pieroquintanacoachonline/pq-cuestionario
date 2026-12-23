@@ -242,6 +242,7 @@ function saveDraft() {
       values: {},
       radios: {},
       checkboxes: {},
+      paso: currentStep,
       updatedAt: new Date().toISOString()
     };
 
@@ -441,11 +442,28 @@ document.addEventListener('DOMContentLoaded', () => {
   form.addEventListener('change', pintarAvance);
   form.addEventListener('click', () => setTimeout(pintarAvance)); // filas que se añaden o se quitan
   pintarAvance();
+  initPortada();
 });
 
 /**
  * Avanza al siguiente paso con validación previa
  */
+/** De la portada al cuestionario: si ya había empezado, vuelve al paso donde se quedó. */
+function initPortada() {
+  let draft = null;
+  try { draft = JSON.parse(localStorage.getItem(DRAFT_KEY)); } catch (e) { /* sin borrador */ }
+  const sigue = !!(draft && draft.values && draft.values.nombre);
+  const boton = document.getElementById('btnEmpezar');
+  if (sigue) {
+    boton.textContent = 'Continuar cuestionario';
+    document.getElementById('portadaNota').textContent = 'Tus respuestas siguen guardadas en este teléfono.';
+  }
+  boton.addEventListener('click', () => {
+    document.body.classList.remove('en-portada');
+    irAlPaso(sigue && draft.paso || 1);
+  });
+}
+
 function nextStep(step) {
   if (!validateStep(step)) {
     return;
@@ -666,7 +684,7 @@ async function submitOnboarding() {
   const payload = {
     timestamp: new Date().toISOString(),
     nombre: formData.get('nombre') || '',
-    objetivo: formData.get('objetivo') || '',
+    objetivo: [formData.get('objetivoTipo'), String(formData.get('objetivo') || '').trim()].filter(Boolean).join(': '),
     email: formData.get('email') || '',
     fechaNacimiento: formData.get('fechaNacimiento') || '',
     sexo: formData.get('sexo') || '',

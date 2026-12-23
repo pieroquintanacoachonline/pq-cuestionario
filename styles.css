@@ -863,7 +863,6 @@ body[data-paso="6"]::before { transform: translate(-52vw, 4vh); }
 .brand-logo { height: 46px; filter: none; }
 .brand-title { font-size: clamp(44px, 13vw, 68px); line-height: .98; letter-spacing: 0; margin: 0; text-wrap: balance; }
 .brand-subtitle { font-size: 16px; font-weight: 400; letter-spacing: 0; margin-top: 12px; }
-body[data-paso]:not([data-paso="1"]) .brand-header { display: none; }
 
 /* Avance: siempre a la vista, sin ocupar */
 .progress-container { position: sticky; top: 0; z-index: 5; margin: 0 -20px; padding: 14px 20px 12px; background: rgba(7,8,10,.82); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
@@ -876,7 +875,6 @@ body[data-paso]:not([data-paso="1"]) .brand-header { display: none; }
 /* Sin caja: la página respira y cada pregunta tiene su espacio */
 .form-card { background: none; border: 0; box-shadow: none; padding: 0; -webkit-backdrop-filter: none; backdrop-filter: none; }
 .app-container > .form-card { padding-top: 28px; }
-body[data-paso="1"] .form-card, body:not([data-paso]) .form-card { padding-top: 16px; }
 .step-header { position: relative; margin-bottom: 34px; padding-right: 92px; }
 .step-header h2 { font-size: 38px; margin-bottom: 10px; outline: none; text-wrap: balance; }
 .step-header p { font-size: 15px; line-height: 1.55; }
@@ -901,7 +899,6 @@ select option { background: #111318; }
 .day-chip span { padding: 12px 4px; border-radius: 14px; }
 .highlight-group { border-radius: 22px; padding: 20px 18px; background: rgba(255,255,255,.035); border-color: rgba(255,255,255,.09); }
 .highlight-label { font-size: 16px !important; font-weight: 600 !important; }
-.aviso { border: 0; padding: 0; font-size: 15px; margin-bottom: 34px; }
 .falta > .con-ayuda label { color: #F2A3A1; }
 .btn-add-meal { align-self: flex-start; border: 1px solid rgba(104,142,218,.45); color: #A9C1F2; border-radius: 14px; min-height: 48px; padding: 0 18px; font: inherit; font-size: 15px; font-weight: 600; }
 .btn-add-meal:hover { background: rgba(104,142,218,.1); }
@@ -1024,3 +1021,38 @@ select option { background: #111318; }
 .conditional-card label { margin-bottom: 8px; }
 .form-step > .form-group + .form-group { margin-top: 30px; }
 ::file-selector-button { font: inherit; font-size: 14px; font-weight: 600; color: #F8FAFC; background: rgba(104,142,218,.25); border: 0; border-radius: 10px; padding: 9px 14px; margin-right: 12px; }
+
+/* Portada: la figura de la app, iluminada con el azul de marca */
+.en-portada .app-container, .en-portada::before { display: none; }
+body:not(.en-portada) .portada { display: none; }
+.portada { position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; min-height: 100vh; min-height: 100svh; margin: 0 -20px -48px; padding: calc(24px + env(safe-area-inset-top)) 24px calc(26px + env(safe-area-inset-bottom)); background: radial-gradient(circle at 78% 20%, rgba(11,64,206,.62), transparent 58%), #07080A; }
+.portada-logo { width: 116px; height: auto; margin-left: -4px; }
+.portada-figura { position: absolute; z-index: -1; top: 2svh; right: -34%; width: 128%; aspect-ratio: 1 / 2; -webkit-mask: linear-gradient(#000 16%, transparent 40%); mask: linear-gradient(#000 16%, transparent 40%); }
+.portada-figura i { position: absolute; inset: 0; background: linear-gradient(112deg, #0E1730 22%, #1B3C9C 39%, #8FB0F0 47%, #E4ECFD 50%, #8FB0F0 53%, #1B3C9C 61%, #0E1730 78%) 60% 0 / 260% 100%; -webkit-mask: url(guia/espalda.svg) top center / contain no-repeat; mask: url(guia/espalda.svg) top center / contain no-repeat; animation: luz 9s ease-in-out infinite alternate; }
+@keyframes luz { from { background-position: 66% 0; } to { background-position: 34% 0; } }
+.portada-texto { width: 100%; max-width: 560px; margin-top: 44px; }
+.portada h1 { font: 400 clamp(50px, 16.8vw, 104px)/.95 'Anton', sans-serif; text-transform: uppercase; margin: 0 0 16px; }
+.portada h1 em { font-style: normal; color: #688EDA; display: block; }
+.portada p { font-size: 16px; line-height: 1.5; color: #C3CDDC; }
+.portada .portada-lema { font-size: clamp(15px, 4.4vw, 21px); line-height: 1.35; font-weight: 600; color: #F8FAFC; margin-bottom: 10px; }
+.portada-lema b { font: 400 1.08em/1 'Anton', sans-serif; letter-spacing: .1em; color: #688EDA; }
+.portada .btn { width: 100%; min-height: 58px; margin: 24px 0 14px; font-size: 17px; }
+.portada .portada-nota { font-size: 14px; color: var(--text-muted); }
+.portada-logo, .portada-texto > * { animation: sube-portada .7s cubic-bezier(.2,.8,.2,1) backwards; }
+.portada-texto > :nth-child(1) { animation-delay: .15s; } .portada-texto > :nth-child(2) { animation-delay: .25s; } .portada-texto > :nth-child(3) { animation-delay: .33s; } .portada-texto > :nth-child(4) { animation-delay: .41s; } .portada-texto > :nth-child(5) { animation-delay: .49s; }
+@keyframes sube-portada { from { opacity: 0; transform: translateY(24px); } }
+@media (min-width: 700px) { .portada { padding-left: max(24px, calc(50vw - 480px)); } .portada-figura { width: 560px; right: max(0px, calc(50vw - 560px)); -webkit-mask-image: linear-gradient(#000 45%, transparent 85%); mask-image: linear-gradient(#000 45%, transparent 85%); } }
+
+/* Teléfono bajo: la figura queda detrás, tenue, para que el texto se lea */
+@media (max-height: 720px) and (max-width: 699px) { .portada-figura { opacity: .38; } .portada h1 { margin-bottom: 12px; } .portada .btn { margin: 18px 0 12px; } .portada p { font-size: 15px; } }
+
+/* Objetivo: una opción por fila, con su explicación */
+.opciones { display: grid; gap: 8px; }
+.opcion { margin: 0; cursor: pointer; }
+.opcion input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.opcion > span { display: block; padding: 13px 16px; border-radius: 16px; border: 1px solid rgba(255,255,255,.11); background: rgba(255,255,255,.045); transition: background-color .2s, border-color .2s; }
+.opcion strong, .opcion small { display: block; }
+.opcion strong { font-weight: 600; }
+.opcion input:checked + span { background: #0B40CE; border-color: #688EDA; }
+.opcion input:checked + span small { color: #D5E0F8; }
+.opcion input:focus-visible + span { outline: 2px solid #A9C1F2; outline-offset: 2px; }

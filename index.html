@@ -18,17 +18,21 @@
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
-<body>
+<body class="en-portada">
+
+  <header class="portada" id="portada">
+    <div class="portada-figura" aria-hidden="true"><i></i></div>
+    <img src="logo.png" alt="PQ Coach Online" class="portada-logo">
+    <div class="portada-texto">
+      <h1>Cuestionario <em>inicial</em></h1>
+      <p class="portada-lema">Estás a un paso de pertenecer al <b>TEAM</b></p>
+      <p>Con tus respuestas entiendo tu contexto y estructuro tu camino, para que el plan se adapte a tu día a día y puedas mantenerlo hasta cumplir tu objetivo.</p>
+      <button type="button" class="btn btn-primary" id="btnEmpezar">Empezar cuestionario</button>
+      <p class="portada-nota" id="portadaNota">Toma unos 15 minutos. Tus respuestas se guardan solas en este teléfono: si te interrumpen, vuelve a este enlace y sigues donde te quedaste.</p>
+    </div>
+  </header>
 
   <main class="app-container">
-      <!-- Header Branding con Logo Oficial Transparente -->
-      <header class="brand-header">
-        <div class="logo-wrapper">
-          <img src="logo.png" alt="PQ Coach Online Logo" class="brand-logo" onerror="this.style.display='none'; document.getElementById('text-fallback-logo').style.display='block';">
-          <div id="text-fallback-logo" class="fallback-logo" style="display:none;">PQ COACH ONLINE</div>
-        </div>
-        <h1 class="brand-title">Cuestionario <em>inicial</em></h1>
-      </header>
 
       <div class="progress-container" id="avance">
         <div class="avance-texto"><strong id="avancePaso">Tus datos</strong><span id="avanceNum">1 de 6</span></div>
@@ -43,14 +47,9 @@
           <!-- PASO 1: DATOS BÁSICOS & CONTACTO                     -->
           <!-- ==================================================== -->
           <div class="form-step active" id="step-1">
-            <div class="aviso">
-              <p><strong>Toma unos 15 minutos.</strong> Tus respuestas se guardan solas en este teléfono: si te interrumpen, vuelve a este mismo enlace y sigues donde te quedaste.</p>
-              <p>No hay respuestas buenas ni malas. Mientras más sincero seas, mejor te armo el plan.</p>
-            </div>
-
             <div class="step-header">
               <h2>Tus datos</h2>
-              <p>Completa tu información personal. Es la base para personalizar tu plan.</p>
+              <p>Son la base de tu plan. No hay respuestas buenas ni malas: mientras más sincero seas, mejor.</p>
             </div>
 
             <div class="input-grid">
@@ -60,9 +59,18 @@
               </div>
 
               <div class="form-group full-width">
-                <label for="objetivo">¿Cuál es tu objetivo principal? <span class="req">*</span></label>
-                <textarea id="objetivo" name="objetivo" rows="2" placeholder="Ej: Perder grasa abdominal, mantener masa muscular y definir..." required></textarea>
-                <small class="field-hint">Cuéntame qué quieres lograr con la asesoría.</small>
+                <label>¿Cuál es tu objetivo estético? <span class="req">*</span></label>
+                <div class="opciones">
+                  <label class="opcion"><input type="radio" name="objetivoTipo" value="Pérdida de grasa" required><span><strong>Pérdida de grasa</strong><small>Bajar grasa y cuidar el músculo que tienes</small></span></label>
+                  <label class="opcion"><input type="radio" name="objetivoTipo" value="Ganancia muscular" required><span><strong>Ganancia muscular</strong><small>Aumentar músculo y verte más grande</small></span></label>
+                  <label class="opcion"><input type="radio" name="objetivoTipo" value="Recomposición corporal" required><span><strong>Recomposición corporal</strong><small>Bajar grasa y ganar músculo a la vez</small></span></label>
+                  <label class="opcion"><input type="radio" name="objetivoTipo" value="A criterio del coach" required><span><strong>A criterio del coach</strong><small>Lo defino yo según tu físico y tu contexto</small></span></label>
+                </div>
+              </div>
+
+              <div class="form-group full-width">
+                <label for="objetivo">¿Cómo te gustaría verte? (opcional)</label>
+                <textarea id="objetivo" name="objetivo" rows="2" maxlength="600" placeholder="Ej: marcar el abdomen y tener más hombro y espalda"></textarea>
               </div>
 
               <div class="form-group full-width">
