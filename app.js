@@ -383,7 +383,18 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   // Mostrar / ocultar sección de ciclo menstrual según el sexo seleccionado
+  // La cadera solo hace falta en mujeres; sin cinta métrica, no se piden
+  function mostrarMedidas() {
+    const mujer = marcados('sexo')[0] === 'Mujer';
+    document.getElementById('grupoCadera').style.display = mujer ? '' : 'none';
+    document.getElementById('tituloCintura').textContent = mujer ? 'Cintura y cadera:' : 'Cintura:';
+    document.getElementById('dondeCuello').textContent = mujer ? 'a media altura del cuello' : 'justo por debajo de la nuez de Adán';
+    document.getElementById('camposMedidas').style.display = document.getElementById('sinCinta').checked ? 'none' : '';
+  }
+  document.getElementById('sinCinta').addEventListener('change', mostrarMedidas);
+
   function toggleCicloMenstrual() {
+    mostrarMedidas();
     const sexoRadio = document.querySelector('input[name="sexo"]:checked');
     const secCiclo = document.getElementById('seccionCicloMenstrual');
     const selRegularidad = document.getElementById('regularidadCiclo');
@@ -579,6 +590,21 @@ function validateStep(step) {
         return false;
       }
     }
+
+    // Medidas: solo las que están a la vista
+    const medidas = ['cintura', 'cadera', 'cuello'].map(id => document.getElementById(id)).filter(i => i.offsetParent !== null);
+    const mala = medidas.find(i => !i.value || !(i.valueAsNumber >= Number(i.min) && i.valueAsNumber <= Number(i.max)));
+    if (mala) {
+      mala.style.borderColor = '#EF5350';
+      avisar(`Escribe tu medida de ${mala.id} en centímetros (entre ${mala.min} y ${mala.max}). Si no tienes cinta métrica, marca la casilla de abajo.`);
+      mala.focus();
+      return false;
+    }
+    if (medidas.length && document.getElementById('cintura').valueAsNumber <= document.getElementById('cuello').valueAsNumber) {
+      avisar('Revisa tus medidas: la cintura tiene que ser mayor que el cuello.');
+      document.getElementById('cintura').focus();
+      return false;
+    }
   }
 
   // Preguntas que solo aparecen según lo que marcó: si están a la vista, se completan
@@ -690,6 +716,9 @@ async function submitOnboarding() {
     sexo: formData.get('sexo') || '',
     peso: formData.get('peso') || '',
     estatura: formData.get('estatura') || '',
+    cintura: formData.get('sinCinta') ? '' : formData.get('cintura') || '',
+    cuello: formData.get('sinCinta') ? '' : formData.get('cuello') || '',
+    cadera: formData.get('sinCinta') || formData.get('sexo') !== 'Mujer' ? '' : formData.get('cadera') || '',
     whatsapp: formData.get('whatsapp') || '',
     instagram: formData.get('instagram') || '',
     ocupacion: formData.get('ocupacion') || '',
@@ -789,7 +818,7 @@ async function submitOnboarding() {
     document.getElementById('tareaPasos').hidden = !faltanPasos;
     document.getElementById('btnEnviarPasos').href = 'https://wa.me/51990601120?text=' + encodeURIComponent(`Hola, Piero. Soy ${payload.nombre.trim()}. Medí mis pasos de un día normal: `);
     document.getElementById('btnAvisarWhatsApp').href = 'https://wa.me/51990601120?text=' + encodeURIComponent(
-      `Hola, Piero. Soy ${payload.nombre.trim()} y ya completé mi cuestionario inicial.\n\nMis enlaces para subir mis fotos:\n\nFotos de mi físico:\n${fisico}\n\nFotos de mi gimnasio:\n${gym}` + (faltanPasos ? '\n\nMe falta medir mis pasos de un día normal. Te los envío por aquí.' : ''));
+      `Hola, Piero. Soy ${payload.nombre.trim()} y ya completé mi cuestionario inicial.\n\nMis enlaces para subir mis fotos:\n\nFotos de mi físico:\n${fisico}\n\nFotos de mi gimnasio:\n${gym}` + (faltanPasos ? '\n\nMe falta medir mis pasos de un día normal. Te los envío por aquí.' : '') + (payload.cintura ? '' : '\n\nMe faltan mis medidas (cintura y cuello' + (payload.sexo === 'Mujer' ? ' y cadera' : '') + '). Te las envío por aquí.'));
     document.querySelector('.progress-container').style.display = 'none';
     document.getElementById('exitoTitulo').focus({ preventScroll: true });
     window.scrollTo({ top: 0, behavior: 'smooth' });

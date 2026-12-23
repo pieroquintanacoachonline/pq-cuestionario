@@ -114,6 +114,33 @@
                 </div>
               </div>
 
+              <div class="form-group full-width" id="grupoMedidas">
+                <label>Tus medidas <span class="req">*</span></label>
+                <small class="field-hint">Con ellas calculo tu porcentaje de grasa. Mídete en ayunas, con la cinta pegada a la piel y sin apretar.</small>
+                <details class="guia-medidas">
+                  <summary>Cómo medirte: video y guía</summary>
+                  <iframe src="https://www.youtube-nocookie.com/embed/FvITmQh48Kg?rel=0" title="Video: cómo tomar tus medidas" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+                  <a href="https://www.youtube.com/watch?v=FvITmQh48Kg" target="_blank" rel="noreferrer">Abrir en YouTube</a>
+                  <p><strong id="tituloCintura">Cintura:</strong> mira el video y mide igual.</p>
+                  <p><strong>Cuello (no sale en el video):</strong> pon la cinta horizontal, <span id="dondeCuello">justo por debajo de la nuez de Adán</span>. Mira al frente, con el cuello relajado y sin tragar saliva.</p>
+                </details>
+                <div class="medidas" id="camposMedidas">
+                  <div>
+                    <label for="cintura">Cintura</label>
+                    <div class="input-with-unit"><input type="number" step="0.1" id="cintura" name="cintura" placeholder="82" min="40" max="200" inputmode="decimal"><span class="unit">cm</span></div>
+                  </div>
+                  <div id="grupoCadera" style="display:none">
+                    <label for="cadera">Cadera</label>
+                    <div class="input-with-unit"><input type="number" step="0.1" id="cadera" name="cadera" placeholder="98" min="50" max="200" inputmode="decimal"><span class="unit">cm</span></div>
+                  </div>
+                  <div>
+                    <label for="cuello">Cuello</label>
+                    <div class="input-with-unit"><input type="number" step="0.1" id="cuello" name="cuello" placeholder="37" min="20" max="70" inputmode="decimal"><span class="unit">cm</span></div>
+                  </div>
+                </div>
+                <label class="chip-item"><input type="checkbox" id="sinCinta" name="sinCinta" value="Sí"><span>No tengo cinta métrica ahora, te las paso después</span></label>
+              </div>
+
               <div class="form-group">
                 <label for="whatsapp">WhatsApp de Contacto <span class="req">*</span></label>
                 <input type="tel" id="whatsapp" name="whatsapp" placeholder="+51 999 999 999" required autocomplete="tel">
