@@ -119,43 +119,12 @@ v|Alcachofa|||
 v|Rabanito|rabano||
 v|Acelga|||
 v|Culantro|cilantro||
-o|Galletas dulces|galleta oreo chispas||1
-o|Chocolate|cacao bitter tableta||1
-o|Helado|helados paleta||1
-o|Gaseosa sin azúcar|coca cola zero light bebida||1
-o|Pizza|||1
-o|Hamburguesa|burger||1
-o|Queque|torta pastel keke bizcocho postre||
-o|Papas fritas de bolsa|chips snack piqueo lays||
-o|Galletas saladas|soda galleta||
-o|Canchita|popcorn palomitas pop corn||
-o|Mermelada|jalea||
-o|Miel|miel de abeja||
-o|Gelatina|||
-o|Café|cafe expreso americano||
-o|Yogur griego|yogurt|lacteo|
-o|Yogur natural|yogurt|lacteo|
-o|Queso fresco|queso|lacteo|
-o|Queso cottage|requeson|lacteo|
-o|Leche|leche descremada fresca|lacteo|
-o|Kéfir|yogurt|lacteo|
-o|Barra de proteína|barrita proteica|lacteo|
-o|Embutidos|hot dog salchicha chorizo jamonada|carne|
-o|Salchipapa|salchipapas|carne|
-o|Pollo a la brasa|pollo brasa||
-o|Chifa|arroz chaufa comida china wantan||
-o|Mayonesa|cremas salsa||
-o|Kétchup|salsa ketchup||
-o|Cerveza|alcohol trago||
-o|Vino|alcohol||
-o|Mariscos|camaron langostino pota calamar pulpo concha|pescado|
-o|Salmón|pescado|pescado|
 `;
 const DIETAS = {
   'Omnívora': [], 'Flexitariana': [], 'Pescetariana': ['carne'], 'Ovolactovegetariana': ['carne', 'pescado'],
   'Lactovegetariana': ['carne', 'pescado', 'huevo'], 'Ovovegetariana': ['carne', 'pescado', 'lacteo'], 'Vegana': ['carne', 'pescado', 'huevo', 'lacteo']
 };
-const DONDE = { p: 'Proteínas', c: 'Carbohidratos', g: 'Grasas', f: 'Frutas (último paso)', v: 'Verduras (último paso)', o: 'Otros alimentos' };
+const DONDE = { p: 'Proteínas', c: 'Carbohidratos', g: 'Grasas', f: 'Frutas (último paso)', v: 'Verduras (último paso)' };
 
 const sinTildes = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 const VACIAS = ['de', 'del', 'la', 'el', 'los', 'las', 'con', 'sin', 'al', 'en', 'un', 'una', 'mi', 'que'];
@@ -217,7 +186,7 @@ function pintarGusto(caja) {
     if (!ver.length) {
       const puesto = buscarAlimentos(texto, ALIMENTOS.filter(a => gusta.includes(a.n) || evita.includes(a.n)))[0];
       const otro = buscarAlimentos(texto, ALIMENTOS.filter(a => a.g !== cat && permitido(a)))[0];
-      nota = puesto ? `Ya lo tienes elegido: ${puesto.n}.` : otro ? `${otro.n} está en ${DONDE[otro.g]}.` : 'No lo encuentro. Escríbemelo en el último paso, en «¿Algo más que deba saber?».';
+      nota = puesto ? `Ya lo tienes elegido: ${puesto.n}.` : otro ? `${otro.n} está en ${DONDE[otro.g]}.` : `No está en la lista. Escríbemelo más abajo, en «${'fv'.includes(cat) ? '¿Algo más que deba saber?' : '¿Quieres añadir algún otro alimento?'}».`;
     }
   } else {
     const sinCarne = (DIETAS[dietaElegida()] || []).includes('carne');
@@ -243,6 +212,7 @@ function decidirGusto(caja, n, accion) {
     if (accion === 'si') gusta.push(n);
     if (accion === 'no') evita.push(n);
   }
+  if (navigator.vibrate) navigator.vibrate(12);
   escribirGusto(si, gusta, orden !== undefined);
   escribirGusto(no, evita);
   caja.querySelector('.buscar').value = '';
@@ -311,6 +281,14 @@ function initGustos() {
     buscar.addEventListener('keydown', e => { if (e.key === 'Enter') e.preventDefault(); });
     if (si) deslizar(caja);
   });
+  // La primera vez que ve la lista, una fila se mueve sola para enseñar que se desliza
+  const mira = new IntersectionObserver(([x]) => {
+    if (!x.isIntersecting) return;
+    mira.disconnect();
+    const fila = x.target.querySelector('.alim');
+    if (fila) fila.classList.add('ensena');
+  }, { threshold: .4 });
+  mira.observe(document.querySelector('[data-cat="p"] .lista'));
   document.querySelectorAll('input[name="tipoDieta"]').forEach(r => r.addEventListener('change', aplicarDieta));
   aplicarDieta();
 }

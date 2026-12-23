@@ -436,6 +436,11 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
   toggleComidaDulce();
+
+  form.addEventListener('input', pintarAvance);
+  form.addEventListener('change', pintarAvance);
+  form.addEventListener('click', () => setTimeout(pintarAvance)); // filas que se añaden o se quitan
+  pintarAvance();
 });
 
 /**
@@ -472,11 +477,20 @@ function irAlPaso(n) {
   document.getElementById('avanceNum').textContent = `${n} de ${totalSteps}`;
   const barra = document.querySelector('.avance-barra');
   barra.setAttribute('aria-valuenow', n);
-  Array.from(barra.children).forEach((b, i) => b.classList.toggle('lleno', i < n));
+  Array.from(barra.children).forEach((b, i) => b.classList.toggle('lleno', i < n - 1));
+  pintarAvance();
   window.scrollTo({ top: 0, behavior: 'instant' });
   const titulo = paso.querySelector('h2');
   titulo.tabIndex = -1;
   titulo.focus({ preventScroll: true });
+}
+
+/** El tramo del paso actual se va llenando con cada pregunta obligatoria que responde. */
+function pintarAvance() {
+  const preguntas = [...document.querySelectorAll('.form-step.active .form-group')].filter(g => g.offsetParent && g.querySelector('.req'));
+  const hechas = preguntas.filter(g => [...g.querySelectorAll('[name]')].some(c => /radio|checkbox/.test(c.type) ? c.checked : c.value.trim()));
+  const tramo = document.querySelectorAll('.avance-barra i')[currentStep - 1];
+  tramo.style.setProperty('--va', Math.max(8, Math.round(hechas.length / (preguntas.length || 1) * 100)) + '%');
 }
 
 /** Aviso breve dentro de la página, en lugar de la ventana gris del navegador. */
@@ -700,7 +714,6 @@ async function submitOnboarding() {
     grasasFav: formData.get('grasasFav') || '',
     grasasEvitar: formData.get('grasasEvitar') || '',
     otrosAlimentos: formData.get('otrosAlimentos') || '',
-    otrosEvitar: formData.get('otrosEvitar') || '',
     lacteos: formData.get('lacteos') || '',
     gustaDulce: formData.get('gustaDulce') || '',
     numComidasDulces: (formData.get('gustaDulce') === 'Si') ? (formData.get('numComidasDulces') || '1 comida dulce al día') : '0 (Prefiere 100% salado)',
@@ -710,7 +723,7 @@ async function submitOnboarding() {
     verdurasEvitar: formData.get('verdurasEvitar') || '',
     indispensables: formData.get('indispensables') || '',
     notas: formData.get('notas') || '',
-    calificacion: formData.get('calificacion') || ''
+    opinion: formData.get('opinion') || ''
   };
 
   const entreno = {

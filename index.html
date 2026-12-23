@@ -27,14 +27,12 @@
           <img src="logo.png" alt="PQ Coach Online Logo" class="brand-logo" onerror="this.style.display='none'; document.getElementById('text-fallback-logo').style.display='block';">
           <div id="text-fallback-logo" class="fallback-logo" style="display:none;">PQ COACH ONLINE</div>
         </div>
-        <h1 class="brand-title">Tu cuestionario <em>inicial</em></h1>
-        <p class="brand-subtitle">Uno solo, para tu dieta y tu entrenamiento</p>
-        
+        <h1 class="brand-title">Cuestionario <em>inicial</em></h1>
       </header>
 
       <div class="progress-container" id="avance">
         <div class="avance-texto"><strong id="avancePaso">Tus datos</strong><span id="avanceNum">1 de 6</span></div>
-        <div class="avance-barra" role="progressbar" aria-label="Avance del cuestionario" aria-valuemin="1" aria-valuemax="6" aria-valuenow="1"><i class="lleno"></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="avance-barra" role="progressbar" aria-label="Avance del cuestionario" aria-valuemin="1" aria-valuemax="6" aria-valuenow="1"><i></i><i></i><i></i><i></i><i></i><i></i></div>
       </div>
 
       <!-- Card del Formulario -->
@@ -563,10 +561,8 @@
               </div>
 
               <div class="form-group full-width">
-                <label>¿Hay otros alimentos que te gusten o no quieras en tu plan? (opcional)</label>
-                <small class="field-hint">También cuentan los procesados, como galletas o chocolate.</small>
-                <div class="gusto" data-gusto="otros alimentos" data-si="otrosAlimentos" data-no="otrosEvitar" data-cat="o"></div>
-                <input type="hidden" id="otrosAlimentos" name="otrosAlimentos"><input type="hidden" id="otrosEvitar" name="otrosEvitar">
+                <label for="otrosAlimentos">¿Quieres añadir algún otro alimento a tu plan? (opcional)</label>
+                <textarea id="otrosAlimentos" name="otrosAlimentos" rows="3" maxlength="800" placeholder="Escribe los que te gusten y no viste arriba. Si hay alguno que no quieres, cuéntamelo también"></textarea>
               </div>
 
                             <!-- Preferencia de Comida Dulce -->
@@ -721,10 +717,8 @@
               </div>
 
               <div class="form-group full-width">
-                <label>¿Qué te pareció este cuestionario? (opcional)</label>
-                <div class="estrellas" role="radiogroup" aria-label="Calificación del cuestionario">
-                  <label><input type="radio" name="calificacion" value="1 de 5" aria-label="1 de 5 estrellas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/></svg></label><label><input type="radio" name="calificacion" value="2 de 5" aria-label="2 de 5 estrellas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/></svg></label><label><input type="radio" name="calificacion" value="3 de 5" aria-label="3 de 5 estrellas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/></svg></label><label><input type="radio" name="calificacion" value="4 de 5" aria-label="4 de 5 estrellas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/></svg></label><label><input type="radio" name="calificacion" value="5 de 5" aria-label="5 de 5 estrellas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/></svg></label>
-                </div>
+                <label for="opinion">¿Qué te pareció este cuestionario? (opcional)</label>
+                <textarea id="opinion" name="opinion" rows="3" maxlength="800" placeholder="Cuéntame tu experiencia al llenarlo"></textarea>
               </div>
             </div>
 
@@ -742,11 +736,10 @@
 
         <!-- PANTALLA DE ÉXITO -->
         <div class="success-screen" id="successScreen" style="display: none;">
+          <svg class="hecho" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="29" pathLength="1"/><path d="M20 33l8.5 8.5L45 24" pathLength="1"/></svg>
           <h2 class="success-title" id="exitoTitulo" tabindex="-1">Recibí tu cuestionario</h2>
           <p class="success-msg">Tu plan estará listo entre <strong>24 y 72 horas</strong>. Te escribo por WhatsApp cuando puedas entrar a la aplicación.</p>
-
-          <a href="#" id="btnAvisarWhatsApp" target="_blank" rel="noopener" class="btn btn-primary ancho">Avísame por WhatsApp</a>
-          <p class="field-hint">El mensaje ya va escrito y lleva los enlaces de tus fotos, para que los tengas a mano en el chat.</p>
+          <p class="success-msg">Mira cómo tomar tus fotos y, al final de esta página, avísame.</p>
 
           <div class="tarjeta">
             <h3>Fotos de tu físico</h3>
@@ -775,6 +768,11 @@
             <h3>Tu tarea: tus pasos</h3>
             <p>Cuenta tus pasos durante un día normal y envíame el número.</p>
             <div class="foto-botones"><a href="#" id="btnEnviarPasos" target="_blank" rel="noopener" class="btn btn-secondary">Enviar mis pasos</a></div>
+          </div>
+
+          <div class="cierre">
+            <a href="#" id="btnAvisarWhatsApp" target="_blank" rel="noopener" class="btn btn-primary ancho">Avísame por WhatsApp</a>
+            <p class="field-hint">El mensaje ya va escrito y lleva los enlaces de tus fotos, para que los tengas a mano en el chat.</p>
           </div>
 
         </div>
