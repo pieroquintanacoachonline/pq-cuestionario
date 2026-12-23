@@ -114,33 +114,6 @@
                 </div>
               </div>
 
-              <div class="form-group full-width" id="grupoMedidas">
-                <label>Tus medidas <span class="req">*</span></label>
-                <small class="field-hint">Con ellas calculo tu porcentaje de grasa. Mídete en ayunas, con la cinta pegada a la piel y sin apretar.</small>
-                <details class="guia-medidas">
-                  <summary>Cómo medirte: video y guía</summary>
-                  <iframe src="https://www.youtube-nocookie.com/embed/FvITmQh48Kg?rel=0" title="Video: cómo tomar tus medidas" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
-                  <a href="https://www.youtube.com/watch?v=FvITmQh48Kg" target="_blank" rel="noreferrer">Abrir en YouTube</a>
-                  <p><strong id="tituloCintura">Cintura:</strong> mira el video y mide igual.</p>
-                  <p><strong>Cuello (no sale en el video):</strong> pon la cinta horizontal, <span id="dondeCuello">justo por debajo de la nuez de Adán</span>. Mira al frente, con el cuello relajado y sin tragar saliva.</p>
-                </details>
-                <div class="medidas" id="camposMedidas">
-                  <div>
-                    <label for="cintura">Cintura</label>
-                    <div class="input-with-unit"><input type="number" step="0.1" id="cintura" name="cintura" placeholder="82" min="40" max="200" inputmode="decimal"><span class="unit">cm</span></div>
-                  </div>
-                  <div id="grupoCadera" style="display:none">
-                    <label for="cadera">Cadera</label>
-                    <div class="input-with-unit"><input type="number" step="0.1" id="cadera" name="cadera" placeholder="98" min="50" max="200" inputmode="decimal"><span class="unit">cm</span></div>
-                  </div>
-                  <div>
-                    <label for="cuello">Cuello</label>
-                    <div class="input-with-unit"><input type="number" step="0.1" id="cuello" name="cuello" placeholder="37" min="20" max="70" inputmode="decimal"><span class="unit">cm</span></div>
-                  </div>
-                </div>
-                <label class="chip-item"><input type="checkbox" id="sinCinta" name="sinCinta" value="Sí"><span>No tengo cinta métrica ahora, te las paso después</span></label>
-              </div>
-
               <div class="form-group">
                 <label for="whatsapp">WhatsApp de Contacto <span class="req">*</span></label>
                 <input type="tel" id="whatsapp" name="whatsapp" placeholder="+51 999 999 999" required autocomplete="tel">
@@ -148,8 +121,8 @@
               </div>
 
               <div class="form-group">
-                <label for="instagram">Usuario de Instagram (Opcional)</label>
-                <input type="text" id="instagram" name="instagram" placeholder="@tu_usuario">
+                <label for="instagram">Usuario de Instagram, sin el @ (Opcional)</label>
+                <input type="text" id="instagram" name="instagram" placeholder="tu_usuario" autocapitalize="none" autocorrect="off" spellcheck="false">
                 <small class="field-hint">Si te gusta compartir tu proceso en historias o publicaciones, etiquétame como <strong>@pieroquintana.coachonline</strong>.</small>
               </div>
 
@@ -773,7 +746,7 @@
           <svg class="hecho" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="29" pathLength="1"/><path d="M20 33l8.5 8.5L45 24" pathLength="1"/></svg>
           <h2 class="success-title" id="exitoTitulo" tabindex="-1">Recibí tu cuestionario</h2>
           <p class="success-msg">Tu plan estará listo entre <strong>24 y 72 horas</strong>. Te escribo por WhatsApp cuando puedas entrar a la aplicación.</p>
-          <p class="success-msg">Mira cómo tomar tus fotos y, al final de esta página, avísame.</p>
+          <p class="success-msg">Te faltan tus fotos y tus medidas. Cuando termines, avísame al final de esta página.</p>
 
           <div class="tarjeta">
             <h3>Fotos de tu físico</h3>
@@ -783,6 +756,16 @@
             <div class="foto-botones">
               <a href="fotos-fisico.html" id="btnFotosFisico" target="_blank" rel="noopener" class="btn btn-primary">Subir mis fotos</a>
               <button type="button" class="btn btn-secondary" data-copiar="btnFotosFisico">Copiar enlace</button>
+            </div>
+            <p class="field-hint copiado" role="status"></p>
+          </div>
+
+          <div class="tarjeta">
+            <h3>Tus medidas</h3>
+            <p>Con ellas calculo tu porcentaje de grasa. Necesitas una cinta métrica: si ahora no tienes, guarda el enlace y las anotas después.</p>
+            <div class="foto-botones">
+              <a href="medidas.html" id="btnMedidas" target="_blank" rel="noopener" class="btn btn-primary">Anotar medidas</a>
+              <button type="button" class="btn btn-secondary" data-copiar="btnMedidas">Copiar enlace</button>
             </div>
             <p class="field-hint copiado" role="status"></p>
           </div>
@@ -806,7 +789,7 @@
 
           <div class="cierre">
             <a href="#" id="btnAvisarWhatsApp" target="_blank" rel="noopener" class="btn btn-primary ancho">Avísame por WhatsApp</a>
-            <p class="field-hint">El mensaje ya va escrito y lleva los enlaces de tus fotos, para que los tengas a mano en el chat.</p>
+            <p class="field-hint">El mensaje ya va escrito y lleva los enlaces de tus fotos y tus medidas, para que los tengas a mano en el chat.</p>
           </div>
 
         </div>

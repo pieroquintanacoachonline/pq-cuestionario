@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PQ Coach Online · Tus medidas</title>
+  <link rel="icon" href="logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .video{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:16px;background:#000}
+    #form > * + *{margin-top:28px};margin-top:12px}
+    .guia-medidas dd{margin:2px 0 0;color:#B4C0D2}
+    .guia-medidas dl{padding-bottom:16px}
+    .guia-medidas dt:first-child{margin-top:0}
+  </style>
+</head>
+<body>
+  <main class="app-container">
+    <header class="brand-header">
+      <div class="logo-wrapper"><img src="logo.png" alt="PQ Coach Online" class="brand-logo"></div>
+      <h1 class="brand-title">Tus <em>medidas</em></h1>
+      <p class="brand-subtitle">Con ellas calculo tu porcentaje de grasa</p>
+    </header>
+    <section class="form-card">
+      <form id="form" novalidate>
+        <div class="form-group full-width">
+          <label>Cómo medirte</label>
+          <small class="field-hint">Mídete en ayunas, después de ir al baño. Recuerda tener la cinta pegada a la piel, sin apretar.</small>
+          <iframe class="video" style="margin-top:12px" src="https://www.youtube-nocookie.com/embed/FvITmQh48Kg?rel=0" title="Video: cómo tomar tus medidas" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+          <details class="guia-medidas">
+            <summary>Cómo medir cada parte, por escrito</summary>
+            <dl>
+              <dt>Cintura</dt>
+              <dd>Rodea tu abdomen a la altura del ombligo, ligeramente por debajo. Abdomen relajado, sin meter la barriga.</dd>
+              <dt>Cuello (no sale en el video)</dt>
+              <dd>Cinta horizontal: hombres, justo por debajo de la nuez de Adán; mujeres, a media altura del cuello. Mira al frente, con el cuello relajado y sin tragar saliva.</dd>
+              <dt>Cadera</dt>
+              <dd>Por la parte más ancha de los glúteos.</dd>
+              <dt>Pecho</dt>
+              <dd>A la altura de los pezones, con la cinta recta por la espalda.</dd>
+              <dt>Hombros (no sale en el video)</dt>
+              <dd>De pie y con los brazos relajados, por la parte más ancha de los hombros. Pide ayuda para esta.</dd>
+              <dt>Brazo</dt>
+              <dd>Con el bíceps contraído, por la parte más ancha.</dd>
+              <dt>Muslo</dt>
+              <dd>Con el muslo contraído, a un palmo por encima de la rodilla.</dd>
+              <dt>Pantorrilla</dt>
+              <dd>Por la parte más ancha.</dd>
+            </dl>
+          </details>
+        </div>
+        <div class="form-group full-width" id="grupoCorreo">
+          <label for="email">Tu correo <span class="req">*</span></label>
+          <small class="field-hint">El mismo que usaste en tu cuestionario.</small>
+          <input type="email" id="email" autocomplete="email" placeholder="correo@ejemplo.com">
+        </div>
+        <div class="form-group full-width">
+          <label>Anota tus medidas</label>
+          <small class="field-hint" id="ayudaMedidas">Las que llevan * son las que necesito para tu porcentaje de grasa.</small>
+          <div class="medidas" id="campos"></div>
+        </div>
+        <div class="step-actions"><button type="submit" class="btn btn-submit" id="btnEnviar">Enviar mis medidas</button></div>
+        <div id="err" role="alert" style="color:#f87171;margin-top:10px"></div>
+        <a href="#" id="porWhatsApp" target="_blank" rel="noopener" class="btn btn-secondary" style="margin-top:12px" hidden>Enviarlas por WhatsApp</a>
+      </form>
+      <div id="listo" role="status" tabindex="-1" hidden>
+        <h2 class="success-title">Recibí tus medidas</h2>
+        <p class="success-msg">Ya las tengo junto a tu cuestionario. Puedes cerrar esta página.</p>
+      </div>
+    </section>
+    <footer class="app-footer"><p>© 2026 PQ Coach Online</p></footer>
+  </main>
+  <script src="medidas.js"></script>
+</body>
+</html>

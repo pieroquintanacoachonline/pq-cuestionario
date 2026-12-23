@@ -976,9 +976,6 @@ select option { background: #111318; }
 .medidas { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 12px; margin: 14px 0; }
 .guia-medidas { margin-top: 10px; padding: 0 16px; border-radius: 16px; border: 1px solid rgba(255,255,255,.11); background: rgba(255,255,255,.045); font-size: 14px; line-height: 1.55; }
 .guia-medidas summary { padding: 13px 0; cursor: pointer; font-weight: 600; color: #A9C1F2; }
-.guia-medidas iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 12px; background: #000; }
-.guia-medidas a { display: inline-block; padding: 12px 0; color: #A9C1F2; }
-.guia-medidas p { padding-bottom: 12px; }
 
 /* Pantalla final y tutorial de fotos */
 .success-screen { padding: 30px 0 0; }
