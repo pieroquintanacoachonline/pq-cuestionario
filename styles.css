@@ -1026,8 +1026,8 @@ select option { background: #111318; }
 .en-portada .app-container, .en-portada::before { display: none; }
 body:not(.en-portada) .portada { display: none; }
 .portada { position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; min-height: 100vh; min-height: 100svh; margin: 0 -20px -48px; padding: calc(24px + env(safe-area-inset-top)) 24px calc(26px + env(safe-area-inset-bottom)); background: #050609; }
-.portada-logo { position: absolute; z-index: -1; width: 124vw; max-width: none; left: calc(-12vw - 24px); bottom: calc(100% - 16px); height: auto; -webkit-mask: linear-gradient(165deg, rgba(0,0,0,.8) 30%, rgba(0,0,0,.2) 88%); mask: linear-gradient(165deg, rgba(0,0,0,.8) 30%, rgba(0,0,0,.2) 88%); }
-@media (min-width: 700px) { .portada-logo { width: 640px; left: 520px; bottom: auto; top: -70px; } }
+.portada-logo { position: absolute; z-index: -1; width: 124vw; max-width: none; left: calc(-12vw - 24px); bottom: calc(100% - 13.6vw + 26px); height: auto; clip-path: inset(0 0 21.4% 0); /* en celular «Coach Online» se junta con el título: solo PQ */ -webkit-mask: linear-gradient(165deg, rgba(0,0,0,.8) 30%, rgba(0,0,0,.2) 88%); mask: linear-gradient(165deg, rgba(0,0,0,.8) 30%, rgba(0,0,0,.2) 88%); }
+@media (min-width: 700px) { .portada-logo { width: 640px; left: 520px; bottom: auto; top: -70px; clip-path: none; } }
 .portada-texto { position: relative; width: 100%; max-width: 560px; margin-top: 44px; }
 .portada h1 { font: 400 clamp(50px, 16.8vw, 104px)/.95 'Anton', sans-serif; text-transform: uppercase; margin: 0 0 16px; }
 .portada h1 em { font-style: normal; color: #688EDA; display: block; }
