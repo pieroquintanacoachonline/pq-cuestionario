@@ -34,6 +34,13 @@ function aBase64(blob) {
     r.readAsDataURL(blob);
   });
 }
+// La foto va a dos sitios: la app (queda en su cuenta) y Drive (respaldo). Con que llegue a uno, cuenta como subida.
+async function aLaApp(email, tipo, blob) {
+  const f = new FormData();
+  f.append('email', email); f.append('tipo', tipo); f.append('foto', blob, 'foto.jpg');
+  const r = await fetch('https://app.pqcoachonline.com/api/cuestionario/foto', { method: 'POST', body: f, signal: AbortSignal.timeout(40000) });
+  return r.ok;
+}
 async function enviar(payload) {
   const resp = await fetch(WEBHOOK_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(payload) });
   return resp.json();
@@ -55,7 +62,8 @@ $('btnSubir').addEventListener('click', async () => {
     try {
       const blob = await reducir(cola[i].file);
       const data = await aBase64(blob);
-      const r = await enviar({ tipo: 'foto_gimnasio', categoria: 'fisico', email, nombre: cola[i].nombre + '.jpg', mime: 'image/jpeg', data, ultima: i === cola.length - 1 });
+      const [drive, app] = await Promise.allSettled([enviar({ tipo: 'foto_gimnasio', categoria: 'fisico', email, nombre: cola[i].nombre + '.jpg', mime: 'image/jpeg', data, ultima: i === cola.length - 1 }), aLaApp(email, 'fisico', blob)]);
+      const r = app.value ? { status: 'ok' } : drive.value || { message: 'Falló, reintenta' };
       if (r.status === 'ok') { ok++; estado.className = 'ok'; estado.textContent = 'Subida'; }
       else { fallos++; estado.className = 'bad'; estado.textContent = r.message || 'Error'; if (r.fatal) detener = r.message; }
     } catch (e) { fallos++; estado.className = 'bad'; estado.textContent = 'Falló, reintenta'; }
