@@ -707,8 +707,6 @@ async function submitOnboarding() {
     medicamentos: textoTomas(formData),
     suplementos: textoSuplementos(formData) || 'Ninguno',
     aguaDia: formData.get('aguaDia') || '',
-    alcohol: formData.get('alcohol') || '',
-    finSemana: formData.get('finSemana') || '',
     regularidadCiclo: formData.get('regularidadCiclo') || '',
     fechaUltimaRegla: formData.get('fechaUltimaRegla') || '',
     sintomasLutea: getCheckboxValues('sintomasLutea'),
