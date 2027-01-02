@@ -199,20 +199,9 @@ function horarioIncompleto() {
   }
 }
 
-// ===== Un día habitual, comida por comida (mín. 3 casillas, máx. 6) =====
-const EJEMPLOS_DIA = ['Ej: 1 pan francés con 2 huevos fritos y 1 taza de café con 2 cucharaditas de azúcar', 'Ej: medio plato de arroz, 1 filete de pollo del tamaño de mi palma y ensalada con 1 cucharada de aceite', 'Ej: ¼ de plato de arroz, 1 lata de atún y 1 vaso de jugo', 'Ej: 1 yogur y 1 puñado de maní'];
-function addHabitual() {
-  const caja = document.getElementById('habitual'), n = caja.children.length;
-  if (n >= 6) return;
-  const l = document.createElement('label');
-  l.className = 'det-campo';
-  l.innerHTML = `<span>Comida ${n + 1}</span><textarea name="habitual${n}" rows="3" maxlength="600" placeholder="${EJEMPLOS_DIA[Math.min(n, 3)]}"></textarea>`;
-  caja.appendChild(l);
-  const b = document.getElementById('btnAddHabitual');
-  b.textContent = 'Añadir comida ' + (n + 2);
-  b.hidden = n + 1 >= 6;
-}
-const textoHabitual = valores => [0, 1, 2, 3, 4, 5].map(i => [i, String(valores.get('habitual' + i) || '').trim()]).filter(([, t]) => t).map(([i, t]) => `Comida ${i + 1}: ${t}`).join('\n');
+// ===== Lo que come en cada comida (va en la misma fila que su hora) =====
+const EJEMPLOS_DIA = ['Ej: 1 pan francés con 2 huevos fritos y 1 taza de café con 2 cucharaditas de azúcar', 'Ej: medio plato de arroz, 1 filete de pollo del tamaño de mi palma y ensalada con 1 cucharada de aceite', 'Ej: ¼ de plato de arroz, 1 lata de atún y 1 vaso de jugo', 'Ej: 1 yogur y 1 puñado de maní']
+const textoHabitual = valores => [0, 1, 2, 3, 4, 5].map(i => [i, String(valores.get('habitual' + i) || '').trim()]).filter(([, t]) => t).map(([i, t]) => `Comida ${i + 1}: ${t}`).join('\n')
 
 // ===== Entrenamiento =====
 const TERMINOS = ['Volumen de entrenamiento', 'Series efectivas', 'Series de aproximación', 'Intensidad (grado de esfuerzo)', 'Repeticiones en reserva (RIR)'];
@@ -285,8 +274,7 @@ function restoreDraft() {
     if (draft.values) {
       // Las comidas que añadió necesitan su casilla antes de devolverles el valor
       for (let i = 3; i < 6; i++) {
-        if (draft.values['mealTime' + i] !== undefined) addMealRow();
-        if (draft.values['habitual' + i] !== undefined) addHabitual();
+        if (draft.values['mealTime' + i] !== undefined || draft.values['habitual' + i] !== undefined) addMealRow();
       }
       Object.keys(draft.values).forEach(name => {
         const el = form.querySelector(`[name="${name}"]`);
@@ -327,8 +315,6 @@ document.addEventListener('DOMContentLoaded', () => {
   initMeals();
   pintarDetalles();
   pintarEntreno();
-  for (let i = 0; i < 3; i++) addHabitual();
-  document.getElementById('btnAddHabitual').addEventListener('click', () => { addHabitual(); document.getElementById('habitual').lastElementChild.querySelector('textarea').focus(); });
   restoreDraft();
   initFechas();
   initHorarios();
@@ -346,7 +332,7 @@ document.addEventListener('DOMContentLoaded', () => {
   if (form) {
     form.addEventListener('input', saveDraft);
     form.addEventListener('change', e => {
-      if (DETALLES[e.target.name] || ['alEsforzarse', 'diasNo'].includes(e.target.name)) excluirNinguna(e);
+      if (DETALLES[e.target.name] || ['alEsforzarse', 'diasNo', 'suplementos'].includes(e.target.name)) excluirNinguna(e);
       abrirDetalles();
       const grupo = e.target.closest('.form-group');
       if (grupo) grupo.classList.remove('falta');
@@ -598,9 +584,14 @@ function validateStep(step) {
     isValid = false;
     if (!firstInvalid || c.compareDocumentPosition(firstInvalid) & Node.DOCUMENT_POSITION_FOLLOWING) firstInvalid = c;
   };
-  ['antecedentes', 'alEsforzarse', 'alergias', 'lesiones', 'digestion', 'diasNo'].forEach(faltaGrupo);
+  ['antecedentes', 'alEsforzarse', 'alergias', 'lesiones', 'digestion', 'suplementos', 'diasNo'].forEach(faltaGrupo);
   if (step === 5 && marcados('diasNo').length >= 7) {
     avisar('Necesitas al menos un día libre para entrenar.');
+    return false;
+  }
+  const libres = 7 - marcados('diasNo').filter(x => x !== 'Puedo entrenar cualquier día').length;
+  if (step === 5 && parseInt(marcados('diasSemana')[0], 10) > libres) {
+    avisar(`Quieres entrenar ${marcados('diasSemana')[0]}, pero solo te quedan ${libres} libres. Revisa tus días.`);
     return false;
   }
 
@@ -653,6 +644,18 @@ function textoAntecedentes(valores) {
   return [propias === 'Ninguna' && mas.length ? '' : propias, ...mas].filter(Boolean).join(' · ');
 }
 
+/** Medicamentos y suplementos llegan juntos a su ficha; además los suplementos van aparte. */
+function textoSuplementos(valores) {
+  const xs = marcados('suplementos').filter(x => x !== 'Ninguno');
+  const detalle = String(valores.get('suplementosDetalle') || '').trim();
+  return [xs.join(', '), detalle].filter(Boolean).join(': ');
+}
+function textoTomas(valores) {
+  const medicinas = textoMedicamentos(valores), supl = textoSuplementos(valores);
+  if (!supl) return medicinas;
+  return [/^(ningun[oa]?|no|nada)?\.?$/i.test(medicinas) ? '' : medicinas, 'Suplementos: ' + supl].filter(Boolean).join(' · ');
+}
+
 /** Primero nutrición (crea su carpeta) y después entrenamiento, que la necesita. */
 async function enviarAGoogle(nutricion, entreno) {
   const manda = (d) => fetch(SPREADSHEET_WEBHOOK_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(d) });
@@ -701,7 +704,11 @@ async function submitOnboarding() {
     motivoEstres: marcados('nivelEstres')[0] === 'Bajo' ? '' : formData.get('motivoEstres') || '',
     alergias: textoDetalle('alergias', formData),
     digestion: getCheckboxValues('digestion'),
-    medicamentos: textoMedicamentos(formData),
+    medicamentos: textoTomas(formData),
+    suplementos: textoSuplementos(formData) || 'Ninguno',
+    aguaDia: formData.get('aguaDia') || '',
+    alcohol: formData.get('alcohol') || '',
+    finSemana: formData.get('finSemana') || '',
     regularidadCiclo: formData.get('regularidadCiclo') || '',
     fechaUltimaRegla: formData.get('fechaUltimaRegla') || '',
     sintomasLutea: getCheckboxValues('sintomasLutea'),
@@ -752,7 +759,7 @@ async function submitOnboarding() {
     lesiones: textoDetalle('lesiones', formData),
     tiempoSesion: textoTiempo(minutosEntre(formData.get('entrenoDesde'), formData.get('entrenoHasta'))),
     cardioPasos: formData.get('sabePasos') === 'Sí' ? formData.get('pasosDia') : 'No los sabe: los medirá un día y los enviará por WhatsApp',
-    prioridad: marcados('prioridad'), diasNo: marcados('diasNo')
+    prioridad: marcados('prioridad'), diasNo: marcados('diasNo'), diasSemana: formData.get('diasSemana') || ''
   };
   ['rutinaActual', 'ejerciciosMolestan', 'favEspalda', 'favPechoHombro', 'favBicepsTriceps', 'favPierna'].forEach(k => { entreno[k] = String(formData.get(k) || '').trim(); });
 
@@ -823,6 +830,16 @@ function addMealRow(valor) {
   inp.addEventListener('input', syncMeals);
   row.appendChild(lbl);
   row.appendChild(inp);
+  const que = document.createElement('textarea');
+  que.name = 'habitual' + n;
+  que.rows = 3;
+  que.maxLength = 600;
+  que.placeholder = EJEMPLOS_DIA[Math.min(n, 3)];
+  que.setAttribute('aria-label', 'Qué comes en la comida ' + (n + 1));
+  que.style.flexBasis = '100%';
+  if (n < MEALS_MIN) que.required = true;
+  row.style.flexWrap = 'wrap';
+  row.appendChild(que);
   list.appendChild(row);
   const btn = document.getElementById('btnAddMeal');
   if (btn) { btn.style.display = list.children.length >= MEALS_MAX ? 'none' : ''; btn.textContent = 'Añadir comida ' + (list.children.length + 1); }

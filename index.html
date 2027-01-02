@@ -253,9 +253,24 @@
               </div>
 
               <div class="form-group full-width">
-                <label for="medicamentos">¿Tomas medicamentos o suplementos actualmente?</label>
-                <small class="field-hint">Escribe el nombre y la dosis. Si ya pusiste alguno arriba, no hace falta repetirlo.</small>
-                <textarea id="medicamentos" name="medicamentos" rows="2" placeholder="Ej: creatina 5 g, proteína whey, multivitamínico (o pon 'Ninguno')"></textarea>
+                <label for="medicamentos">¿Tomas algún medicamento?</label>
+                <small class="field-hint">Nombre y dosis. Si ya pusiste alguno arriba, no hace falta repetirlo.</small>
+                <textarea id="medicamentos" name="medicamentos" rows="2" placeholder="Ej: metformina 850 mg (o pon 'Ninguno')"></textarea>
+              </div>
+
+              <div class="form-group full-width">
+                <label>¿Tomas algún suplemento? <span class="req">*</span></label>
+                <div class="chips-container">
+                  <label class="chip-item"><input type="checkbox" name="suplementos" value="Proteína en polvo"><span>Proteína en polvo</span></label>
+                  <label class="chip-item"><input type="checkbox" name="suplementos" value="Creatina"><span>Creatina</span></label>
+                  <label class="chip-item"><input type="checkbox" name="suplementos" value="Multivitamínico"><span>Multivitamínico</span></label>
+                  <label class="chip-item"><input type="checkbox" name="suplementos" value="Omega 3"><span>Omega 3</span></label>
+                  <label class="chip-item"><input type="checkbox" name="suplementos" value="Vitamina D"><span>Vitamina D</span></label>
+                  <label class="chip-item"><input type="checkbox" name="suplementos" value="Cafeína o preentreno"><span>Cafeína o preentreno</span></label>
+                  <label class="chip-item"><input type="checkbox" name="suplementos" value="Otro"><span>Otro</span></label>
+                  <label class="chip-item"><input type="checkbox" name="suplementos" value="Ninguno" data-ninguna><span>Ninguno</span></label>
+                </div>
+                <input type="text" id="suplementosDetalle" name="suplementosDetalle" maxlength="300" style="margin-top:10px" aria-label="Detalle de tus suplementos" placeholder="Marca y cantidad. Ej: whey sin lactosa, 1 medida; creatina 5 g">
               </div>
 
               <!-- SECCIÓN EXCLUSIVA PARA MUJERES: SALUD FEMENINA & CICLO DEL PERIODO (Condicional) -->
@@ -329,8 +344,8 @@
 
             <div class="input-grid">
               <div class="form-group full-width">
-                <label>Tus comidas del día y a qué hora las haces <span class="req">*</span></label>
-                <small class="field-hint">Pon la hora aproximada. Mínimo 3 comidas; si haces más, añádelas (hasta 6).</small>
+                <label>Tu día habitual, comida por comida <span class="req">*</span></label>
+                <small class="field-hint">Hora aproximada y todo lo que comes y bebes, <strong>con cantidades</strong> en medidas de casa: ¼ de plato de arroz, 1 filete como la palma de tu mano, 1 cucharada de aceite, 1 vaso de jugo. Mínimo 3 comidas (hasta 6).</small>
                 <div id="mealsList" class="meals-list"></div>
                 <button type="button" id="btnAddMeal" class="btn-add-meal">Añadir comida 4</button>
                 <input type="hidden" id="comidasAlDia" name="comidasAlDia">
@@ -374,10 +389,29 @@
                 <input type="number" id="grasaActual" name="grasaActual" min="0" max="500" inputmode="numeric" placeholder="Ej: 60">
               </div>
               <div class="form-group full-width">
-                <label>¿Qué comes en un día habitual? <small>(si no sabes tus calorías)</small></label>
-                <small class="field-hint">Escribe todo lo que comes y bebes, <strong>con cantidades</strong>. Usa medidas de casa: ¼ de plato de arroz, medio pan, 1 cucharada de aceite, 1 vaso de jugo. Si algo se repite en otra comida, vuelve a escribirlo. Así puedo estimar tus calorías.</small>
-                <div class="pila" id="habitual" style="margin-top:12px"></div>
-                <button type="button" id="btnAddHabitual" class="btn-add-meal" style="margin-top:10px">Añadir comida 4</button>
+                <label for="finSemana">¿Qué cambia los fines de semana? (opcional)</label>
+                <textarea id="finSemana" name="finSemana" rows="2" maxlength="600" placeholder="Ej: sábado almuerzo fuera y 2 cervezas; domingo desayuno más tarde"></textarea>
+              </div>
+
+              <div class="form-group full-width">
+                <label>¿Cuánta agua tomas al día? <span class="req">*</span></label>
+                <small class="field-hint">1 vaso son 250 ml.</small>
+                <div class="chips-container">
+                  <label class="chip-item"><input type="radio" name="aguaDia" value="Menos de 1 L (menos de 4 vasos)" required><span>Menos de 1 L (menos de 4 vasos)</span></label>
+                  <label class="chip-item"><input type="radio" name="aguaDia" value="1 a 2 L (4 a 8 vasos)" required><span>1 a 2 L (4 a 8 vasos)</span></label>
+                  <label class="chip-item"><input type="radio" name="aguaDia" value="2 a 3 L (8 a 12 vasos)" required><span>2 a 3 L (8 a 12 vasos)</span></label>
+                  <label class="chip-item"><input type="radio" name="aguaDia" value="Más de 3 L (más de 12 vasos)" required><span>Más de 3 L (más de 12 vasos)</span></label>
+                </div>
+              </div>
+
+              <div class="form-group full-width">
+                <label>¿Tomas alcohol? <span class="req">*</span></label>
+                <div class="chips-container">
+                  <label class="chip-item"><input type="radio" name="alcohol" value="No tomo" required><span>No tomo</span></label>
+                  <label class="chip-item"><input type="radio" name="alcohol" value="1 a 2 veces al mes" required><span>1 a 2 veces al mes</span></label>
+                  <label class="chip-item"><input type="radio" name="alcohol" value="Cada fin de semana" required><span>Cada fin de semana</span></label>
+                  <label class="chip-item"><input type="radio" name="alcohol" value="Varias veces por semana" required><span>Varias veces por semana</span></label>
+                </div>
               </div>
 
               <div class="form-group">
@@ -628,6 +662,16 @@
                   <option value="">Elige una opción</option>
                   <option>Menos de 6 meses</option><option>6 a 12 meses</option><option>1 a 3 años</option><option>3 a 5 años</option><option>Más de 5 años</option>
                 </select>
+              </div>
+              <div class="form-group full-width">
+                <label>¿Cuántos días por semana quieres entrenar? <span class="req">*</span></label>
+                <div class="chips-container">
+                  <label class="chip-item"><input type="radio" name="diasSemana" value="2 días" required><span>2 días</span></label>
+                  <label class="chip-item"><input type="radio" name="diasSemana" value="3 días" required><span>3 días</span></label>
+                  <label class="chip-item"><input type="radio" name="diasSemana" value="4 días" required><span>4 días</span></label>
+                  <label class="chip-item"><input type="radio" name="diasSemana" value="5 días" required><span>5 días</span></label>
+                  <label class="chip-item"><input type="radio" name="diasSemana" value="6 días" required><span>6 días</span></label>
+                </div>
               </div>
               <div class="form-group full-width">
                 <label>¿Qué días no puedes o no te gustaría entrenar? <span class="req">*</span></label>
